@@ -26,6 +26,14 @@ typedef map<int,int> MII;
 typedef pair<int,int> PII;
 const float INVALID_EDGE = -1e10;
 
+// The index of residue c in the 26-letter tables used for the GUI colors
+// (MultiSequenceDag::pepGroup, nucSim and so on), whatever its case: 0 for
+// 'A' or 'a', 25 for 'Z' or 'z'. -1 if c is not a letter.
+inline int ResidueIndex (char c) {
+  const int upper = toupper ((unsigned char) c);
+  return upper >= 'A' && upper <= 'Z' ? upper - 'A' : -1;
+}
+
 /*****************************************************************/
 // Column
 //
@@ -815,20 +823,23 @@ class MultiSequenceDag {
       for (list<Column*>::iterator colIter = columns.begin(); colIter != columns.end(); colIter++) {
 	MII colPos = (*colIter)->GetSeqPositions();
 	if (colPos.find(j) != colPos.end()) {
-	  s += oldPtrs[j][colPos[j]];
-	  char consensus = (*colIter)->GetConsensus();
-	  if (consensus) {
-	    if (oldPtrs[j][colPos[j]] == consensus) 
-	      colors += '1';
-	    else if (oldPtrs[j][colPos[j]] == -consensus) 
-	      colors += '2';
-	    else if (isNuc && (nucGroup[(int) oldPtrs[j][colPos[j]] - 'A'] == consensus || (consensus >= 'A' && nucSim[(int) consensus - 'A'][(int) oldPtrs[j][colPos[j]] - 'A'])))  // -- RKB 4/19/08
-	      colors += '3';
-	    else if (!isNuc && (pepGroup[(int) oldPtrs[j][colPos[j]] - 'A'] == consensus || (consensus >= 'A' && pepSim[(int) consensus - 'A'][(int) oldPtrs[j][colPos[j]] - 'A']))) 
-	      colors += '3';
-	    else
-	      colors += '0';
-	  } else
+	  const char residue = oldPtrs[j][colPos[j]];
+	  s += residue;
+	  // the consensus is an upper-case letter, negated if every
+	  // sequence has it, or else a residue group
+	  const char consensus = (*colIter)->GetConsensus();
+	  const int r = ResidueIndex (residue);
+	  const char* group = isNuc ? nucGroup : pepGroup;
+	  const bool (*sim)[26] = isNuc ? nucSim : pepSim;
+	  if (!consensus || r < 0)
+	    colors += '0';
+	  else if (r + 'A' == consensus)
+	    colors += '1';
+	  else if (r + 'A' == -consensus)
+	    colors += '2';
+	  else if (group[r] == consensus || (consensus >= 'A' && sim[consensus - 'A'][r]))
+	    colors += '3';
+	  else
 	    colors += '0';
 	}
 	else {
@@ -1060,33 +1071,18 @@ void Column::UpdateConsensus(MultiSequence* sequences, int numSequences, bool is
     return;
   }
 
+  const char* group = isNuc ? MultiSequenceDag::nucGroup : MultiSequenceDag::pepGroup;
   for (MII::iterator posIter = seqPositions.begin(); posIter != seqPositions.end(); posIter++) {
-    int currChar = sequences->GetSequence(posIter->first)->GetDataPtr()[posIter->second] - 'A';
-
-    // if nucleotides
-    // -- RKB 4/19/08
-    if (isNuc) {
-      if (++charCount[currChar] > threshold) {
-	consensus = (char) currChar + 'A';
-	if ((int) charCount[currChar] == numSequences)
-	  consensus = -consensus;
-      }
-      if (++charGroupCount[(int) MultiSequenceDag::nucGroup[currChar]] > threshold) {
-	groupConsensus = MultiSequenceDag::nucGroup[currChar];
-      }
+    const int currChar = ResidueIndex (sequences->GetSequence(posIter->first)->GetDataPtr()[posIter->second]);
+    if (currChar < 0)
+      continue;
+    if (++charCount[currChar] > threshold) {
+      consensus = (char) currChar + 'A';
+      if ((int) charCount[currChar] == numSequences)
+	consensus = -consensus;
     }
-
-    // if peptides
-    else {
-      if (++charCount[currChar] > threshold) {
-	consensus = (char) currChar + 'A';
-	if ((int) charCount[currChar] == numSequences)
-	  consensus = -consensus;
-      }
-      if (++charGroupCount[(int) MultiSequenceDag::pepGroup[currChar]] > threshold) {
-	groupConsensus = MultiSequenceDag::pepGroup[currChar];
-      }
-    }
+    if (++charGroupCount[(int) group[currChar]] > threshold)
+      groupConsensus = group[currChar];
   }
 
   if (!consensus) 
