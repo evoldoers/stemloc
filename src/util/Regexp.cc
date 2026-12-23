@@ -984,7 +984,7 @@ char* CRegCompilerBase::regatom(int * flagp)
 		// flags |= SIMPLE at the end.
 		{
 			char *regprev;
-			register char ch;
+			char ch;
 
 			regparse--;			/* Look at cur char */
 			ret = regnode(EXACTLY);

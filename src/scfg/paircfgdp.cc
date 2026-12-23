@@ -105,8 +105,8 @@ Pair_CFG_DP_allocator_base::Pair_CFG_DP_allocator_base (const Named_profile& npx
 void Pair_CFG_DP_allocator_base::count_cells()
 {
   // count cells inside pair envelope
-  register Bifcount n_cells = 0;  // I don't normally use 'register', but I want this to be invisibly fast
-  register Bifcount n_bifs = 0;
+  Bifcount n_cells = 0;
+  Bifcount n_bifs = 0;
   Subseq_index_array valid_ystartpos;
   valid_ystartpos.reserve (ylen + 1);
   for (int x = 0; x <= xlen; ++x)
