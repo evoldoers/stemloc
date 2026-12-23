@@ -1,0 +1,55 @@
+# STOCKHOLM 1.0
+#=GR RD0260/1-77 SS <<<<<<<..................-------..<<<<<.......>>>>>.....(<<<<.......>>>>)>>>>>>>....
+RD0260/1-77         GCGACCGGGGCUGGCUUGGUAAUGG-------UACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAAAUCCCAUCGGUCGCGCCA
+#=GC PS_cons        GC....G.GG........GUA.UGG.......UAC..CCCUGUCACGG..G.GA..G.GGGUUC.AAUCCC..C....GCGCCA
+RD0500/1-76         GCCCGGGUGGU-------GUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGA-CGCGGGUUCgAAUCCCGCCUCGGGCGCCA
+#=GR RD0500/1-76 SS <<<<<(<....-------................<<<<<.......>>>>>...-.<<<<<.......>>>>>>)>>>>>....
+#=GC SS_cons        <<<<<<<...........................<<<<<.......>>>>>.....<<<<<.......>>>>>>>>>>>>....
+#=GF SC             27.99
+//
+# STOCKHOLM 1.0
+#=GR RD0260/1-77 SS                 <<<<<<<.<<(((-(<(....--...)>)-)))>>-------..................(<<<<.......>>>>)>>>>>>>....
+RD0260/1-77                         GCGACCGGGGCUG-GCUUGGU--AAUGGU-ACUCC-------CCUGUCACGGGAGAGAAUGUGGGUUCAAAUCCCAUCGGUCGCGCCA
+#=GC PS_cons                        GCG...G.G.C.G.GC.UGG...AA.GG......C.......CC..U..CG...G.....GUGGGUUCAAAUCCCA.C...CGC...A
+AP000063.1/59179-59095/1-85         GCGGGGGUGCCCGAGCCUGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC---A
+#=GR AP000063.1/59179-59095/1-85 SS <<<<<<<.<<<<<<(<<.........>>)>>>>>>.........................<<<<<.......>>>>>>>>>>>>---.
+#=GC SS_cons                        <<<<<<<.<<<<<.<<<.........>>>.>>>>>.........................<<<<<.......>>>>>>>>>>>>....
+#=GF SC                             -11.046
+//
+# STOCKHOLM 1.0
+#=GR RD0500/1-76 SS                 <<<<<(<....--<<(((<(<<...................>>)>)))>>------------------------<<<<<.......>>>>>>)>>>>>....
+RD0500/1-76                         GCCCGGGUGGU--GUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGAC------------------------GCGGGUUCgAAUCCCGCCUCGGGCGCCA
+#=GC PS_cons                        GC..GGGUG........UGGCC.A.................GGUCG.G..........................G.GGGUUC.AAUCCC.CC.C..GC...A
+AP000063.1/59179-59095/1-85         GCGGGGGUGCCCGAGCCUGGCCAAAGG--------------GGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC---A
+#=GR AP000063.1/59179-59095/1-85 SS <<<<<<<......<<<<(<(<<.....-------------->>)>)>>>>........................<<<<<.......>>>>>>>>>>>>---.
+#=GC SS_cons                        <<<<<<<......<<<<<<<<<...................>>>>>>>>>........................<<<<<.......>>>>>>>>>>>>....
+#=GF SC                             -9.464
+//
+# STOCKHOLM 1.0
+#=GR RD0260/1-77/1-77 SS            <<<<<<<.....----------.....----------.------------.........<<<<<.......>>>>>.....(<<<<.......>>>>)>>>>>>>....
+RD0260/1-77/1-77                    GCGACCGGGGCU----------GGCUU----------G------------GUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAAAUCCCAUCGGUCGCGCCA
+#=GC PS_cons                        GCG...G.G.C.......................................GUA..........CCUG..............GUGGGUUCAAAUCCCA.C...CGC...A
+AP000063.1/59179-59095/1-85         GCGGGGGUGCCCGAGCCUGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGG--------CCUG----C---------GUGGGUUCAAAUCCCACCCCCCGC---A
+#=GR AP000063.1/59179-59095/1-85 SS <<<<<<<.....<<<<<(<(<<.....>>)>)>>>>>..................--------(...----)---------<<<<<.......>>>>>>>>>>>>---.
+#=GC SS_cons                        <<<<<<<........................................................<.......>.........<<<<<.......>>>>>>>>>>>>....
+#=GF SC                             -42.323
+//
+# STOCKHOLM 1.0
+#=GR RD0500/1-76/1-76 SS            <<<<<(<...----------.................----------<<<<<.......--->>>>>....<<<<<.......>>>>>>)>>>>>....
+RD0500/1-76/1-76                    GCCCGGGUGG----------UGUAGUGGCCCAUCAUA----------CGACCCUGUCAC---GGUCGUGACGCGGGUUCgAAUCCCGCCUCGGGCGCCA
+#=GC PS_cons                        GC..GGGUG...................CC.A................GACCC..U..C...GG.C.UG.CG.GGGUUC.AAUCCC.CC.C..GC...A
+AP000063.1/59179-59095/1-85         GCGGGGGUGCCCGAGCCUGG--------CCAAAGGGGUCGGGCUCAG-GACCCGAUGGCGUAGGCC-UG-CGUGGGUUCAAAUCCCACCCCCCGC---A
+#=GR AP000063.1/59179-59095/1-85 SS <<<<<<<...<(<<<<<(<(--------.........)>)>>>>>)>-<(<<..........>>)>-..-.<<<<<.......>>>>>>>>>>>>---.
+#=GC SS_cons                        <<<<<<<.........................................<<<<..........>>>>.....<<<<<.......>>>>>>>>>>>>....
+#=GF SC                             -19.567
+//
+# STOCKHOLM 1.0
+#=GF SC                             8.423
+RD0260/1-77                         GCGACCGGGG----------CUGGCUUGGUAAUGG-------UA----------CUCCCCUGUCAC---GGGAGAGAAUGUGGGUUCAAAUCCCAUCGGUCGCGCCA
+#=GR RD0260/1-77 SS                 <<<<<<<...----------...............-------..----------<<<<<.......--->>>>>.....(<<<<.......>>>>)>>>>>>>....
+RD0500/1-76                         GCCCGGGUGG----------U-------GUAGUGGCCCAUCAUA----------CGACCCUGUCAC---GGUCGUGA-CGCGGGUUCgAAUCCCGCCUCGGGCGCCA
+#=GR RD0500/1-76 SS                 <<<<<(<...----------.-------................----------<<<<<.......--->>>>>...-.<<<<<.......>>>>>>)>>>>>....
+AP000063.1/59179-59095/1-85         GCGGGGGUGCCCGAGCCUGG---------------CCAAAGGGGUCGGGCUCAG-GACCCGAUGGCGUAGGCC-UG--CGUGGGUUCAAAUCCCACCCCCCGC---A
+#=GR AP000063.1/59179-59095/1-85 SS <<<<<<<...<(<<<<<(<(---------------.........)>)>>>>>)>-<(<<..........>>)>-..--.<<<<<.......>>>>>>>>>>>>---.
+#=GC SS_cons                        <<<<<<<...............................................<<<<<..........>>>>>.....<<<<<.......>>>>>>>>>>>>....
+//

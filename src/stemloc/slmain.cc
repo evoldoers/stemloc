@@ -852,19 +852,17 @@ void Stemloc::init_align_env (Pair_envelope& pair_env, const Named_profile& npx,
   CTAG(6,STEMLOC_PREALIGN) << "Using parameterisation " << best_param_set << "\n";
 }
 
-void Stemloc::remove_seeds (const Alignment& align)
+void Stemloc::remove_seeds (const set<sstring>& aligned_seqname)
 {
   typedef list<const Pair_CFG_alignment*>::iterator Seed_iterator;
-
-  set<sstring> row_name (align.row_name.begin(), align.row_name.end());
 
   vector<Seed_iterator> to_erase;
   for_contents (list<const Pair_CFG_alignment*>, seed_db, seed_iter)
     {
       const sstring& xname = (*seed_iter)->npx.name;
       const sstring& yname = (*seed_iter)->npy.name;
-      if (row_name.find (xname) != row_name.end()
-	  || row_name.find (yname) != row_name.end())
+      if (aligned_seqname.find (xname) != aligned_seqname.end()
+	  || aligned_seqname.find (yname) != aligned_seqname.end())
 	to_erase.push_back (seed_iter);
       // unaligned_seqname should already be cleared, but just in case
       if (unaligned_seqname.find (xname) != unaligned_seqname.end())
@@ -926,8 +924,11 @@ void Stemloc::build_multiple_alignments()
 	      CTAG(7,STEMLOC STEMLOC_MULTI) << "Best pairwise seed alignment is between '" << best_pair_align->npx.name << "' and '" << best_pair_align->npy.name << "'\n";
 
 	      // remove seed sequence names from unaligned_seqname
+	      // (the build methods remove the names of the sequences they add,
+	      // so that those left over are the ones not in the alignment)
 	      unaligned_seqname.erase (best_pair_align->npx.name);
 	      unaligned_seqname.erase (best_pair_align->npy.name);
+	      const set<sstring> unaligned_before (unaligned_seqname);
 
 	      // delegate to specified build algorithm & display appropriately
 	      if (progressive)
@@ -939,22 +940,28 @@ void Stemloc::build_multiple_alignments()
 		      multi_align.write_Stockholm (cout);
 		    else
 		      multi_align.write_Stockholm_NSE (cout);
-		    remove_seeds (multi_align);  // trim the database of pairwise seed alignments
 		  }
 		else
 		  {
 		    // progressive, conservative
 		    const Stockade multi_stockade = build_conservative_multiple_alignment (*best_pair_align);
 		    multi_stockade.align.write_Stockholm (cout);
-		    remove_seeds (multi_stockade.align);  // trim the database of pairwise seed alignments
 		  }
 	      else
 		{
 		  // consensus motif
 		  const Stockholm multi_align = build_motif_alignment (*best_pair_align);
 		  multi_align.write_Stockholm_NSE (cout);
-		  remove_seeds (multi_align);  // trim the database of pairwise seed alignments
 		}
+
+	      // trim the database of pairwise seed alignments
+	      set<sstring> aligned_seqname;
+	      aligned_seqname.insert (best_pair_align->npx.name);
+	      aligned_seqname.insert (best_pair_align->npy.name);
+	      for_const_contents (set<sstring>, unaligned_before, name)
+		if (unaligned_seqname.find (*name) == unaligned_seqname.end())
+		  aligned_seqname.insert (*name);
+	      remove_seeds (aligned_seqname);
 	    }
 	}
     }
@@ -967,7 +974,8 @@ Stockade Stemloc::build_conservative_multiple_alignment (const Pair_CFG_alignmen
   // build Stockade
   // the Stockade is just used to hold the Named_profile subseqs for local alignment
   // the path and the fold strings are continually updated by the code
-  Stockade seed = best_pair_align.stockade();
+  // (rows are named after the subsequences, as Named_profile::subseq names them)
+  Stockade seed = best_pair_align.stockade (false);
   // build the fold string & fold envelope vectors for rows of seed
   vector<sstring> seed_fold (2);
   vector<Fold_envelope> seed_foldenv (2);
@@ -1385,7 +1393,7 @@ Stemloc::Multi_match::Multi_match() { }
 Stemloc::Multi_match::Multi_match (const Pair_CFG_alignment& align, int seed_row)
   : seed_row (seed_row), seed_lpad (align.xstart), score (align.score)
 {
-  Stockade stockade = align.stockade();
+  Stockade stockade = align.stockade (false);
   subseq = stockade.np[1];
   path = stockade.align.path;
   fold = stockade.align.get_fold_string (subseq.name);

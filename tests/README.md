@@ -34,7 +34,8 @@ the same expected files.
 - alignments and structures given in Stockholm input, which constrain the
   alignment envelope, the fold envelopes or both (`-xbp` relaxes a given
   structure);
-- progressive multiple alignment (`-p`, `--noshow-intermediates`, `-utr`)
+- progressive multiple alignment, liberal and conservative (`-p`,
+  `--noshow-intermediates`, `-utr`, `-con`)
   and sequence annealing (`-ama`, `-cr`, `-gf`, `-ewt`, `-gui`);
 - the posterior probability matrices (`-paf`, `-pff`);
 - saving and loading the grammar set (`-sg`, `-lg`), and training each of

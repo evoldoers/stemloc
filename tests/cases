@@ -27,7 +27,9 @@ b12-given-alignment      $EXAMPLES/B12.mul -g
 trna3-pairwise-only      $EXAMPLES/tRNA.rna -fast -p
 trna3-liberal            $EXAMPLES/tRNA.rna -fast
 trna3-final-only         $EXAMPLES/tRNA.rna -fast --noshow-intermediates
+trna3-conservative       $EXAMPLES/tRNA.rna -fast -con
 histone-utrs             $EXAMPLES/elegans-histone-utrs.rna -utr -fast
+histone-conservative     $EXAMPLES/elegans-histone-utrs.rna -utr -fast -con
 trna3-annealing          $EXAMPLES/tRNA.rna -fast -ama
 trna3-annealing-options  $EXAMPLES/tRNA.rna -fast -ama -cr 2 -gf 2 -ewt 0.1
 trna3-annealing-gui      $EXAMPLES/tRNA.rna -fast -ama -gui
