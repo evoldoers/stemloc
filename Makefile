@@ -7,6 +7,7 @@
 #                     in build/debug/stemloc
 #   make SANITIZE=1   build build/sanitize/stemloc with AddressSanitizer and
 #                     UndefinedBehaviorSanitizer
+#   make test         run the tests (see tests/README.md)
 #   make generate     regenerate src/util/logtags.h from the logging
 #                     statements in src/ (needs perl)
 #   make clean        remove build products
@@ -58,7 +59,7 @@ endif
 # ---------------------------------------------------------------------------
 # Targets
 
-.PHONY: all generate clean
+.PHONY: all test generate clean
 
 all: $(STEMLOC)
 
@@ -76,6 +77,9 @@ $(BUILD)/obj/vendor/%.o: third_party/%.cc
 
 generate:
 	$(PERL) tools/make-logtags.pl src > src/util/logtags.h.tmp && mv src/util/logtags.h.tmp src/util/logtags.h
+
+test: $(STEMLOC)
+	tests/run-tests.sh $(STEMLOC)
 
 clean:
 	rm -rf build $(BINDIR)

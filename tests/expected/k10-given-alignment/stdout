@@ -1,0 +1,9 @@
+# STOCKHOLM 1.0
+#=GR k10_dmel_utr3/681-733/1-44 SS <<<(<<<<<<<<<<<<<........>>>>>>>.>>>>.>>)>>>
+k10_dmel_utr3/681-733/1-44         CUUGAUUGUAUUUUUAAAUUAAUUCUUAAAAACUACAAAUUAAG
+#=GC PS_cons                       CUUGAUUGUAUUUUUA..UU.A.UCUUA.AAA..ACAAAUUAAG
+k10_dpse_utr3/681-733/1-44         CUUGAUUGUAUUUUUAGGUUCACUCUUAGAAAUCACAAAUUAAG
+#=GR k10_dpse_utr3/681-733/1-44 SS <<<(<<<<<(<<<(<<(........)>>)>>>.)>>>.>>)>>>
+#=GC SS_cons                       <<<<<<<<<<<<<<<<<........>>>>>>>.>>>>.>>>>>>
+#=GF SC                            46.577
+//

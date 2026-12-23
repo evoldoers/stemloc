@@ -1,0 +1,10 @@
+# STOCKHOLM 1.0
+#=GF SC                        8.423
+RD0260                         GCGACCGGGG----------CUGGCUUGGUAAUGG-------UA----------CUCCCCUGUCAC---GGGAGAGAAUGUGGGUUCAAAUCCCAUCGGUCGCGCCA
+#=GR RD0260 SS                 <<<<<<<...----------...............-------..----------<<<<<.......--->>>>>.....(<<<<.......>>>>)>>>>>>>....
+RD0500                         GCCCGGGUGG----------U-------GUAGUGGCCCAUCAUA----------CGACCCUGUCAC---GGUCGUGA-CGCGGGUUCgAAUCCCGCCUCGGGCGCCA
+#=GR RD0500 SS                 <<<<<(<...----------.-------................----------<<<<<.......--->>>>>...-.<<<<<.......>>>>>>)>>>>>....
+AP000063.1/59179-59095         GCGGGGGUGCCCGAGCCUGG---------------CCAAAGGGGUCGGGCUCAG-GACCCGAUGGCGUAGGCC-UG--CGUGGGUUCAAAUCCCACCCCCCGC---A
+#=GR AP000063.1/59179-59095 SS <<<<<<<...<(<<<<<(<(---------------.........)>)>>>>>)>-<(<<..........>>)>-..--.<<<<<.......>>>>>>>>>>>>---.
+#=GC SS_cons                   <<<<<<<...............................................<<<<<..........>>>>>.....<<<<<.......>>>>>>>>>>>>....
+//

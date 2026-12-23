@@ -1,0 +1,232 @@
+# STOCKHOLM 1.0
+#=GR T23D8.6/24-60 SS  ............<<<(<<....>>)>>>.........
+T23D8.6/24-60          accgaacccaacggcccucuuuagagccacaauuuuc
+#=GC PS_cons           accgaacccaacggcccucuuuag.gccacaa.u.uc
+B0035.10/43-79         accgaacccaacggcccucuuuagggccacaaauauc
+#=GR B0035.10/43-79 SS ............<<<<<<....>>>>>>.........
+#=GC SS_cons           ............<<<<<<....>>>>>>.........
+#=GF SC                54.727
+//
+# STOCKHOLM 1.0
+#=GR T23D8.6/18-47 SS ......................<<....>>
+T23D8.6/18-47         aaacccaccgaacccaacggcccucuuuag
+#=GC PS_cons          aaacc.accgaacccaacggcccucuuuag
+F45F2.3/25-54         aaaccaaccgaacccaacggcccucuuuag
+#=GR F45F2.3/25-54 SS ......................<<....>>
+#=GC SS_cons          ......................<<....>>
+#=GF SC               42.619
+//
+# STOCKHOLM 1.0
+#=GR T23D8.6/24-55 SS ............<<<(<<....>>)>>>....
+T23D8.6/24-55         accgaacccaacggcccucuuuagagccacaa
+#=GC PS_cons          accgaacccaacggcccucuuuag.gccacaa
+F22B3.1/36-67         accgaacccaacggcccucuuuagggccacaa
+#=GR F22B3.1/36-67 SS ............<<<<<<....>>>>>>....
+#=GC SS_cons          ............<<<<<<....>>>>>>....
+#=GF SC               56.391
+//
+# STOCKHOLM 1.0
+#=GR T23D8.6/24-47 SS  ................<<....>>
+T23D8.6/24-47          accgaacccaacggcccucuuuag
+#=GC PS_cons           accgaacccaacggcccucuuuag
+T10C6.11/26-49         accgaacccaacggcccucuuuag
+#=GR T10C6.11/26-49 SS ................<<....>>
+#=GC SS_cons           ................<<....>>
+#=GF SC                38.72
+//
+# STOCKHOLM 1.0
+#=GR B0035.10/42-68 SS ...............<<<<....>>>>
+B0035.10/42-68         aaccgaacccaacggcccucuuuaggg
+#=GC PS_cons           aaccgaacccaacggcccucuuuaggg
+F45F2.3/30-56          aaccgaacccaacggcccucuuuaggg
+#=GR F45F2.3/30-56 SS  ...............<<<<....>>>>
+#=GC SS_cons           ...............<<<<....>>>>
+#=GF SC                49.008
+//
+# STOCKHOLM 1.0
+#=GR B0035.10/43-71 SS ............<<<<<<....>>>>>>.
+B0035.10/43-71         accgaacccaacggcccucuuuagggcca
+#=GC PS_cons           accgaacccaacggcccucuuuagggcca
+F22B3.1/36-64          accgaacccaacggcccucuuuagggcca
+#=GR F22B3.1/36-64 SS  ............<<<<<<....>>>>>>.
+#=GC SS_cons           ............<<<<<<....>>>>>>.
+#=GF SC                57.689
+//
+# STOCKHOLM 1.0
+#=GR B0035.10/41-68 SS ................<<<<....>>>>
+B0035.10/41-68         uaaccgaacccaacggcccucuuuaggg
+#=GC PS_cons           uaaccgaacccaacggcccucuuuaggg
+T10C6.11/24-51         uaaccgaacccaacggcccucuuuaggg
+#=GR T10C6.11/24-51 SS ................<<<<....>>>>
+#=GC SS_cons           ................<<<<....>>>>
+#=GF SC                50.761
+//
+# STOCKHOLM 1.0
+#=GR F45F2.3/14-57 SS ..................---............<<<<<....>>>>>-
+F45F2.3/14-57         uuucauacaacaaaccaa---ccgaacccaacggcccucuuuagggc-
+#=GC PS_cons          uuucauacaa...accaa...ccgaacccaacggcccucuuuagggc.
+F22B3.1/19-63         uuucauacaa---accaaauaccgaacccaacggcccucuuuagggcc
+#=GR F22B3.1/19-63 SS ..........---....................<<<<<....>>>>>.
+#=GC SS_cons          .................................<<<<<....>>>>>.
+#=GF SC               47.503
+//
+# STOCKHOLM 1.0
+#=GR F45F2.3/24-57 SS  ....................<<<<<....>>>>>
+F45F2.3/24-57          caaaccaaccgaacccaacggcccucuuuagggc
+#=GC PS_cons           caa.c.aaccgaacccaacggcccucuuuagggc
+T10C6.11/19-52         caaucuaaccgaacccaacggcccucuuuagggc
+#=GR T10C6.11/19-52 SS ....................<<<<<....>>>>>
+#=GC SS_cons           ....................<<<<<....>>>>>
+#=GF SC                53.628
+//
+# STOCKHOLM 1.0
+#=GR F22B3.1/36-63 SS  ............<<<<<<....>>>>>>
+F22B3.1/36-63          accgaacccaacggcccucuuuagggcc
+#=GC PS_cons           accgaacccaacggcccucuuuagggcc
+T10C6.11/26-53         accgaacccaacggcccucuuuagggcc
+#=GR T10C6.11/26-53 SS ............<<<<<<....>>>>>>
+#=GC SS_cons           ............<<<<<<....>>>>>>
+#=GF SC                55.99
+//
+# STOCKHOLM 1.0
+#=GR B0035.10/56-69 SS <<<<<....>>>>>
+B0035.10/56-69         gcccucuuuagggc
+#=GC PS_cons           gcccucuuuagggc
+F45F2.3/44-57          gcccucuuuagggc
+#=GR F45F2.3/44-57 SS  <<<<<....>>>>>
+#=GC SS_cons           <<<<<....>>>>>
+#=GF SC                33.673
+//
+# STOCKHOLM 1.0
+#=GR B0035.10/55-70 SS <<<<<<....>>>>>>
+B0035.10/55-70         ggcccucuuuagggcc
+#=GC PS_cons           ggcccucuuuagggcc
+T10C6.11/38-53         ggcccucuuuagggcc
+#=GR T10C6.11/38-53 SS <<<<<<....>>>>>>
+#=GC SS_cons           <<<<<<....>>>>>>
+#=GF SC                39.305
+//
+# STOCKHOLM 1.0
+#=GR B0035.10/43-71 SS ............<<<<<<....>>>>>>--.
+B0035.10/43-71         accgaacccaacggcccucuuuagggcc--a
+#=GC PS_cons           accgaacccaacggcccucuuuag.gcc..a
+T23D8.6/24-54          accgaacccaacggcccucuuuagagccaca
+#=GR T23D8.6/24-54 SS  ............<<<(<<....>>)>>>...
+#=GC SS_cons           ............<<<<<<....>>>>>>...
+#=GF SC                42.089
+//
+# STOCKHOLM 1.0
+#=GR F22B3.1/49-62 SS <<<<<....>>>>>
+F22B3.1/49-62         gcccucuuuagggc
+#=GC PS_cons          gcccucuuuagggc
+F45F2.3/44-57         gcccucuuuagggc
+#=GR F45F2.3/44-57 SS <<<<<....>>>>>
+#=GC SS_cons          <<<<<....>>>>>
+#=GF SC               33.673
+//
+# STOCKHOLM 1.0
+#=GR F22B3.1/48-63 SS  <<<<<<....>>>>>>
+F22B3.1/48-63          ggcccucuuuagggcc
+#=GC PS_cons           ggcccucuuuagggcc
+T10C6.11/38-53         ggcccucuuuagggcc
+#=GR T10C6.11/38-53 SS <<<<<<....>>>>>>
+#=GC SS_cons           <<<<<<....>>>>>>
+#=GF SC                39.305
+//
+# STOCKHOLM 1.0
+#=GR F22B3.1/36-64 SS ............<<<<<<....>>>>>>--.
+F22B3.1/36-64         accgaacccaacggcccucuuuagggcc--a
+#=GC PS_cons          accgaacccaacggcccucuuuag.gcc..a
+T23D8.6/24-54         accgaacccaacggcccucuuuagagccaca
+#=GR T23D8.6/24-54 SS ............<<<(<<....>>)>>>...
+#=GC SS_cons          ............<<<<<<....>>>>>>...
+#=GF SC               42.089
+//
+# STOCKHOLM 1.0
+B0035.10/43-71         accgaacccaacggcccucuuuagggcc--a
+#=GR B0035.10/43-71 SS ............<<<<<<....>>>>>>--.
+F22B3.1/36-64          accgaacccaacggcccucuuuagggcc--a
+#=GR F22B3.1/36-64 SS  ............<<<<<<....>>>>>>--.
+T23D8.6/24-54          accgaacccaacggcccucuuuagagccaca
+#=GR T23D8.6/24-54 SS  ............<<<(<<....>>)>>>...
+#=GC SS_cons           ............<<<<<<....>>>>>>...
+//
+# STOCKHOLM 1.0
+#=GR B0035.10/56-69 SS <<<<<....>>>>>
+B0035.10/56-69         gcccucuuuagggc
+#=GC PS_cons           gcccucuuuagggc
+F45F2.3/44-57          gcccucuuuagggc
+#=GR F45F2.3/44-57 SS  <<<<<....>>>>>
+#=GC SS_cons           <<<<<....>>>>>
+#=GF SC                33.673
+//
+# STOCKHOLM 1.0
+#=GR B0035.10/55-70 SS <<<<<<....>>>>>>
+B0035.10/55-70         ggcccucuuuagggcc
+#=GC PS_cons           ggcccucuuuagggcc
+T10C6.11/38-53         ggcccucuuuagggcc
+#=GR T10C6.11/38-53 SS <<<<<<....>>>>>>
+#=GC SS_cons           <<<<<<....>>>>>>
+#=GF SC                39.305
+//
+# STOCKHOLM 1.0
+#=GR T23D8.6/37-50 SS <<(<<....>>)>>
+T23D8.6/37-50         gcccucuuuagagc
+#=GC PS_cons          gcccucuuuag.gc
+F45F2.3/44-57         gcccucuuuagggc
+#=GR F45F2.3/44-57 SS <<<<<....>>>>>
+#=GC SS_cons          <<<<<....>>>>>
+#=GF SC               27.199
+//
+# STOCKHOLM 1.0
+#=GR T23D8.6/36-51 SS  <<<(<<....>>)>>>
+T23D8.6/36-51          ggcccucuuuagagcc
+#=GC PS_cons           ggcccucuuuag.gcc
+T10C6.11/38-53         ggcccucuuuagggcc
+#=GR T10C6.11/38-53 SS <<<<<<....>>>>>>
+#=GC SS_cons           <<<<<<....>>>>>>
+#=GF SC                32.831
+//
+# STOCKHOLM 1.0
+B0035.10/43-71         accgaacccaacggcccucuuuagggcc--a
+#=GR B0035.10/43-71 SS ............<<<<<<....>>>>>>--.
+F22B3.1/36-64          accgaacccaacggcccucuuuagggcc--a
+#=GR F22B3.1/36-64 SS  ............<<<<<<....>>>>>>--.
+T23D8.6/24-54          accgaacccaacggcccucuuuagagccaca
+#=GR T23D8.6/24-54 SS  ............<<<(<<....>>)>>>...
+T10C6.11/38-53         ------------ggcccucuuuagggcc---
+#=GR T10C6.11/38-53 SS ------------<<<<<<....>>>>>>---
+#=GC SS_cons           ............<<<<<<....>>>>>>...
+//
+# STOCKHOLM 1.0
+#=GR B0035.10/56-69 SS <<<<<....>>>>>
+B0035.10/56-69         gcccucuuuagggc
+#=GC PS_cons           gcccucuuuagggc
+F45F2.3/44-57          gcccucuuuagggc
+#=GR F45F2.3/44-57 SS  <<<<<....>>>>>
+#=GC SS_cons           <<<<<....>>>>>
+#=GF SC                33.673
+//
+# STOCKHOLM 1.0
+#=GR T10C6.11/39-52 SS <<<<<....>>>>>
+T10C6.11/39-52         gcccucuuuagggc
+#=GC PS_cons           gcccucuuuagggc
+F45F2.3/44-57          gcccucuuuagggc
+#=GR F45F2.3/44-57 SS  <<<<<....>>>>>
+#=GC SS_cons           <<<<<....>>>>>
+#=GF SC                33.673
+//
+# STOCKHOLM 1.0
+#=GF SC                172.756
+B0035.10/43-71         accgaacccaacggcccucuuuagggcc--a
+#=GR B0035.10/43-71 SS ............<<<<<<....>>>>>>--.
+F22B3.1/36-64          accgaacccaacggcccucuuuagggcc--a
+#=GR F22B3.1/36-64 SS  ............<<<<<<....>>>>>>--.
+T23D8.6/24-54          accgaacccaacggcccucuuuagagccaca
+#=GR T23D8.6/24-54 SS  ............<<<(<<....>>)>>>...
+T10C6.11/38-53         ------------ggcccucuuuagggcc---
+#=GR T10C6.11/38-53 SS ------------<<<<<<....>>>>>>---
+F45F2.3/44-57          -------------gcccucuuuagggc----
+#=GR F45F2.3/44-57 SS  -------------<<<<<....>>>>>----
+#=GC SS_cons           ............<<<<<<....>>>>>>...
+//

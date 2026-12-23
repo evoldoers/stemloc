@@ -1,0 +1,798 @@
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 1.9998
+#=GF AMAP              Total improvement = 1.9998
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAAA---------------------------------------------------------------------------------------------------------------------------------------------------UCCCAUCGGUCGCGCCA-------------
+RD0500                 -----------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUUCgAAUCCCGCCUCGGGCGCCA------------------------------------------------------------------------------------
+AP000063.1/59179-59095 ------------------------------------------------------------GCGGGGGUGCCCGAGCC----------------------------------------------------------------------------UGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAU----------------CCCACCCCCCGCA
+#=GC Match_Accuracy    ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------9-----------------------------
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 1.9998
+#=GF AMAP              Total improvement = 3.9996
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAAA---------------------------------------------------------------------------------------------------------------------------------------------------UCCCAUCGGUCGCGCCA------------
+RD0500                 -----------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUUCgAAUCCCGCCUCGGGCGCCA-----------------------------------------------------------------------------------
+AP000063.1/59179-59095 ------------------------------------------------------------GCGGGGGUGCCCGAGCC----------------------------------------------------------------------------UGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUC---------------CCACCCCCCGCA
+#=GC Match_Accuracy    ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------99---------------------------
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 1.9998
+#=GF AMAP              Total improvement = 5.9994
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAA---------------------------------------------------------------------------A-----------------------------------------------------------------------UCCCAUCGGUCGCGCCA------------
+RD0500                 ----------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUUCgAAUCCCGCCUCGGGCGCCA-----------------------------------------------------------------------------------
+AP000063.1/59179-59095 -----------------------------------------------------------GCGGGGGUGCCCGAGCC----------------------------------------------------------------------------UGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUC---------------CCACCCCCCGCA
+#=GC Match_Accuracy    --------------------------------------------------------------------------------------------------------------------------------------9-----------------------------------------------------------------------99---------------------------
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 1.9998
+#=GF AMAP              Total improvement = 7.9992
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAA-----------------------------------------------------------------------------------------------------------------------------A--------------------UCCCAUCGGUCGCGCCA------------
+RD0500                 ----------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUU--------------------------------------------------CgAAUCCCGCCUCGGGCGCCA--------------------------------
+AP000063.1/59179-59095 -----------------------------------------------------------GCGGGGGUGCCCGAGCC-------------------------------------------------------UGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUC--------------------AAAUC---------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------9--9--------------------99---------------------------
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 1.9998
+#=GF AMAP              Total improvement = 9.999
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAA-----------------------------------------------------------------------------------------------------------------------------A--------------------UCCCAUCGGUCGCGCC-----------A
+RD0500                 ----------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUU--------------------------------------------------CgAAUCCCGCCUCGGGCGCCA-------------------------------
+AP000063.1/59179-59095 -----------------------------------------------------------GCGGGGGUGCCCGAGCC-------------------------------------------------------UGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUC--------------------AAAUC--------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------9--9--------------------99-------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 3.9996
+#=GF AMAP              Total improvement = 13.9986
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAA-----------------------------------------------------------------------------------------------------------------------------A---U----------------CCCAUCGGUCGCGCC-----------A
+RD0500                 ----------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUU--------------------------------------------------CgAA---UCCCGCCUCGGGCGCCA---------------------------
+AP000063.1/59179-59095 -----------------------------------------------------------GCGGGGGUGCCCGAGCC-------------------------------------------------------UGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUC---AAAU----------------C--------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------9--9---9----------------9-------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 3.9996
+#=GF AMAP              Total improvement = 17.9982
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAA-----------------------------------------------------------------------------------------------------------------------------A---UC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 ----------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUU--------------------------------------------------CgAA---UCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 -----------------------------------------------------------GCGGGGGUGCCCGAGCC-------------------------------------------------------UGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUC---AAAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------9--9---96----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 1.9998
+#=GF AMAP              Total improvement = 19.998
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUC---------------------------------------------------------------------------------------------------------------------------A--AA--UC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUU--------------------------------------------------C-gA-A--UCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 ---------------------------------------------------------GCGGGGGUGCCCGAGCC-------------------------------------------------------UGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCA----AAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------99---9--96----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 3.9996
+#=GF AMAP              Total improvement = 23.9976
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUC---------------------------------------------------------------------------------------------------------------------------A-AA--UC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUU--------------------------------------------------CgA-A--UCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 ---------------------------------------------------------GCGGGGGUGCCCGAGCC-------------------------------------------------------UGGCCAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCA---AAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------96--9--96----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 1.9998
+#=GF AMAP              Total improvement = 25.9974
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG-----------------------------------------------------------------------------------------------------------------------GUUC---A-AA--UC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUU-------------------------------------------------CgA-A--UCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC-------------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGG---UUCA---AAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------9-----96--9--96----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 3.9996
+#=GF AMAP              Total improvement = 29.997
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG-----------------------------------------------------------------------------------------------------------------------GUUC---A-A-AUC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUU-------------------------------------------------CgA--AUCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC-------------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGG---UUCA--AAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------9-----96---696----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 3.9996
+#=GF AMAP              Total improvement = 33.9966
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG-----------------------------------------------------------------------------------------------------------------------GUU--CA-A-AUC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGGGUU------------------------------------------------CgA--AUCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC-------------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGG--UUCA--AAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------9----96---696----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 3.9996
+#=GF AMAP              Total improvement = 37.9962
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG--------------------------------------------------------------------------------------------------------------------G--UU--CA-A-AUC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGG-------------------------------------------GUU----CgA--AUCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC----------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGG----UUCA--AAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------9------96---696----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 1.9998
+#=GF AMAP              Total improvement = 39.996
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG--------------------------------------------------------------------------------------------------------------------GU-U--CA-A-AUC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGG-------------------------------------------GUU---CgA--AUCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC----------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGG---UUCA--AAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------99----96---696----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 3.9996
+#=GF AMAP              Total improvement = 43.9956
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG--------------------------------------------------------------------------------------------------------------------GU-U-CA-A-AUC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGG-------------------------------------------GUU--CgA--AUCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC----------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGU--UCA--AAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------99---96---696----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 1.9998
+#=GF AMAP              Total improvement = 45.9954
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG--------------------------------------------------------------------------------------------------------------------GU-UCA-A-AUC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGG-------------------------------------------GUU-CgA--AUCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC----------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGU-UCA--AAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------99-996---696----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 3.9996
+#=GF AMAP              Total improvement = 49.995
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG--------------------------------------------------------------------------------------------------------------------GUUCA-A-AUC---------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGG-------------------------------------------GUUCgA--AUCCCGCCUCGGGCGCCA--------------------------
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC----------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCA--AAUC-----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------99996---696----------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 10000
+#=GF AMAP              Incremental expected match accuracy improvement = 3.9996
+#=GF AMAP              Total improvement = 53.9946
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG--------------------------------------------------------------------------------------------------------------------GUUCA-A-AUC--------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGG-------------------------------------------GUUCgA--AUCCCGCCUCGGGCGCC-------------------------A
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC----------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCA--AAUC----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------99996---696---------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 9999.73
+#=GF AMAP              Incremental expected match accuracy improvement = 1.99975
+#=GF AMAP              Total improvement = 55.9943
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG--------------------------------------------------------------------------------------------------------------------GUUCAA-AUC--------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGG-------------------------------------------GUUCgA-AUCCCGCCUCGGGCGCC-------------------------A
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC----------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCA-AAUC----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------999969-696---------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 9999.7
+#=GF AMAP              Incremental expected match accuracy improvement = 3.99948
+#=GF AMAP              Total improvement = 59.9938
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUGG--------------------------------------------------------------------------------------------------------------------GUUCAAAUC--------------CCAUCGGUCGCGCC-----------A
+RD0500                 --------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGG-------------------------------------------GUUCgAAUCCCGCCUCGGGCGCC-------------------------A
+AP000063.1/59179-59095 -----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC----------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUC----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------------999966696---------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 3955.89
+#=GF AMAP              Incremental expected match accuracy improvement = 1.99899
+#=GF AMAP              Total improvement = 61.9928
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUG-------------------------------------------------------------------------------------------------------------------GGUUCAAAUC--------------CCAUCGGUCGCGCC-----------A
+RD0500                 -------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGG-------------------------------------------GUUCgAAUCCCGCCUCGGGCGCC-------------------------A
+AP000063.1/59179-59095 ----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC----------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUC----------------------------CCACCCCCCGCA
+#=GC Match_Accuracy    -----------------------------------------------------------------------------------------------------------------------------------------------------------------------9999966696---------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 3954.96
+#=GF AMAP              Incremental expected match accuracy improvement = 1.99899
+#=GF AMAP              Total improvement = 63.9918
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUG-------------------------------------------------------------------------------------------------------------------GGUUCAAAUC--------------CCAUCGGUCGCGCC----------A
+RD0500                 -------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCGG-------------------------------------------GUUCgAAUCCCGCCUCGGGCGCC------------------------A
+AP000063.1/59179-59095 ----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC----------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUC--------------C-------------CACCCCCCGCA
+#=GC Match_Accuracy    -----------------------------------------------------------------------------------------------------------------------------------------------------------------------9999966696--------------9-----------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 3596.17
+#=GF AMAP              Incremental expected match accuracy improvement = 3.99778
+#=GF AMAP              Total improvement = 67.9896
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUG------------------------------------------------------------------------------------------------------------------GGUUCAAAUC--------------CCAUCGGUCGCGCC----------A
+RD0500                 -------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCG------------------------------------------GGUUCgAAUCCCGCCUCGGGCGCC------------------------A
+AP000063.1/59179-59095 ----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC---------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUC--------------C-------------CACCCCCCGCA
+#=GC Match_Accuracy    ----------------------------------------------------------------------------------------------------------------------------------------------------------------------9999966696--------------9-----------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 3594.63
+#=GF AMAP              Incremental expected match accuracy improvement = 3.99778
+#=GF AMAP              Total improvement = 71.9874
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGUG------------------------------------------------------------------------------------------------------------------GGUUCAAAUCC-------------CAUCGGUCGCGCC----------A
+RD0500                 -------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCG------------------------------------------GGUUCgAAUCCCGCCUCGGGCGCC-----------------------A
+AP000063.1/59179-59095 ----------------------------------------------------GCGGGGGUGCCCGAGCCUGGC---------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCC--------------------------CACCCCCCGCA
+#=GC Match_Accuracy    ----------------------------------------------------------------------------------------------------------------------------------------------------------------------99999666966------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 1271.83
+#=GF AMAP              Incremental expected match accuracy improvement = 1.99686
+#=GF AMAP              Total improvement = 73.9842
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGU-----------------------------------------------------------------------------------------------------------------GGGUUCAAAUCC-------------CAUCGGUCGCGCC----------A
+RD0500                 ------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGCG------------------------------------------GGUUCgAAUCCCGCCUCGGGCGCC-----------------------A
+AP000063.1/59179-59095 ---------------------------------------------------GCGGGGGUGCCCGAGCCUGGC---------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCC--------------------------CACCCCCCGCA
+#=GC Match_Accuracy    --------------------------------------------------------------------------------------------------------------------------------------------------------------------999999666966------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 1155.85
+#=GF AMAP              Incremental expected match accuracy improvement = 3.99308
+#=GF AMAP              Total improvement = 77.9773
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGU----------------------------------------------------------------------------------------------------------------GGGUUCAAAUCC-------------CAUCGGUCGCGCC----------A
+RD0500                 ------------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCUCGGGCGCC-----------------------A
+AP000063.1/59179-59095 ---------------------------------------------------GCGGGGGUGCCCGAGCCUGGC--------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCC--------------------------CACCCCCCGCA
+#=GC Match_Accuracy    -------------------------------------------------------------------------------------------------------------------------------------------------------------------999999666966------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 961.935
+#=GF AMAP              Incremental expected match accuracy improvement = 1.99585
+#=GF AMAP              Total improvement = 79.9731
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGU---------------------------------------------------------------------------------------------------------------GGGUUCAAAUCC-------------CAUCGGUCGCGCC----------A
+RD0500                 -----------------------------------------------------------------------GCCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCUCGGGCGCC-----------------------A
+AP000063.1/59179-59095 G--------------------------------------------------CGGGGGUGCCCGAGCCUGGC--------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCC--------------------------CACCCCCCGCA
+#=GC Match_Accuracy    9-----------------------------------------------------------------------------------------------------------------------------------------------------------------999999666966------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 874.363
+#=GF AMAP              Incremental expected match accuracy improvement = 3.99086
+#=GF AMAP              Total improvement = 83.964
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGU--------------------------------------------------------------------------------------------------------------GGGUUCAAAUCC-------------CAUCGGUCGCGCC----------A
+RD0500                 G----------------------------------------------------------------------CCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCUCGGGCGCC-----------------------A
+AP000063.1/59179-59095 G--------------------------------------------------CGGGGGUGCCCGAGCCUGGC-------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCC--------------------------CACCCCCCGCA
+#=GC Match_Accuracy    9----------------------------------------------------------------------------------------------------------------------------------------------------------------999999666966------------------------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 465.656
+#=GF AMAP              Incremental expected match accuracy improvement = 1.99143
+#=GF AMAP              Total improvement = 85.9554
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGAAUGU--------------------------------------------------------------------------------------------------------------GGGUUCAAAUCC-------------CAUCGGUCGCGCC---------A
+RD0500                 G----------------------------------------------------------------------CCCGGGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCUCGGGCGCC----------------------A
+AP000063.1/59179-59095 G--------------------------------------------------CGGGGGUGCCCGAGCCUGGC-------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCC-------------C------------ACCCCCCGCA
+#=GC Match_Accuracy    9----------------------------------------------------------------------------------------------------------------------------------------------------------------999999666966-------------9---------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 441.47
+#=GF AMAP              Incremental expected match accuracy improvement = 1.93451
+#=GF AMAP              Total improvement = 87.8899
+RD0260                 GCGA---CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------------AUGU--------------------------------------------------------------------------------------GGGUUCAAAUCC-------------CAUCGGUCGCGCC---------A
+RD0500                 G---CCCG------------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCUCGGGCGCC----------------------A
+AP000063.1/59179-59095 G-------------------------------------------------CGGGGGUGCCCGAGCCUGGC-------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCC-------------C------------ACCCCCCGCA
+#=GC Match_Accuracy    9------9--------------------------------------------------------------------------------------------------------------------------------------------------------999999666966-------------9---------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 432.658
+#=GF AMAP              Incremental expected match accuracy improvement = 1.93441
+#=GF AMAP              Total improvement = 89.8243
+RD0260                 GCGA---CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------------AUGU--------------------------------------------------------------------------------------GGGUUCAAAUCC-----CAUCGG-------UCGCGCC---------A
+RD0500                 G---CCCG------------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCU-----CGGGCGCC----------------A
+AP000063.1/59179-59095 G-------------------------------------------------CGGGGGUGCCCGAGCCUGGC-------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCC-----C-------------------ACCCCCCGCA
+#=GC Match_Accuracy    9------9--------------------------------------------------------------------------------------------------------------------------------------------------------999999666966-----9----9-----------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 423.095
+#=GF AMAP              Incremental expected match accuracy improvement = 3.98114
+#=GF AMAP              Total improvement = 93.8055
+RD0260                 GCGA---CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------------AUGU--------------------------------------------------------------------------------------GGGUUCAAAUCCC----AUCGG-------UCGCGCC---------A
+RD0500                 G---CCCG------------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCU----CGGGCGCC----------------A
+AP000063.1/59179-59095 G-------------------------------------------------CGGGGGUGCCCGAGCCUGGC-------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCC-----------------------ACCCCCCGCA
+#=GC Match_Accuracy    9------9--------------------------------------------------------------------------------------------------------------------------------------------------------9999996669666--------9-----------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 342.198
+#=GF AMAP              Incremental expected match accuracy improvement = 1.98834
+#=GF AMAP              Total improvement = 95.7938
+RD0260                 GCGA---CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------------AUGU--------------------------------------------------------------------------------------GGGUUCAAAUCCC----AUCGG-------UCGCGCC---------A
+RD0500                 G---CCCG-----------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCU----CGGGCGCC----------------A
+AP000063.1/59179-59095 GC------------------------------------------------GGGGGUGCCCGAGCCUGGC-------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCC-----------------------ACCCCCCGCA
+#=GC Match_Accuracy    99-----9-------------------------------------------------------------------------------------------------------------------------------------------------------9999996669666--------9-----------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 310.922
+#=GF AMAP              Incremental expected match accuracy improvement = 3.97435
+#=GF AMAP              Total improvement = 99.7682
+RD0260                 GCGA--CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------------AUGU--------------------------------------------------------------------------------------GGGUUCAAAUCCC----AUCGG-------UCGCGCC---------A
+RD0500                 GC--CCG-----------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCU----CGGGCGCC----------------A
+AP000063.1/59179-59095 GC-----------------------------------------------GGGGGUGCCCGAGCCUGGC-------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCC-----------------------ACCCCCCGCA
+#=GC Match_Accuracy    99----9-------------------------------------------------------------------------------------------------------------------------------------------------------9999996669666--------9-----------------------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 287.844
+#=GF AMAP              Incremental expected match accuracy improvement = 1.98615
+#=GF AMAP              Total improvement = 101.754
+RD0260                 GCGA--CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------------AUGU--------------------------------------------------------------------------------------GGGUUCAAAUCCC----AUCGG-------UCGCGCC--------A
+RD0500                 GC--CCG-----------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCU----CGG--------------GCGCC-A
+AP000063.1/59179-59095 GC-----------------------------------------------GGGGGUGCCCGAGCCUGGC-------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCC-----------ACCCC-------CCG----CA
+#=GC Match_Accuracy    99----9-------------------------------------------------------------------------------------------------------------------------------------------------------9999996669666--------9----------------9-----9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 266.272
+#=GF AMAP              Incremental expected match accuracy improvement = 3.97007
+#=GF AMAP              Total improvement = 105.724
+RD0260                 GCGA--CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------------AUGU--------------------------------------------------------------------------------------GGGUUCAAAUCCC----AUCGG-------UC--GCGCC-----A
+RD0500                 GC--CCG-----------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACGC-----------------------------------------GGGUUCgAAUCCCGCCU----CGG---------G----CGCC-A
+AP000063.1/59179-59095 GC-----------------------------------------------GGGGGUGCCCGAGCCUGGC-------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCC-----------ACCCC--CCG--------CA
+#=GC Match_Accuracy    99----9-------------------------------------------------------------------------------------------------------------------------------------------------------9999996669666--------9-----------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 234.619
+#=GF AMAP              Incremental expected match accuracy improvement = 1.98302
+#=GF AMAP              Total improvement = 107.707
+RD0260                 GCGA--CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------------AUGU-------------------------------------------------------------------------------------GGGUUCAAAUCCC----AUCGG-------UC--GCGCC-----A
+RD0500                 GC--CCG-----------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCU----CGG---------G----CGCC-A
+AP000063.1/59179-59095 GC-----------------------------------------------GGGGGUGCCCGAGCCUGGC------------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCC-----------ACCCC--CCG--------CA
+#=GC Match_Accuracy    99----9-----------------------------------------------------------------------------------------------------------------------------------------------------99999996669666--------9-----------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 218.737
+#=GF AMAP              Incremental expected match accuracy improvement = 3.96359
+#=GF AMAP              Total improvement = 111.671
+RD0260                 GCGA--CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------------AUG------------------------------------------------------------------------------------UGGGUUCAAAUCCC----AUCGG-------UC--GCGCC-----A
+RD0500                 GC--CCG----------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCU----CGG---------G----CGCC-A
+AP000063.1/59179-59095 GC-----------------------------------------------GGGGGUGCCCGAGCCUGGC-----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCC-----------ACCCC--CCG--------CA
+#=GC Match_Accuracy    99----9----------------------------------------------------------------------------------------------------------------------------------------------------99999996669666--------9-----------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 201.584
+#=GF AMAP              Incremental expected match accuracy improvement = 1.98026
+#=GF AMAP              Total improvement = 113.651
+RD0260                 GCGA--CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------------AUG------------------------------------------------------------------------------------UGGGUUCAAAUCCC----AUCGG------UC--GCGCC-----A
+RD0500                 GC--CCG----------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCU----CGG--------G----CGCC-A
+AP000063.1/59179-59095 GC-----------------------------------------------GGGGGUGCCCGAGCCUGGC-----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCC----A------CCCC--CCG--------CA
+#=GC Match_Accuracy    99----9----------------------------------------------------------------------------------------------------------------------------------------------------99999996669666----9---9----------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 183.069
+#=GF AMAP              Incremental expected match accuracy improvement = 3.95654
+#=GF AMAP              Total improvement = 117.608
+RD0260                 GCGA--CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------------AUG------------------------------------------------------------------------------------UGGGUUCAAAUCCCA---UCGG------UC--GCGCC-----A
+RD0500                 GC--CCG----------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCU---CGG--------G----CGCC-A
+AP000063.1/59179-59095 GC-----------------------------------------------GGGGGUGCCCGAGCCUGGC-----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCA---------CCCC--CCG--------CA
+#=GC Match_Accuracy    99----9----------------------------------------------------------------------------------------------------------------------------------------------------999999966696666------9----------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 152.352
+#=GF AMAP              Incremental expected match accuracy improvement = 3.8731
+#=GF AMAP              Total improvement = 121.481
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA----------------AUG------------------------------------------------------------------------------------UGGGUUCAAAUCCCA---UCGG------UC--GCGCC-----A
+RD0500                 GC--CC--G-------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCU---CGG--------G----CGCC-A
+AP000063.1/59179-59095 GC----GGG------------------------------------------GGUGCCCGAGCCUGGC-----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCA---------CCCC--CCG--------CA
+#=GC Match_Accuracy    99------9-------------------------------------------------------------------------------------------------------------------------------------------------999999966696666------9----------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 151.919
+#=GF AMAP              Incremental expected match accuracy improvement = 3.873
+#=GF AMAP              Total improvement = 125.354
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA----------------AUG------------------------------------------------------------------------------------UGGGUUCAAAUCCCA---UCG---G--UC--GCGCC-----A
+RD0500                 GC--CC--G-------------------------------------------------------------GGUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCU------CGG----G----CGCC-A
+AP000063.1/59179-59095 GC----GGG------------------------------------------GGUGCCCGAGCCUGGC-----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCA------CCCC----CCG--------CA
+#=GC Match_Accuracy    99------9-------------------------------------------------------------------------------------------------------------------------------------------------999999966696666---------9------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 140.901
+#=GF AMAP              Incremental expected match accuracy improvement = 1.9244
+#=GF AMAP              Total improvement = 127.278
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA----------------AUG-----------------------------------------------------------------------------------UGGGUUCAAAUCCCA---UCG---G--UC--GCGCC-----A
+RD0500                 GC--CC--GG------------------------------------------------------------GUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCU------CGG----G----CGCC-A
+AP000063.1/59179-59095 GC----GGG------------------------------------------GGUGCCCGAGCCUGGC----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCA------CCCC----CCG--------CA
+#=GC Match_Accuracy    99------99-----------------------------------------------------------------------------------------------------------------------------------------------999999966696666---------9------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 108.592
+#=GF AMAP              Incremental expected match accuracy improvement = 1.92215
+#=GF AMAP              Total improvement = 129.2
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA----------------AUG-----------------------------------------------------------------------------------UGGGUUCAAAUCCCA--UCG---G--UC--GCGCC-----A
+RD0500                 GC--CC--GG------------------------------------------------------------GUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCC--U---CGG----G----CGCC-A
+AP000063.1/59179-59095 GC----GGG------------------------------------------GGUGCCCGAGCCUGGC----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCA-----CCCC----CCG--------CA
+#=GC Match_Accuracy    99------99-----------------------------------------------------------------------------------------------------------------------------------------------999999966696666----9---9------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 91.9416
+#=GF AMAP              Incremental expected match accuracy improvement = 1.945
+#=GF AMAP              Total improvement = 131.145
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA----------------AUG-----------------------------------------------------------------------------------UGGGUUCAAAUCCCAU-CG---G--UC--GCGCC-----A
+RD0500                 GC--CC--GG------------------------------------------------------------GUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCC-U---CGG----G----CGCC-A
+AP000063.1/59179-59095 GC----GGG------------------------------------------GGUGCCCGAGCCUGGC----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCA----CCCC----CCG--------CA
+#=GC Match_Accuracy    99------99-----------------------------------------------------------------------------------------------------------------------------------------------9999999666966669--9---9------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 81.7417
+#=GF AMAP              Incremental expected match accuracy improvement = 3.84994
+#=GF AMAP              Total improvement = 134.995
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG-----------------------------------------------------------------------------------UGGGUUCAAAUCCCAU-CG---G--UC--GCGCC-----A
+RD0500                 GC--CC--GG-----------------------------------------------------------GUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCC-U---CGG----G----CGCC-A
+AP000063.1/59179-59095 GC----GGGG-----------------------------------------GUGCCCGAGCCUGGC----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCA----CCCC----CCG--------CA
+#=GC Match_Accuracy    99------99----------------------------------------------------------------------------------------------------------------------------------------------9999999666966669--9---9------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 81.3901
+#=GF AMAP              Incremental expected match accuracy improvement = 1.93448
+#=GF AMAP              Total improvement = 136.93
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG-----------------------------------------------------------------------------------UGGGUUCAAAUCCCAU--CG-G--UC--GCGCC-----A
+RD0500                 GC--CC--GG-----------------------------------------------------------GUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCC--U-CGG----G----CGCC-A
+AP000063.1/59179-59095 GC----GGGG-----------------------------------------GUGCCCGAGCCUGGC----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCA--CC-CC----CCG--------CA
+#=GC Match_Accuracy    99------99----------------------------------------------------------------------------------------------------------------------------------------------9999999666966669--99-9------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 79.0211
+#=GF AMAP              Incremental expected match accuracy improvement = 3.85868
+#=GF AMAP              Total improvement = 140.789
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG-----------------------------------------------------------------------------------UGGGUUCAAAUCCCAU-CG-G--UC--GCGCC-----A
+RD0500                 GC--CC--GG-----------------------------------------------------------GUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGC-CU-CGG----G----CGCC-A
+AP000063.1/59179-59095 GC----GGGG-----------------------------------------GUGCCCGAGCCUGGC----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCA-CC-CC----CCG--------CA
+#=GC Match_Accuracy    99------99----------------------------------------------------------------------------------------------------------------------------------------------9999999666966669-99-9------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 70.4318
+#=GF AMAP              Incremental expected match accuracy improvement = 3.88801
+#=GF AMAP              Total improvement = 144.677
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG-----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCG-G--UC--GCGCC-----A
+RD0500                 GC--CC--GG-----------------------------------------------------------GUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCU-CGG----G----CGCC-A
+AP000063.1/59179-59095 GC----GGGG-----------------------------------------GUGCCCGAGCCUGGC----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACC-CC----CCG--------CA
+#=GC Match_Accuracy    99------99----------------------------------------------------------------------------------------------------------------------------------------------999999966696666699-9------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 66.6257
+#=GF AMAP              Incremental expected match accuracy improvement = 3.84203
+#=GF AMAP              Total improvement = 148.519
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG-----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGG--UC--GCGCC-----A
+RD0500                 GC--CC--GG-----------------------------------------------------------GUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCGG----G----CGCC-A
+AP000063.1/59179-59095 GC----GGGG-----------------------------------------GUGCCCGAGCCUGGC----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCC----CCG--------CA
+#=GC Match_Accuracy    99------99----------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969------6---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 66.393
+#=GF AMAP              Incremental expected match accuracy improvement = 1.92083
+#=GF AMAP              Total improvement = 150.439
+RD0260                 GCGA----CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG-----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGG-UC--GCGCC-----A
+RD0500                 GC--CC--GG-----------------------------------------------------------GUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCG---GG----CGCC-A
+AP000063.1/59179-59095 GC----GGGG-----------------------------------------GUGCCCGAGCCUGGC----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCC---CCG--------CA
+#=GC Match_Accuracy    99------99----------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969----96---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 66.3884
+#=GF AMAP              Incremental expected match accuracy improvement = 1.92083
+#=GF AMAP              Total improvement = 152.36
+RD0260                 GCGA---CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG-----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGG-UC--GCGCC-----A
+RD0500                 GC--CC-GG-----------------------------------------------------------GUGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCG---GG----CGCC-A
+AP000063.1/59179-59095 GC--G-GGG-----------------------------------------GUGCCCGAGCCUGGC----------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCC---CCG--------CA
+#=GC Match_Accuracy    99--9--99----------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969----96---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 65.4865
+#=GF AMAP              Incremental expected match accuracy improvement = 1.90358
+#=GF AMAP              Total improvement = 154.264
+RD0260                 GCGA---CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGG-UC--GCGCC-----A
+RD0500                 GC--CC-GGG----------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCG---GG----CGCC-A
+AP000063.1/59179-59095 GC--G-GGG-----------------------------------------GUGCCCGAGCCUGGC---------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCC---CCG--------CA
+#=GC Match_Accuracy    99--9--999--------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969----96---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 64.8747
+#=GF AMAP              Incremental expected match accuracy improvement = 3.82958
+#=GF AMAP              Total improvement = 158.093
+RD0260                 GCGA---CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGG-U-CGCGCC-----A
+RD0500                 GC--CC-GGG----------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCG--GG----CGCC-A
+AP000063.1/59179-59095 GC--G-GGG-----------------------------------------GUGCCCGAGCCUGGC---------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCC--CCG--------CA
+#=GC Match_Accuracy    99--9--999--------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969---96---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 64.8707
+#=GF AMAP              Incremental expected match accuracy improvement = 3.82957
+#=GF AMAP              Total improvement = 161.923
+RD0260                 GCGA--CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGG-U-CGCGCC-----A
+RD0500                 GCC-C-GGG----------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCG--GG----CGCC-A
+AP000063.1/59179-59095 GCG--GGG-----------------------------------------GUGCCCGAGCCUGGC---------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCC--CCG--------CA
+#=GC Match_Accuracy    996---999--------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969---96---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 64.7759
+#=GF AMAP              Incremental expected match accuracy improvement = 1.91937
+#=GF AMAP              Total improvement = 163.842
+RD0260                 GCGA-CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGG-U-CGCGCC-----A
+RD0500                 GCC-CGGG----------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCG--GG----CGCC-A
+AP000063.1/59179-59095 GCG-GGG-----------------------------------------GUGCCCGAGCCUGGC---------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCC--CCG--------CA
+#=GC Match_Accuracy    996-9999--------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969---96---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 64.7729
+#=GF AMAP              Incremental expected match accuracy improvement = 1.91936
+#=GF AMAP              Total improvement = 165.762
+RD0260                 GCGA-CCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGGU-CGCGCC-----A
+RD0500                 GCC-CGGG----------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUC-GGG----CGCC-A
+AP000063.1/59179-59095 GCG-GGG-----------------------------------------GUGCCCGAGCCUGGC---------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCC-CCG--------CA
+#=GC Match_Accuracy    996-9999--------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969-996---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 63.5044
+#=GF AMAP              Incremental expected match accuracy improvement = 3.82666
+#=GF AMAP              Total improvement = 169.588
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGGU-CGCGCC-----A
+RD0500                 GCCCGGG----------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUC-GGG----CGCC-A
+AP000063.1/59179-59095 GCGGGG-----------------------------------------GUGCCCGAGCCUGGC---------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCC-CCG--------CA
+#=GC Match_Accuracy    9969999--------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969-996---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 63.4919
+#=GF AMAP              Incremental expected match accuracy improvement = 3.82664
+#=GF AMAP              Total improvement = 173.415
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA---------------AUG----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGGUCGCGCC-----A
+RD0500                 GCCCGGG----------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCGGG----CGCC-A
+AP000063.1/59179-59095 GCGGGG-----------------------------------------GUGCCCGAGCCUGGC---------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCG--------CA
+#=GC Match_Accuracy    9969999--------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969996---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 46.9817
+#=GF AMAP              Incremental expected match accuracy improvement = 3.79986
+#=GF AMAP              Total improvement = 177.215
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------AUG----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGGUCGCGCC-----A
+RD0500                 GCCCGGG---------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCGGG----CGCC-A
+AP000063.1/59179-59095 GCGGGGG----------------------------------------UGCCCGAGCCUGGC---------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCG--------CA
+#=GC Match_Accuracy    9969999-------------------------------------------------------------------------------------------------------------------------------------------9999999666966666969996---------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 28.1435
+#=GF AMAP              Incremental expected match accuracy improvement = 1.80704
+#=GF AMAP              Total improvement = 179.022
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------AUG----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGGUCGCGCC----A
+RD0500                 GCCCGGG---------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCGGGC---GCC-A
+AP000063.1/59179-59095 GCGGGGG----------------------------------------UGCCCGAGCCUGGC---------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCG-------CA
+#=GC Match_Accuracy    9969999-------------------------------------------------------------------------------------------------------------------------------------------99999996669666669699969-------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 22.3963
+#=GF AMAP              Incremental expected match accuracy improvement = 3.55484
+#=GF AMAP              Total improvement = 182.577
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------AUG----------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGG---------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGACG----------------------------------------CGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGG----------------------------------------UGCCCGAGCCUGGC---------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    9969999-------------------------------------------------------------------------------------------------------------------------------------------99999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 20.3503
+#=GF AMAP              Incremental expected match accuracy improvement = 1.78666
+#=GF AMAP              Total improvement = 184.363
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------AUG---------------------------------------------------------------------------------UGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGG---------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGAC---------------------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGG----------------------------------------UGCCCGAGCCUGGC--------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    9969999-----------------------------------------------------------------------------------------------------------------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 17.1751
+#=GF AMAP              Incremental expected match accuracy improvement = 3.52746
+#=GF AMAP              Total improvement = 187.891
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------AU--------------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGG--------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUCGUGAC---------------------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGG----------------------------------------UGCCCGAGCCUGGC-------------------------------------------CAAAGGGGUCGGGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    9969999----------------------------------------------------------------------------------------------------------------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 8.92739
+#=GF AMAP              Incremental expected match accuracy improvement = 1.00731
+#=GF AMAP              Total improvement = 188.898
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------AU-------------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGG--------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUC----------GUGAC----------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGG----------------------------------------UGCCCGAGCCUGGC--------------------------------------CAAAGGGGUCG----GGCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    9969999------------------------------------------------------------------------------------------------------5--------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 7.79037
+#=GF AMAP              Incremental expected match accuracy improvement = 0.982021
+#=GF AMAP              Total improvement = 189.88
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------AU------------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGG--------------------------------------------------------UGGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUC----------GUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGG----------------------------------------UGCCCGAGCCUGGC--------------------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    9969999------------------------------------------------------------------------------------------------------54------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 7.7106
+#=GF AMAP              Incremental expected match accuracy improvement = 1.47467
+#=GF AMAP              Total improvement = 191.355
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------AU-----------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGG----------------------------------------U---------------GGUGUAGUGGCCCAUCAUACGACCCUGUCACGGUC----------GUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGG----------------------------------------UGCCCGAGCCUGGC-------------------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    9969999----------------------------------------7------------------------------------------------------------54------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 7.14057
+#=GF AMAP              Incremental expected match accuracy improvement = 0.965723
+#=GF AMAP              Total improvement = 192.321
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--------------AU----------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGG----------------------------------------U---------------GGUGUAGUGGCCCAUCAUACGACCCUGUCACGGU---------CGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGG----------------------------------------UGCCCGAGCCUGGC------------------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    9969999----------------------------------------7----------------------------------------------------------454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 7.12735
+#=GF AMAP              Incremental expected match accuracy improvement = 2.83912
+#=GF AMAP              Total improvement = 195.16
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------AU----------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU------------------------------------------------------GGUGUAGUGGCCCAUCAUACGACCCUGUCACGGU---------CGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---------------------------------------GCCCGAGCCUGGC------------------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994-------------------------------------------------------------------------------------------------454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 6.46097
+#=GF AMAP              Incremental expected match accuracy improvement = 0.940364
+#=GF AMAP              Total improvement = 196.1
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------AU---------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU------------------------------------------------------GGUGUAGUGGCCCAUCAUACGACCCUGUCACGG--------UCGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---------------------------------------GCCCGAGCCUGGC-----------------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994-----------------------------------------------------------------------------------------------4454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 5.6482
+#=GF AMAP              Incremental expected match accuracy improvement = 0.909981
+#=GF AMAP              Total improvement = 197.01
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------AU--------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU------------------------------------------------------GGUGUAGUGGCCCAUCAUACGACCCUGUCACG-------GUCGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---------------------------------------GCCCGAGCCUGGC----------------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994---------------------------------------------------------------------------------------------44454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 5.17348
+#=GF AMAP              Incremental expected match accuracy improvement = 0.876212
+#=GF AMAP              Total improvement = 197.886
+RD0260                 GCGACCGGGGCUGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-------------AU-------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU------------------------------------------------------GGUGUAGUGGCCCAUCAUACGACCCUGUCAC------GGUCGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---------------------------------------GCCCGAGCCUGGC---------------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994-------------------------------------------------------------------------------------------444454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 3.88003
+#=GF AMAP              Incremental expected match accuracy improvement = 0.910192
+#=GF AMAP              Total improvement = 198.796
+RD0260                 GCGACCGGGGCU----------GGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--AU-------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU-----------------------------------------------------GGUGUAGUGGCCCAUCAUACGACCCUGUCAC------GGUCGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU----GCCCGAGCCUG----------------------------------GC---------------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994--------------4---------------------------------------------------------------------------444454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 3.71933
+#=GF AMAP              Incremental expected match accuracy improvement = 0.88134
+#=GF AMAP              Total improvement = 199.678
+RD0260                 GCGACCGGGGC---------UGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA--AU-------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU----------------------------------------------------GGUGUAGUGGCCCAUCAUACGACCCUGUCAC------GGUCGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---GCCCGAGCCUG----------------------------------GC---------------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994------------44---------------------------------------------------------------------------444454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 3.50846
+#=GF AMAP              Incremental expected match accuracy improvement = 0.875746
+#=GF AMAP              Total improvement = 200.554
+RD0260                 GCGACCGGGGC---------UGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-AU-------------------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU---------------------------------------------------GGUGUAGUGGCCCAUCAUACGACCCUGUCAC------GGUCGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---GCCCGAGCCUGG---------------------------------C---------------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994------------444-------------------------------------------------------------------------444454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 3.09384
+#=GF AMAP              Incremental expected match accuracy improvement = 1.6038
+#=GF AMAP              Total improvement = 202.157
+RD0260                 GCGACCGGGGC---------U--------GGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-AU----------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU-------------GGUGUAGUG-------------------------------------GCCCAUCAUACGACCCUGUCAC------GGUCGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---GCCCGAGCCU--------GG---------------------------------C------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994------------4--------24----------------------------------------------------------------444454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 3.03487
+#=GF AMAP              Incremental expected match accuracy improvement = 1.55164
+#=GF AMAP              Total improvement = 203.709
+RD0260                 GCGACCGGGGC----------------UGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-AU----------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU------------GGUGUAGUG-------------------------------------GCCCAUCAUACGACCCUGUCAC------GGUCGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---GCCCGAGCC-------UGG---------------------------------C------------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994-------------------224----------------------------------------------------------------444454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.91914
+#=GF AMAP              Incremental expected match accuracy improvement = 1.55527
+#=GF AMAP              Total improvement = 205.264
+RD0260                 GCGACCGGGGC----------------UGGCUUGGUAAUGGUACUCCCCUGUCACGGGAGAGA-AU---------------------------------------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU------------GGUGUAGUGG------------------------------------CCCAUCAUACGACCCUGUCAC------GGUCGUGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---GCCCGAGCC-------UGG---------------------------------C-----------------------CAAAGGGGUCGG---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994-------------------224---------------------------------------------------------------444454------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.77794
+#=GF AMAP              Incremental expected match accuracy improvement = 1.16348
+#=GF AMAP              Total improvement = 206.428
+RD0260                 GCGACCGGGGC----------------UGGCUUGGUAAUGGUACUCCCCUGUCACGGGA--------------------------------GAGAAU-------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU------------GGUGUAGUGG------------------------------CCCAUCAUACGACCCUGUCAC------GGUCG-----UGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---GCCCGAGCC-------UGG-----------------------------C---------------------CAAAGGGGUCG-----G---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994-------------------224---------------------------------------------------------44441-----4------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.65764
+#=GF AMAP              Incremental expected match accuracy improvement = 0.787642
+#=GF AMAP              Total improvement = 207.215
+RD0260                 GCGACCGGGGC---------------UGGCUUGGUAAUGGUACUCCCCUGUCACGGGA--------------------------------GAGAAU-------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU---G--------GUGUAGUGG------------------------------CCCAUCAUACGACCCUGUCAC------GGUCG-----UGAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---GCCCGAGCC------UGG-----------------------------C---------------------CAAAGGGGUCG-----G---GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994---3--------------224---------------------------------------------------------44441-----4------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.57587
+#=GF AMAP              Incremental expected match accuracy improvement = 1.08843
+#=GF AMAP              Total improvement = 208.304
+RD0260                 GCGACCGGGGC---------------UGGCUUGGUAAUGGUACUCCCCUGUCACGGGA--------------------------------GAGAAU------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU---G--------GUGUAGUGG------------------------------CCCAUCAUACGACCCUGUCAC------GGUCGU----GAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU---GCCCGAGCC------UGG-----------------------------C---------------------CAAAGGGGUCGG-------GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994---3--------------224---------------------------------------------------------444411----------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.49208
+#=GF AMAP              Incremental expected match accuracy improvement = 0.630984
+#=GF AMAP              Total improvement = 208.935
+RD0260                 GCGACCGGGG--------C------UGGCUUGGUAAUGGUACUCCCCUGUCACGGGA--------------------------------GAGAAU------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU--G--------GUGUAGUGG------------------------------CCCAUCAUACGACCCUGUCAC------GGUCGU----GAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU--GCCCGAGCC------UGG-----------------------------C---------------------CAAAGGGGUCGG-------GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994--3-------3------224---------------------------------------------------------444411----------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.483
+#=GF AMAP              Incremental expected match accuracy improvement = 1.08455
+#=GF AMAP              Total improvement = 210.019
+RD0260                 GCGACCGGGG--------C------UGGCUUGGUAAUGGUACUCCCCUGUCACGGG-------------------------------AGAGAAU------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU--G--------GUGUAGUGG-----------------------------CCCAUCAUACGACCCUGUCAC------GGUCGU----GAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU--GCCCGAGCC------UGG----------------------------C---------------------CAAAGGGGUCGG-------GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994--3-------3------224--------------------------------------------------------444311----------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.4314
+#=GF AMAP              Incremental expected match accuracy improvement = 1.06841
+#=GF AMAP              Total improvement = 211.088
+RD0260                 GCGACCGGGG--------C------UGGCUUGGUAAUGGUACUCCCCUGUCACGG------------------------------GAGAGAAU------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU--G--------GUGUAGUGG----------------------------CCCAUCAUACGACCCUGUCAC------GGUCGU----GAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU--GCCCGAGCC------UGG---------------------------C---------------------CAAAGGGGUCGG-------GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994--3-------3------224-------------------------------------------------------443311----------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.31981
+#=GF AMAP              Incremental expected match accuracy improvement = 1.03263
+#=GF AMAP              Total improvement = 212.12
+RD0260                 GCGACCGGGG--------C------UGGCUUGGUAAUGGUACUCCCCUGUCACG-----------------------------GGAGAGAAU------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU--G--------GUGUAGUGG---------------------------CCCAUCAUACGACCCUGUCAC------GGUCGU----GAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU--GCCCGAGCC------UGG--------------------------C---------------------CAAAGGGGUCGG-------GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994--3-------3------224------------------------------------------------------433311----------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.28389
+#=GF AMAP              Incremental expected match accuracy improvement = 0.661401
+#=GF AMAP              Total improvement = 212.782
+RD0260                 GCGACCGGGG--------C------UGGCUUGGUAAUGGUACUCCCCUGUCACG----------------------------GGAGAGAAU------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU--G--------GUGUAGUGG--------------------------CCCAUCAUACGACCCUGUCAC------GGUCGU----GAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU--GCCCGAGCC------UGGC----------------------------------------------CAAAGGGGUCGG-------GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994--3-------3------2243----------------------------------------------------433311----------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.06159
+#=GF AMAP              Incremental expected match accuracy improvement = 0.935351
+#=GF AMAP              Total improvement = 213.717
+RD0260                 GCGACCGGGG--------C------UGGCUUGGUAAUGGUACUCCCCUGUCAC---------------------------GGGAGAGAAU------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU--G--------GUGUAGUGG-------------------------CCCAUCAUACGACCCUGUCAC------GGUCGU----GAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU--GCCCGAGCC------UGGC---------------------------------------------CAAAGGGGUCGG-------GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994--3-------3------2243---------------------------------------------------333311----------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+#=GF AMAP              Alignment at edge-weight = 2.04359
+#=GF AMAP              Incremental expected match accuracy improvement = 0.584415
+#=GF AMAP              Total improvement = 214.302
+RD0260                 GCGACCGGGG--------C-----UGGCUUGGUAAUGGUACUCCCCUGUCAC---------------------------GGGAGAGAAU------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU--GG-------UGUAGUGG-------------------------CCCAUCAUACGACCCUGUCAC------GGUCGU----GAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU--GCCCGAGCC-----UGGC---------------------------------------------CAAAGGGGUCGG-------GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994--32------3-----2243---------------------------------------------------333311----------------------------------899999996669666669699968------9
+//
+# STOCKHOLM 1.0
+RD0260                 GCGACCGGGG--------C-----UGGCUUGGUAAUGGUACUCCCCUGUCAC---------------------------GGGAGAGAAU------------------------------GUGGGUUCAAAUCCCAUCGGUCGCGCC---A
+RD0500                 GCCCGGGU--GG-------UGUAGUGG-------------------------CCCAUCAUACGACCCUGUCAC------GGUCGU----GAC---------------------------GCGGGUUCgAAUCCCGCCUCGGGC---GCCA
+AP000063.1/59179-59095 GCGGGGGU--GCCCGAGCC-----UGGC---------------------------------------------CAAAGGGGUCGG-------GCUCAGGACCCGAUGGCGUAGGCCUGCGUGGGUUCAAAUCCCACCCCCCGC------A
+#=GC Match_Accuracy    99699994--32------3-----2243---------------------------------------------------333311----------------------------------899999996669666669699968------9
+//
