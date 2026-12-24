@@ -35,8 +35,8 @@ the same expected files.
   alignment envelope, the fold envelopes or both (`-xbp` relaxes a given
   structure);
 - progressive multiple alignment, liberal and conservative (`-p`,
-  `--noshow-intermediates`, `-utr`, `-con`)
-  and sequence annealing (`-ama`, `-cr`, `-gf`, `-ewt`, `-gui`);
+  `--noshow-intermediates`, `-utr`, `-con`), and sequence annealing
+  (`-ama`, `-cr`, `-gf`, `-ewt`, `-gui`);
 - the posterior probability matrices (`-paf`, `-pff`);
 - saving and loading the grammar set (`-sg`, `-lg`), and training each of
   its three grammars (`-tf`, `-ta`, `-tc`).

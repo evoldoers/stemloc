@@ -11,6 +11,7 @@ trna-max-hits            $EXAMPLES/dynalign.trna -l -mh 3
 trna-min-score           $EXAMPLES/dynalign.trna -l -mh 3 -ms 10
 trna-paramset            $EXAMPLES/dynalign.trna -ps 2
 trna-memory-limit        $EXAMPLES/dynalign.trna -mb 20
+trna-memory-ample        $EXAMPLES/dynalign.trna -mb 4096
 trna-envelopes-too-tight $EXAMPLES/dynalign.trna -na 1 -nf 1
 
 # Alignments and structures given in the input

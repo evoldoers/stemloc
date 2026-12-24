@@ -661,7 +661,7 @@ void Stemloc::init_align_env (Pair_envelope& pair_env, const Named_profile& npx,
   CTAG(6,STEMLOC) << "Finding alignment envelope for sequences '" << npx.name << "' and '" << npy.name << "'\n";
 
   // figure out how much memory is available
-  unsigned long max_bytes = max_megabytes << 20;
+  unsigned long max_bytes = ((unsigned long) max_megabytes) << 20;
   const bool need_inside_outside =
     use_ama
     ? true
