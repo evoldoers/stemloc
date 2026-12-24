@@ -285,11 +285,8 @@ void Pair_CFG_DP_matrix::show (ostream& o) const
   o.precision (old_prec);
 }
 
-sstring Pair_CFG_DP_matrix::cfg_dump() const
+void Pair_CFG_DP_matrix::cfg_dump (ostream& dump) const
 {
-  // until sstring::operator<<(int) bug is fixed, we use the following hack
-  ostream& dump = CLOGERR;
-  //  sstring dump;
   dump << "Pair CFG:\n";
   cfg.show (dump);
   dump << "Envelope X:\n";
@@ -298,8 +295,6 @@ sstring Pair_CFG_DP_matrix::cfg_dump() const
   yenv.dump (dump);
   dump << "Pair CFG DP matrix:\n";
   show (dump);
-  //  return dump;
-  return sstring();
 }
 
 void Pair_CFG_DP_matrix::show_expanded_trace (const Pair_CFG_parse_tree& parse_tree, ostream& out, bool outside) const
@@ -1152,7 +1147,10 @@ vector<int> Pair_CYK_matrix::traceback() const
 void Pair_CYK_matrix::traceback_from (int xsubseq_idx, int ysubseq_idx, int traceback_state, vector<int>& path, bool prepend_Start_state) const
 {
   if (traceback_state == HMM_state_enum::UndefinedState)
-    THROWEXPR (cfg_dump() << "Traceback start co-ords undefined");
+    {
+      cfg_dump (CLOGERR);
+      THROWEXPR ("Traceback start co-ords undefined");
+    }
 
   if (final_score == -InfinityScore)
     THROWEXPR ("Final score is -infinity; traceback likely to break");
@@ -1270,7 +1268,10 @@ void Pair_CYK_matrix::traceback_from (int xsubseq_idx, int ysubseq_idx, int trac
 		  ysubseq_idx = by->r;
 		  goto CYK_FoundBifurcation;
 		}
-	  THROWEXPR (cfg_dump() << "Pair CFG: traceback failed (couldn't find bifurcation) at xi=" << xsubseq_idx << ", yi=" << ysubseq_idx << ", state=" << traceback_state);
+	  {
+	    cfg_dump (CLOGERR);
+	    THROWEXPR ("Pair CFG: traceback failed (couldn't find bifurcation) at xi=" << xsubseq_idx << ", yi=" << ysubseq_idx << ", state=" << traceback_state);
+	  }
 	CYK_FoundBifurcation:
 	  state_stack.push_back (r);
 	  traceback_state = l;
@@ -1303,7 +1304,10 @@ void Pair_CYK_matrix::traceback_from (int xsubseq_idx, int ysubseq_idx, int trac
 		    traceback_state = *d;
 		    goto CYK_FoundEmit;
 		  }
-	      THROWEXPR (cfg_dump() << "Pair CFG: traceback failed at xi=" << xsubseq_idx << ", yi=" << ysubseq_idx << ", state=" << traceback_state);
+	      {
+	        cfg_dump (CLOGERR);
+	        THROWEXPR ("Pair CFG: traceback failed at xi=" << xsubseq_idx << ", yi=" << ysubseq_idx << ", state=" << traceback_state);
+	      }
 	    }
 	CYK_FoundEmit:
 	  xsubseq_idx = destx_idx;
@@ -1623,7 +1627,10 @@ void Pair_KYC_matrix::traceback_from_transition (int xsubseq_idx, int ysubseq_id
 	      }
 
       // if we get here, then traceback failed
-      THROWEXPR (cfg_dump() << "Pair CFG: traceback failed at xi=" << xsubseq_idx << ", yi=" << ysubseq_idx << ", state=" << traceback_state);
+      {
+        cfg_dump (CLOGERR);
+        THROWEXPR ("Pair CFG: traceback failed at xi=" << xsubseq_idx << ", yi=" << ysubseq_idx << ", state=" << traceback_state);
+      }
 
     KYC_FoundTransition:
       xsubseq_idx = srcx_idx;

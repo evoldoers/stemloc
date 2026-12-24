@@ -106,7 +106,6 @@ struct Transition_matrix : Grammar_state_enum, Stream_saver
 
 typedef Transition_matrix<Score> Transition_scores;
 
-//typedef Transition_matrix<bfloat> Transition_bfloats;
 
 typedef Transition_matrix<PFunc> Transition_funcs;
 

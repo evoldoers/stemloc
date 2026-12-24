@@ -526,14 +526,10 @@ class MultiSequenceDag {
     indexes.sort();
     list<int>::iterator idxIter = indexes.begin();
     for (unsigned i = 0; i < rBackward.size(); i++) {
-      //      if (outputForGUI)
-      //	cout << rBackward[0]->GetIndex() << ' ';
       rBackward[0]->SetIndex(*(idxIter++));
       pop_heap(rBackward.begin(),rBackward.end() - i,greater_index());
     }
     for (unsigned i = 0; i < rForward.size(); i++) {
-      //      if (outputForGUI)
-      //	cout << rForward[0]->GetIndex() << ' ';
       rForward[0]->SetIndex(*(idxIter++));
       pop_heap(rForward.begin(),rForward.end() - i,greater_index());
     }
@@ -670,17 +666,10 @@ class MultiSequenceDag {
       col1 = lBound;
       col2 = uBound;
     } else {
-      //      if (outputForGUI)
-      //	cout << "Reorder ";
       Reorder(rForward, rBackward);
-      //      if (outputForGUI)
-      //	cout << endl;
     }
     newEdge->sourceColumn = col1;
     newEdge->targetColumn = col2;
-    //    if (outputForGUI)
-    //      cout << "Merge " << col2->GetIndex() << ' ' << col1->GetIndex() << endl;
-    //    Merge(newEdge);
     Merge (newEdge, delta);
     oldColumns.push_back(col2);              // keep pointers to old columns for later memory deallocation
     columns.remove(col2);
@@ -842,7 +831,8 @@ class MultiSequenceDag {
     priority_queue<Edge*, vector<Edge*>, smaller_weight> edges;
     Edge *edge;
     int guiFrame = 0;
-    cerr << "Creating candidate edge list" << endl;
+    if (enableVerbose)
+      cerr << "Creating candidate edge list" << endl;
     if (outputForGUI && guiStartWeight == numeric_limits<float>::max()) {
       cout << "Weight " << numeric_limits<float>::max() << endl << 
 	this->GetSequences() << endl;
@@ -900,7 +890,6 @@ class MultiSequenceDag {
       }
       if (enableVerbose)
 	cerr << "Adding edge" << endl << *edge;
-      //      int result = AddEdge(edge);
       int result = AddEdge (edge, delta);
       if (enableVerbose) {
 	if (result)

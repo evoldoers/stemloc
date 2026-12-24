@@ -121,7 +121,11 @@ void Stemloc::init_opts()
   opts.print ("References\n");
   opts.print ("----------\n");
   opts.print ("Holmes I, 2005.  Accelerated probabilistic inference of RNA structure evolution.\n");
-  opts.print ("BMC Bioinformatics 6:73.   http://www.biomedcentral.com/1471-2105/6/73\n");
+  opts.print ("BMC Bioinformatics 6:73.  https://doi.org/10.1186/1471-2105-6-73\n");
+  opts.print ("\n");
+  opts.print ("Bradley RK, Pachter L, Holmes I, 2008.  Specific alignment of structured RNA:\n");
+  opts.print ("stochastic grammars and sequence annealing.  Bioinformatics 24:2677-2683.\n");
+  opts.print ("https://doi.org/10.1093/bioinformatics/btn495\n");
 
 }
 
@@ -367,9 +371,8 @@ void Stemloc::init_multi_fold_env (Fold_envelope& env, const Named_profile& np, 
   
   // create envelope
   // if a fold string was specified in the input data, this overrides the local fold string.
-  // FIXME: this is not quite right, because '-xbp' option might have added extra basepairs;
-  // what we should really do is merge the local fold string with the global one when we create
-  // the local fold string in the first place, but i'm feeling too lazy to fix this today (NYE'03).
+  // FIXME: this is not quite right, because the '-xbp' option might have added extra basepairs;
+  // the local fold string should be merged with the global one when the local fold string is created.
   if (!got_from_cache)
     if (!attempt_init_from_fold_string (env, np))
       {
@@ -564,7 +567,7 @@ void Stemloc::build_pairwise_alignments()
 		// build the DP matrix
 		const Pair_CYK_matrix cyk (npx, npy, envx, envy, pair_cfg[best_param_set], pair_env, !global);
 		if (CTAGGING(1,STEMLOC_DP))
-		  CL << cyk.cfg_dump();
+		  cyk.cfg_dump (CL);
 		    
 		// test for -inf score
 		if (cyk.final_score == -InfinityScore && hit == 1)
@@ -1012,7 +1015,7 @@ Stockade Stemloc::build_conservative_multiple_alignment (const Pair_CFG_alignmen
 	      // build the DP matrix
 	      const Pair_CYK_matrix cyk (npx, npy, xenv, yenv, pair_cfg[best_param_set], pair_env, !global);
 	      if (CTAGGING(1,STEMLOC_DP))
-		CL << cyk.cfg_dump();
+		cyk.cfg_dump (CL);
 	      // get CYK score
 	      const Score cyk_sc = cyk.final_score;
 	      // print log message
@@ -1178,7 +1181,7 @@ Stockholm Stemloc::build_liberal_multiple_alignment (const Pair_CFG_alignment& s
 	      // build the DP matrix
 	      const Pair_CYK_matrix cyk (npx, npy, xenv, yenv, pair_cfg[best_param_set], pair_env, false);
 	      if (CTAGGING(1,STEMLOC_DP))
-		CL << cyk.cfg_dump();
+		cyk.cfg_dump (CL);
 	      // get CYK score
 	      const Score cyk_sc = cyk.final_score;
 	      // print log message

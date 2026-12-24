@@ -152,7 +152,6 @@ bool Alignment_path::advance_cursor_to_next_parent_step (const Row_pair& pair, c
 
   while (1)
     {
-      //      CLOG(1) << "p" << parent << ":" << pcursor << " ";
 
       if (++pcursor == ppath.columns())                                                                   // is final column
 	{
@@ -182,7 +181,6 @@ bool Alignment_path::advance_child_dependent_cursors (const Row_pair& pair, cons
   bool found_dependents        = 0;
   bool dependents_still_active = 0;
 
-  //  CLOG(1) << "c" << child << "(";
   
   for_const_contents (Row_index_set, children[child], c)
     {
@@ -195,7 +193,6 @@ bool Alignment_path::advance_child_dependent_cursors (const Row_pair& pair, cons
 	}
     }
 
-  //  CLOG(1) << ")";
   
   return !found_dependents || dependents_still_active;}
 
@@ -208,7 +205,6 @@ bool Alignment_path::add_child_step_to_buffer (const Row_pair& pair, const Decom
   col_data[child] = 1;
   if (parent != -1) col_data[parent] = 0;
 
-  //  CLOG(1) << "b" << child << ":" << cursor[pair] << " ";
   
   bool ok = advance_child_dependent_cursors (pair, decomp, children, squash_columns, cursor, col_data);
   if (ok)

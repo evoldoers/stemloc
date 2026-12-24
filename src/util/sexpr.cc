@@ -31,13 +31,11 @@ void SExpr::init (Ptr begin, Ptr end, bool allow_quotes)
       switch (state)
 	{
 	case InComment:
-	  //	  CLOGERR << "InComment " << *ptr << '\n';
 	  if (*ptr == '\n' || *ptr == '\r')
 	    state = Between;
 	  break;
 
 	case InAtom:
-	  //	  CLOGERR << "InAtom " << *ptr << '\n';
 	  switch (*ptr)
 	    {
 	    case ' ':
@@ -60,7 +58,6 @@ void SExpr::init (Ptr begin, Ptr end, bool allow_quotes)
 	  break;
 
 	case InQuotes:
-	  //	  CLOGERR << "InQuotes " << *ptr << '\n';
 	  if (!allow_quotes)
 	    THROWEXPR ("SExpr: This program uses a limited S-expression format in which quoted atoms are not allowed.\nContext '" << get_context (ptr, begin) << "'");
 	  current.atom.is_quoted = true;
@@ -82,7 +79,6 @@ void SExpr::init (Ptr begin, Ptr end, bool allow_quotes)
 	  break;
 
 	case EscapedInQuotes:
-	  //	  CLOGERR << "EscapedInQuotes " << *ptr << '\n';
 	  switch (*ptr)
 	    {
 	    case 'n':
@@ -105,7 +101,6 @@ void SExpr::init (Ptr begin, Ptr end, bool allow_quotes)
 	  break;
 
 	case Between:
-	  //	  CLOGERR << "Between " << *ptr << '\n';
 	  switch (*ptr)
 	    {
 	    case ' ':

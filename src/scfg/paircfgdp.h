@@ -174,7 +174,7 @@ public:
   // display
   void show (ostream& o) const;
   void show_expanded_trace (const Pair_CFG_parse_tree& parse_tree, ostream& out, bool outside = FALSE) const;
-  sstring cfg_dump() const;  // for debugging; dumps CFG + matrix
+  void cfg_dump (ostream& dump) const;  // for debugging; dumps CFG + matrix
 };
 
 // Summary statistics for an ensemble of parse trees: specifically, subseq-pair hit counts

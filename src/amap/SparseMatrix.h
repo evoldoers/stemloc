@@ -107,9 +107,6 @@ class SparseMatrix {
       }
       rowSize[i] = dataPtr - rowPtrs[i];
     }
-    
-    //    for (int i = 0; i < seq1Length + seq2Length + 2; i++)
-    //      gapPosteriors[i] = *(postPtr++);
   }
 
   /////////////////////////////////////////////////////////////////

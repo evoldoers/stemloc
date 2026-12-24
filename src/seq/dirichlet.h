@@ -87,13 +87,6 @@ struct Dirichlet_assignment
 // Dirichlet prior
 struct Dirichlet_prior
 {
-  // Strict-weak-ordering functor for testing whether two Dirichlet_assignments refer to the same Multigroup
-  //  struct Compare_multigroups
-  //  {
-  //    bool operator() (const Multigroup& l, const Multigroup& r) const
-  //    { return lexicographical_compare (l.begin(), l.end(), r.begin(), r.end()); }
-  //  };
-
   // typedef for a set of Dirichlet_assignments
   typedef map <Multigroup, Dirichlet_assignment> Assignment_set;
 

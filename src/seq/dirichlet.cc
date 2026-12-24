@@ -66,11 +66,9 @@ void Dirichlet_mixture::postcalc_optimise_scores (const PCounts& pcounts,
 	      cpt_val[var_idx] = abs (pcounts[pgroups[group_idx]][var_idx]) + alpha[cpt][group_idx][var_idx];
 	      norm += cpt_val[var_idx];
 	    }
-	  //	  CLOG(6) << "cpt_val#" << cpt << ": (" << cpt_val << ")\n";
 	  for (int var_idx = 0; var_idx < vars(group_idx); ++var_idx)
 	    avg_val[var_idx] += posterior[cpt] * cpt_val[var_idx] / norm;
 	}
-      //      CLOG(6) << "avg_val" << ": (" << avg_val << ")\n";
       for (int var_idx = 0; var_idx < vars(group_idx); ++var_idx)
 	pscores[pgroups[group_idx]][var_idx] = Prob2Score (avg_val[var_idx]);
     }

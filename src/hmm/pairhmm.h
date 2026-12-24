@@ -351,9 +351,6 @@ Score Pair_emit_score_calculator::calc_emit_score (int state, int xpos, int ypos
     case Pair_HMM_scores::EmitX: sc = calc_single_emit_score (hmm.single_emit[state], xseq[xpos-1]); break;
     case Pair_HMM_scores::EmitY: sc = calc_single_emit_score (hmm.single_emit[state], yseq[ypos-1]); break;
     case Pair_HMM_scores::EmitXY: sc = calc_symbol_score_map_inner_product ((*xseq_evolved[state])[xpos-1], yseq[ypos-1]); break;
-      // this is what the old 'case' used to be. calc_pair_emit_score() is slower than calc_symbol_score_map_inner_product().
-      //
-      //	case Pair_HMM_scores::EmitXY: sc = calc_pair_emit_score (hmm.pair_emit[state], xseq[xpos-1], yseq[ypos-1]); break;
     default: sc = -InfinityScore; break;
     }
   return sc;

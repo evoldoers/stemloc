@@ -50,8 +50,6 @@ Score_fns::~Score_fns()
 {
   // only cleanup once
   if (--nifty_counter == 0) {
-    // following warning message is commented out cos basically it's just a pain in the arse, especially when using multiple processes
-    // if (overflows > 10000) cerr << "warning -- " << overflows << " log(1+e^-x) lookup overflows\n";
     delete[] score_pr_sum_lookup;
     delete[] score2prob_lookup;
   }

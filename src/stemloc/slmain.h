@@ -94,13 +94,6 @@ struct Stemloc
   sstring palign_prefix; /// prefix for files holding posterior alignment probabilities
   sstring pfold_prefix;  /// prefix for files holding posterior fold probabilities
 
-  // Commented-out model comparison stuff:
-  // sstring loadcds;
-  // sstring traincds;
-  // sstring savecds;
-  // bool do_pairwise_model_comparison;
-  // sstring schedule_filename;
-
   // constants
   const Alphabet& alphabet;
 
