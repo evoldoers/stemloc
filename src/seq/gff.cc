@@ -1,7 +1,6 @@
 #include <algorithm>
 #include "seq/gff.h"
 #include "util/logfile.h"
-#include "util/vector_output.h"
 
 Regexp GFF::regexp ("^[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*$");
 

@@ -8,7 +8,6 @@
 #include <set>
 
 #include "util/sstring.h"
-#include "util/Regexp.h"
 
 struct SExpr_atom : sstring
 {

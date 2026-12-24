@@ -1,7 +1,5 @@
 #include "seq/psexpr.h"
 #include "seq/pkeywords.h"
-#include "seq/alignment.h"
-#include "util/vector_output.h"
 
 using std::fixed;
 

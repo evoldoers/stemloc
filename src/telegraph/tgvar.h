@@ -2,7 +2,6 @@
 #define TGVAR_INCLUDED
 
 #include "seq/pvar.h"
-#include "seq/dirichlet.h"
 
 // I/O adaptor for PScores object
 struct Telegraph_PScores_adaptor

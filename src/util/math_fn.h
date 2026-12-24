@@ -7,10 +7,6 @@
 #include <algorithm>
 #include <complex>
 
-#include "util/multi_array.h"
-#include "util/array2d.h"
-#include "util/dexception.h"
-#include "util/logfile.h"
 
 using namespace std;
 

@@ -1,8 +1,6 @@
 #ifndef TRANSMAT_INCLUDED
 #define TRANSMAT_INCLUDED
 
-#include "seq/alignment.h"
-#include "seq/local.h"
 #include "seq/pfunc.h"
 //#include "protpal/algebras.h"
 

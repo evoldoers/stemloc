@@ -1,8 +1,6 @@
 #ifndef SINGLETMPL_INCLUDED
 #define SINGLETMPL_INCLUDED
 
-#include "seq/alignment.h"
-#include "seq/local.h"
 #include "hmm/transmat.h"
 
 // import Grammar_state_enum

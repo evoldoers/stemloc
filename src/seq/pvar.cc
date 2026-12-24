@@ -1,5 +1,4 @@
 #include "seq/pvar.h"
-#include "util/dexception.h"
 
 void PVar::show (ostream& o, const vector<vector<sstring> >* group_suffix, bool no_group_prefix, bool quote_special_chars) const
 {

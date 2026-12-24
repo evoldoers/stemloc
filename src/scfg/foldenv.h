@@ -6,7 +6,6 @@
 #include "util/sstring.h"
 #include "seq/biosequence.h"
 #include "seq/stockholm.h"
-#include "seq/gff.h"
 #include "util/strsaver.h"
 #include "hmm/pairenv.h"
 

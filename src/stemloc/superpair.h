@@ -2,7 +2,6 @@
 #define SUPERPAIR_INCLUDED
 
 #include "scfg/pairpcfg.h"
-#include "seq/dirichlet.h"
 
 class Super_pair : public Odds_PCFG
 {

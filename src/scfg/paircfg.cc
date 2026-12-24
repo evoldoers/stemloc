@@ -1,7 +1,6 @@
 #include <stack>
 #include "scfg/paircfg.h"
 #include "seq/stockholm.h"
-#include "util/vector_output.h"
 
 #define _CFGIDX_N 0
 #define _CFGIDX_0 1

@@ -3,14 +3,7 @@
 
 #include <math.h>
 
-#include "stemloc/superstem.h"
-#include "stemloc/quickalign.h"
-#include "stemloc/superpair.h"
-#include "util/logfile.h"
-#include "util/vector_output.h"
 #include "seq/stockholm.h"
-#include "telegraph/tgvar.h"
-#include "scfg/paircfgem.h"
 #include "hmm/pairhmmem.h"
 #include "scfg/postenv.h"
 #include "stemloc/sldefaults.h"

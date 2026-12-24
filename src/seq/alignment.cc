@@ -2,9 +2,7 @@
 #include <algorithm>
 
 #include "util/macros.h"
-#include "util/istream_get_iterator.h"
 #include "seq/alignment.h"
-#include "util/Regexp.h"
 #include "util/logfile.h"
 
 Alignment_path::Alignment_path (int rows, int cols)

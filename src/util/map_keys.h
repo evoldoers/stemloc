@@ -4,6 +4,7 @@
 #include <map>
 #include <vector>
 #include <algorithm>
+#include "util/macros.h"
 
 template <class Key, class T, class Compare, class Alloc>
 vector<Key> map_keys (const map<Key,T,Compare,Alloc>& m)

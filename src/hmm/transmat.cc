@@ -1,7 +1,5 @@
 #include <algorithm>
-#include "hmm/singlehmm.h"
 #include "hmm/singledp.h"
-#include "util/rnd.h"
 
 Score Transition_methods::path_transition_score (const Transition_scores& ts, const vector<int>& state_path)
 {

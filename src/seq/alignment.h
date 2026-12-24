@@ -8,7 +8,6 @@
 #include <algorithm>
 #include <numeric>
 #include "seq/biosequence.h"
-#include "util/nstring.h"
 #include "util/strsaver.h"
 
 #define DEFAULT_GAP_CHARS "-._"

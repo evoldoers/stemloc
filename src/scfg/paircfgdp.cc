@@ -2,7 +2,6 @@
 #include <deque>
 #include "scfg/paircfgdp.h"
 #include "util/math_fn.h"
-#include "util/vector_output.h"
 
 #define CFGDP_REPORT_INTERVAL 3000000  /* number of bifurcations between logfile messages during DP */
 

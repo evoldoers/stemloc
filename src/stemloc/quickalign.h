@@ -2,7 +2,6 @@
 #define QUICKALIGN_INCLUDED
 
 #include "hmm/pairphmm.h"
-#include "seq/dirichlet.h"
 
 // simple, trainable pair HMM for finding local homology using CFG_alphabet
 // similar to the "ABC" model -- tries to maintain diagonals

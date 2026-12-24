@@ -7,7 +7,6 @@
 #include "util/logfile.h"
 #include "util/Regexp.h"
 #include "util/vector_output.h"
-#include "util/nstring.h"
 
 #define CHAR2INT_TABLE_SIZE 256
 

@@ -3,6 +3,10 @@
 #ifndef ISTREAM_GET_ITERATOR
 #define ISTREAM_GET_ITERATOR
 
+#include <iostream>
+
+using namespace std;
+
 class istream_get_iterator
 {
   friend inline bool operator==(const istream_get_iterator&__x,

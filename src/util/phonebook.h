@@ -2,7 +2,7 @@
 #define PHONEBOOK_INCLUDED
 
 #include <map>
-#include "util/macros.h"
+#include "util/sstring.h"
 
 // Phonebook class (map from sstring to int)
 

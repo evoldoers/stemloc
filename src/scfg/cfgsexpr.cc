@@ -1,6 +1,5 @@
 #include "scfg/cfgsexpr.h"
 #include "scfg/cfgkeywords.h"
-#include "seq/pkeywords.h"
 
 // pseudocount for all Dirichlet priors
 #define GRAMSET_DIRICHLET_PSEUDOCOUNT 0.1

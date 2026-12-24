@@ -2,7 +2,6 @@
 #define DOTPLOT_INCLUDED
 
 
-#include "util/strsaver.h"
 #include "util/array2d.h"
 #include "seq/biosequence.h"
 #include "util/score.h"

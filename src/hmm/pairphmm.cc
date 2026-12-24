@@ -1,5 +1,4 @@
 #include "hmm/pairphmm.h"
-#include "util/vector_output.h"
 
 Pair_PHMM::Pair_PHMM (Pair_HMM<PFunc>& hmm)
   : Pair_HMM<PFunc> (hmm),

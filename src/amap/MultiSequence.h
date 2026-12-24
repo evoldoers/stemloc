@@ -17,7 +17,6 @@
 
 #include "amap/SafeVector.h"
 #include "amap/Sequence.h"
-#include "amap/FileBuffer.h"
 
 #include "seq/biosequence.h"
 #include "seq/stockholm.h"

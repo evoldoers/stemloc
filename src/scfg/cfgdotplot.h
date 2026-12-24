@@ -1,7 +1,6 @@
 #ifndef CFGDOTPLOT_INCLUDED
 #define CFGDOTPLOT_INCLUDED
 
-#include "util/array2d.h"
 #include "amap/dotplot.h"
 #include "scfg/paircfgdp.h"
 

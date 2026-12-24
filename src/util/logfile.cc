@@ -1,6 +1,4 @@
-#include "util/vector_output.h"
 #include "util/logfile.h"
-#include "util/map_keys.h"
 #include "util/logtags.h"
 
 Log_streambuf clog_streambuf;

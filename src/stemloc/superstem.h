@@ -2,7 +2,6 @@
 #define SUPERSTEM_INCLUDED
 
 #include "scfg/pairpcfg.h"
-#include "seq/dirichlet.h"
 
 class Super_stem : public Odds_PCFG
 {

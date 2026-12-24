@@ -3,7 +3,6 @@
 #include <sys/time.h>
 
 #include "util/rnd.h"
-#include "util/math_fn.h"
 
 #define DEFAULT_RND_SEED 1234567890
 

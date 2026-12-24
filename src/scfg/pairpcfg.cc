@@ -1,5 +1,4 @@
 #include "scfg/pairpcfg.h"
-#include "util/vector_output.h"
 
 Pair_PCFG::Pair_PCFG (int states) :
   Pair_CFG<PFunc> (states, PFunc(0.0)),

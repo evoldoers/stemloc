@@ -6,7 +6,6 @@
 #include <vector>
 #include <set>
 #include "util/array2d.h"
-#include "util/logfile.h"
 #include "util/rnd.h"
 #include "util/math_fn.h"
 

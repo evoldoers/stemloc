@@ -8,6 +8,7 @@
 #define SPARSEMATRIX_H
 
 #include <iostream>
+#include "SafeVector.h"
 
 using namespace std;
 

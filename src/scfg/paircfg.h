@@ -3,7 +3,6 @@
 
 #include "hmm/singletmpl.h"
 #include "hmm/pairhmm.h"
-#include "seq/gff.h"
 #include "scfg/foldenv.h"
 #include "util/strsaver.h"
 
