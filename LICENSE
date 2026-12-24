@@ -10,9 +10,6 @@ at your option.
 
 Copyright (C) Ian Holmes.
 
-stemloc comes from the DART toolkit (https://github.com/ihh/dart), which
-shares its libraries with xrate (https://github.com/evoldoers/xrate).
-
 Parts by other authors are distributed under their own terms, which take
 precedence for those parts:
 
