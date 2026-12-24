@@ -243,6 +243,7 @@ class Edge {
   Column* sourceColumn;  
   Column* targetColumn;
   float weight;
+  int order;  // position in the candidate edge list, which breaks ties between equal weights
 
   /*****************************************************************/
   // Edge::Edge()
@@ -251,7 +252,7 @@ class Edge {
   // to two columns and the edge weight.
   /*****************************************************************/
 
-  Edge (Column* c1, Column* c2, float initWeight) : sourceColumn(c1), targetColumn(c2), weight(initWeight) {};
+  Edge (Column* c1, Column* c2, float initWeight, int order) : sourceColumn(c1), targetColumn(c2), weight(initWeight), order(order) {};
 
   /*****************************************************************/
   // Edge::calcTgfWeight()
@@ -384,7 +385,9 @@ class smaller_index {
 
 class smaller_weight {
  public:
-  bool operator()(Edge* x, Edge* y) { return x->weight  < y->weight; }
+  // Orders edges by weight, and edges of equal weight by their order in the candidate list,
+  // so that the edge queue pops them in the same order whatever the standard library.
+  bool operator()(Edge* x, Edge* y) { return x->weight < y->weight || (x->weight == y->weight && x->order > y->order); }
 };
 
 typedef map < pair <int,int>, Column* > MPIIC;
@@ -854,7 +857,7 @@ class MultiSequenceDag {
 	    float weight = useTgf ? 2 * pMatch / (pGapii + pGapjj) : 2* pMatch - gapFactor * (pGapii + pGapjj);
 	    if (weight < edgeWeightThreshold || (useTgf && weight < gapFactor))
 	      continue;
-	    edge = new Edge(seqPos2colIndex[PII(i,ii)], seqPos2colIndex[PII(j,jj)], weight);
+	    edge = new Edge(seqPos2colIndex[PII(i,ii)], seqPos2colIndex[PII(j,jj)], weight, (int) edges.size());
 	    edges.push(edge);
 	  }
 	}
