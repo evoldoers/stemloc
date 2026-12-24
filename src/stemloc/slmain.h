@@ -86,7 +86,6 @@ struct Stemloc
 
   bool multi;
   bool show_intermediates;
-  bool progressive;
   bool liberal;
   double min_extend_bitscore;
   int multi_nfold;
@@ -172,7 +171,6 @@ struct Stemloc
   void build_multiple_alignments();
   Stockade build_conservative_multiple_alignment (const Pair_CFG_alignment& seed);
   Stockholm build_liberal_multiple_alignment (const Pair_CFG_alignment& seed);
-  Stockholm build_motif_alignment (const Pair_CFG_alignment& seed);
 
   /// use AMA
   void build_multiple_alignments_ama();

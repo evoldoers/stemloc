@@ -1,5 +1,4 @@
 #include "stemloc/slmain.h"
-#include "scfg/covmodel.h"
 #include "scfg/paircfgem.h"
 #include "scfg/cfgdotplot.h"
 #include "amap/amap_adapter.h"
@@ -74,13 +73,6 @@ void Stemloc::init_opts()
   opts.newline();
   opts.add ("m -multiple", multi = true, "build progressive multiple alignment", true,
 	    "p -pairwise", "don't build multiple alignment: stop after pairwise stage");
-
-  // disable profile mode for now (pending resolution of RT ticket #143, "fix or remove profile mode") -- IH, 12/18/2007
-  progressive = true;
-  /*
-  opts.add ("prog -progressive", progressive = true, "align by progressive pairwise comparisons, like CLUSTAL", true,
-	    "prof -profile", "align everything to EM-optimized consensus profile [EXPERIMENTAL]");
-  */
 
   opts.add ("lib -liberal", liberal = true, "for progressive alignment:  use liberal strategy", true,
 	    "con -conservative", "for progressive alignment:  use conservative strategy");
@@ -931,27 +923,18 @@ void Stemloc::build_multiple_alignments()
 	      const set<sstring> unaligned_before (unaligned_seqname);
 
 	      // delegate to specified build algorithm & display appropriately
-	      if (progressive)
-		if (liberal)
-		  {
-		    // progressive, liberal
-		    const Stockholm multi_align = build_liberal_multiple_alignment (*best_pair_align);
-		    if (global)
-		      multi_align.write_Stockholm (cout);
-		    else
-		      multi_align.write_Stockholm_NSE (cout);
-		  }
-		else
-		  {
-		    // progressive, conservative
-		    const Stockade multi_stockade = build_conservative_multiple_alignment (*best_pair_align);
-		    multi_stockade.align.write_Stockholm (cout);
-		  }
+	      if (liberal)
+		{
+		  const Stockholm multi_align = build_liberal_multiple_alignment (*best_pair_align);
+		  if (global)
+		    multi_align.write_Stockholm (cout);
+		  else
+		    multi_align.write_Stockholm_NSE (cout);
+		}
 	      else
 		{
-		  // consensus motif
-		  const Stockholm multi_align = build_motif_alignment (*best_pair_align);
-		  multi_align.write_Stockholm_NSE (cout);
+		  const Stockade multi_stockade = build_conservative_multiple_alignment (*best_pair_align);
+		  multi_stockade.align.write_Stockholm (cout);
 		}
 
 	      // trim the database of pairwise seed alignments
@@ -1306,87 +1289,6 @@ Stockholm Stemloc::build_liberal_multiple_alignment (const Pair_CFG_alignment& s
 
   // return
   return multi_align;
-}
-
-Stockholm Stemloc::build_motif_alignment (const Pair_CFG_alignment& seed)
-{
-  CLOGERR << "Warning: motif alignment untested; email Ian Holmes <ihh@berkeley.edu> for beta testing info\n";
-
-  // print log message
-  CTAG(8,STEMLOC PROFALIGN) << "Doing motif-based consensus multiple alignment\n";
-
-  // build a Covariance_model from the seed alignment
-  CTAG(4,STEMLOC PROFALIGN) << "Building covariance model\n";
-  Covariance_model cov;
-  cov.build_from_parse_tree (seed.parse);
-  if (CTAGGING(3,PROFALIGN))
-    cov.show (CL);
-
-  // create a Super_pair model, initialize w/defaults
-  PScores sp_pscores;
-  Super_pair sp (&sp_pscores);
-  Telegraph_PScores_adaptor sp_tgio (sp_pscores);
-  Stemloc_defaults::init_superpair_params (sp_tgio);
-
-  // initialise Dirichlet_prior & use it to set initial PScores
-  const double pseudocount_multipler = 1.;
-  cov.init_prior (sp.single_dinuc, sp.single_nuc, sp_pscores, pseudocount_multipler);
-  cov.prior.initialise();  // initialise the PScores
-
-  // build a Pair_CFG_trainer for the seed, and run EM
-  CTAG(5,STEMLOC PROFALIGN) << "Training covariance model on seed alignment\n";
-  Stockade seed_stockade = seed.stockade (false);
-  Stockholm_database seed_db;
-  seed_db.add (seed_stockade.align);
-  Pair_CFG_trainer seed_trainer (seed_db, cov.single_model, cov.prior, cov.pscores, true);
-  seed_trainer.train_single (em_min_inc, em_max_iter, em_forgive);
-
-  // build a Pair_CFG_trainer for the entire input set, and run EM
-  CTAG(5,STEMLOC PROFALIGN) << "Training covariance model on all input sequences\n";
-  Pair_CFG_trainer trainer (align_db, cov.single_model, cov.prior, cov.pscores, true);
-  trainer.train_single (em_min_inc, em_max_iter, em_forgive);
-
-  // initialize the Decomposition & the Stockholm alignment
-  // last row is consensus sequence; we'll lop this off at the end
-  Decomposition decomp;
-  Stockholm multi;
-
-  // initialise DP stuff
-  CTAG(5,STEMLOC PROFALIGN) << "Aligning sequences to covariance model\n";
-  const int cons_row = seq_db.index.size();
-  const Pair_CFG_scores& profile_cfg = cov.single_model.eval_cfg_scores (cov.pscores);
-  const Named_profile dummy_npy = Named_profile();
-  const Fold_envelope dummy_envy (0);
-  Fold_envelope envx;
-
-  // loop over sequences
-  for (int r = 0; r < seq_db.index.size(); ++r)
-    {
-      // do CYK alignment, get local path
-      const Named_profile& npx (*seq_db.index.profile[r]);
-      init_pair_fold_env (envx, npx, multi_nfold);
-      const Pair_CYK_matrix cyk (npx, dummy_npy, envx, dummy_envy, profile_cfg, !global);
-      const Pair_CFG_local_path local_path = cyk.traceback_with_coords();
-
-      // align to consensus by calling Covariance_model::convert_local_path_to_consensus_alignment
-      const Pairwise_path cons_ppath = cov.convert_local_path_to_consensus_alignment (local_path, npx);
-
-      // add to alignment
-      multi.add_row();
-      multi.set_np (r, npx);
-
-      // add to Decomposition
-      decomp [Row_pair (cons_row, r)] = cons_ppath;
-    }
-
-  // create alignment from Decomposition
-  multi.path.compose (decomp, true);
-
-  // lop off consensus row, to avoid having to guarantee persistence of consensus Named_profile
-  multi.path.erase_rows (cons_row - 1, 1);
-
-  // return the alignment
-  return multi;
 }
 
 Stemloc::Multi_match::Multi_match() { }
