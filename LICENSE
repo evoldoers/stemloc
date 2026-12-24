@@ -18,6 +18,6 @@ precedence for those parts:
 
   - src/util/Regexp.*: based on Henry Spencer's regular-expression library,
     under the terms in the notice at the top of src/util/Regexp.cc.
-  - src/amap/FileBuffer.h, MultiSequence.h, MultiSequenceDag.h,
-    SafeVector.h, Sequence.h and SparseMatrix.h: from AMAP, by Ariel S.
-    Schwartz, which builds on ProbCons, by Chuong B. Do.
+  - src/amap/MultiSequence.h, MultiSequenceDag.h, SafeVector.h,
+    Sequence.h and SparseMatrix.h: from AMAP, by Ariel S. Schwartz, which
+    builds on ProbCons, by Chuong B. Do.

@@ -1,0 +1,24 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gcc
+            make: CXX=g++
+          - name: clang
+            make: CXX=clang++ VARIANT=clang
+          - name: sanitize
+            make: CXX=g++ SANITIZE=1
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: make -j"$(nproc)" test ${{ matrix.make }} WARNFLAGS="-Wall -Wextra -Werror"

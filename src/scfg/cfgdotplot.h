@@ -16,9 +16,6 @@ struct PairCFG_fold_dotplot : Dotplot, Pair_CFG_state_type_enum {
 struct PairCFG_alignment_dotplot : Dotplot, Pair_CFG_state_type_enum {
 
   /// constructor
-  /*
-   * If sanitize_probs is true, then probs are rounded down (to 0 or 1) as appropriate.
-   */
   PairCFG_alignment_dotplot (const Pair_inside_outside_matrix& in_out);
 
 };
