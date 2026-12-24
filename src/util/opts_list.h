@@ -123,7 +123,7 @@ struct Opts_list {
 };
 
 // build macros
-#define SET_VERSION_INFO(OPTS) (OPTS).version_info.clear(); (OPTS).version_info << "DART version " << DART_VERSION_STRING << " (" << DART_DEBUG_MODE_STRING << ") compiled " << __DATE__ << " " << __TIME__ << "\n";
+#define SET_VERSION_INFO(OPTS) (OPTS).version_info.clear(); (OPTS).version_info << "stemloc " << STEMLOC_VERSION << "\n";
 
 #define INIT_CONSTRUCTED_OPTS_LIST(OPTS,ARGS,SYNTAX,SHORTDESC) OPTS.short_description = (SHORTDESC); OPTS.syntax = (SYNTAX); OPTS.expect_args = (ARGS); SET_VERSION_INFO(OPTS); Rnd::add_opts(OPTS); OPTS.newline(); Log_stream::add_opts(OPTS);
 

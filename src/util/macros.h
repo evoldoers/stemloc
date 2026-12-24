@@ -9,11 +9,10 @@
 // Import standard namespace.
 using namespace std;
 
-// DART version (can be overridden on the compiler command line)
-#ifndef PACKAGE_VERSION
-#define PACKAGE_VERSION "0.2"
+// stemloc version (can be overridden on the compiler command line)
+#ifndef STEMLOC_VERSION
+#define STEMLOC_VERSION "0.2"
 #endif
-#define DART_VERSION_STRING PACKAGE_VERSION
 
 // TRUE and FALSE
 #define TRUE 1
@@ -43,7 +42,5 @@ using namespace std;
 
 // Directory separator
 #define DIR_SEP_CHAR '/'
-
-#define DART_DEBUG_MODE_STRING "release"
 
 #endif

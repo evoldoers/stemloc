@@ -123,7 +123,7 @@ bool Opts_list::display_help (Opts_list* ol)
 
 bool Opts_list::display_version (Opts_list* ol)
 {
-  cout << ol->program_name << ": a component of the DART library\n" << ol->version_info;
+  cout << ol->version_info;
   exit(0);
   return 1;
 }

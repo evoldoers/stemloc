@@ -38,6 +38,7 @@ the same expected files.
   `--noshow-intermediates`, `-utr`, `-con`), and sequence annealing
   (`-ama`, `-cr`, `-gf`, `-ewt`, `-gui`);
 - the posterior probability matrices (`-paf`, `-pff`);
+- the version string (`-v`);
 - saving and loading the grammar set (`-sg`, `-lg`), and training each of
   its three grammars (`-tf`, `-ta`, `-tc`).
 

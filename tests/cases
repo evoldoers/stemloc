@@ -38,6 +38,9 @@ trna3-annealing-gui      $EXAMPLES/tRNA.rna -fast -ama -gui
 # Posterior probability matrices
 nanos-posteriors         $EXAMPLES/nanos-tiny.rna -paf align -pff fold
 
+# Version
+version                  -v
+
 # Grammars: saving, loading and training
 save-gramset             -to -sg default.eg
 load-gramset             $EXAMPLES/dynalign.trna -lg $DATA/default.eg
