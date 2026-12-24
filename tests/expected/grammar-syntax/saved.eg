@@ -1,0 +1,120 @@
+;; Note on model format:
+;; The Pair-HMM parameters 'local' and 'global' are set directly by stemloc,
+;; via the command-line options --local and --global.
+(model-set
+ (single-scfg
+  (name Syntax_fold)
+  (null-emit
+   ((A 2)
+    (C 2)
+    (G 2)
+    (U 2))
+   )  ;; end null-emit
+  (null-extend
+   ((stop 6)
+    (go 0.023))
+   )  ;; end null-extend
+  (const-bgroup
+   ((fixed 1))
+   )  ;; end const-bgroup
+  (bgroup
+   ((p 1)
+    (q 1))
+   ((one 0))
+   ((never infinite)
+    (always 0))
+   )  ;; end bgroup
+  (state
+   (name S)
+   (type (null))
+  )  ; end state S
+  (state
+   (name B)
+   (type (bifurcation (left L) (right S)))
+  )  ; end state B
+  (state
+   (name L)
+   (type (x l))
+   (emit (x a) (prob p / A))
+   (emit (x c) (prob (p + q) / 2 / C))
+   (emit (x g) (prob ((p) ^ 2)))
+   (emit (x u) (prob (const q)))
+  )  ; end state L
+  (state
+   (name R)
+   (type (x r))
+   (emit (x a) (prob 0.5))
+   (emit (x u) (prob 1e-05))
+  )  ; end state R
+  (state
+   (name P)
+   (type (x l r))
+   (emit (x g c) (prob p * q / G / C))
+  )  ; end state P
+  (transition (from start) (to S) (prob one / stop))
+  (transition (from S) (to B) (prob fixed * p))
+  (transition (from S) (to L) (prob q / go))
+  (transition (from S) (to R) (prob never + always))
+  (transition (from S) (to P) (prob p))
+  (transition (from L) (to end) (prob 1))
+  (transition (from R) (to end) (prob 1))
+  (transition (from P) (to S) (prob 1))
+ )  ;; end single-scfg Syntax_fold
+ (model-pair
+  (name only)
+  (pair-hmm
+   (name Syntax_align)
+   (null-emit
+    ((A 2)
+     (C 2)
+     (G 2)
+     (U 2))
+    )  ;; end null-emit
+   (const-bgroup
+    ((local infinite)
+     (global 0))
+    )  ;; end const-bgroup
+   (state
+    (name Pad)
+    (padding)
+    (type (x l))
+    (emit (x a) (prob 1))
+   )  ; end state Pad
+   (state
+    (name M)
+    (type (x l) (y l))
+    (emit (x a) (y u) (prob 1 / U))
+   )  ; end state M
+   (transition (from start) (to Pad) (prob local))
+   (transition (from start) (to M) (prob global))
+   (transition (from Pad) (to M) (prob 1))
+   (transition (from M) (to end) (prob 1))
+  )  ;; end pair-hmm Syntax_align
+  (pair-scfg
+   (name Syntax_compare)
+   (null-emit
+    ((A 2)
+     (C 2)
+     (G 2)
+     (U 2))
+    )  ;; end null-emit
+   (null-extend
+    ((N infinite)
+     (Y infinite))
+    )  ;; end null-extend
+   (state
+    (name D)
+    (type (x l r) (y l r))
+    (emit (x g c) (y g u) (prob 1))
+   )  ; end state D
+   (state
+    (name E)
+    (type (x l) (y r))
+    (emit (x a) (y u) (prob 1))
+   )  ; end state E
+   (transition (from start) (to D) (prob 1))
+   (transition (from D) (to E) (prob 1))
+   (transition (from E) (to end) (prob 1))
+  )  ;; end pair-scfg Syntax_compare
+ )  ; end model-pair only
+)

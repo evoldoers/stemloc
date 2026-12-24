@@ -18,7 +18,7 @@ void PCFG_builder::init_null_pgroups (SExpr& model_sexpr, PScores& pscores, SymP
 
   if (SExpr* null_emit_sexpr = model_sexpr.find (CFG_NULL_EMIT, 1))
     {
-      PGroup tmp_null_emit = init_pgroup (pscores, sym2pvar, null_emit_sexpr->value(), (set<int>*) 0, false, true, true);
+      PGroup tmp_null_emit = init_pgroup (pscores, sym2pvar, null_emit_sexpr->value());
       if (tmp_null_emit.group_size != alph.size())
 	THROWEXPR ("In (" << *null_emit_sexpr << "):\nNull emit pgroup needs to be have " << alph.size() << " paramters (one for each alphabet token)");
       null_emit = Alphabet_group (tmp_null_emit.group_idx, alph);
@@ -30,7 +30,7 @@ void PCFG_builder::init_null_pgroups (SExpr& model_sexpr, PScores& pscores, SymP
     {
       if (SExpr* null_extend_sexpr = model_sexpr.find (CFG_NULL_EXTEND, 1))
 	{
-	  PGroup tmp_null_extend = init_pgroup (pscores, sym2pvar, null_extend_sexpr->value(), (set<int>*) 0, false, true, true);
+	  PGroup tmp_null_extend = init_pgroup (pscores, sym2pvar, null_extend_sexpr->value());
 	  if (tmp_null_extend.group_size != 2)
 	    THROWEXPR ("In (" << *null_extend_sexpr << "):\nNull extend pgroup needs to be boolean");
 	  null_extend = Boolean_group (tmp_null_extend.group_idx);
@@ -48,8 +48,8 @@ Odds_PCFG PCFG_builder::init_grammar (SExpr& model_sexpr, PScores& pscores, set<
   Alphabet_group null_emit;
   Boolean_group null_extend;
   init_null_pgroups (model_sexpr, pscores, sym2pvar, null_emit, null_extend, want_HMM);
-  init_pgroups (pscores, sym2pvar, model_sexpr, CFG_CONST_BGROUP, (set<int>*) 0, false, true, true);
-  init_pgroups (pscores, sym2pvar, model_sexpr, CFG_BGROUP, &mutable_pgroups_ret, false, true, true);
+  init_pgroups (pscores, sym2pvar, model_sexpr, CFG_CONST_BGROUP);
+  init_pgroups (pscores, sym2pvar, model_sexpr, CFG_BGROUP, &mutable_pgroups_ret);
 
   // create type lookup
   map<sstring,State_type> type_lookup;
@@ -231,13 +231,13 @@ void PCFG_builder::grammar2stream (ostream& out, const Pair_PCFG& pcfg, const PS
   if (null_emit_group_index >= 0)
     {
       const vector<int> gvec (1, (int) null_emit_group_index);
-      pscores2stream (out, pscores, CFG_NULL_EMIT, gvec, ind.c_str(), true);
+      pscores2stream (out, pscores, CFG_NULL_EMIT, gvec, ind.c_str());
     }
 
   if (null_extend_group_index >= 0)
     {
       const vector<int> gvec (1, (int) null_extend_group_index);
-      pscores2stream (out, pscores, CFG_NULL_EXTEND, gvec, ind.c_str(), true);
+      pscores2stream (out, pscores, CFG_NULL_EXTEND, gvec, ind.c_str());
     }
 
   vector<int> remaining_mutable_pgroups, remaining_const_pgroups;
@@ -250,8 +250,8 @@ void PCFG_builder::grammar2stream (ostream& out, const Pair_PCFG& pcfg, const PS
 	  remaining_mutable_pgroups.push_back (g);
       }
 
-  pscores2stream (out, pscores, CFG_CONST_BGROUP, remaining_const_pgroups, ind.c_str(), true);
-  pscores2stream (out, pscores, CFG_BGROUP, remaining_mutable_pgroups, ind.c_str(), true);
+  pscores2stream (out, pscores, CFG_CONST_BGROUP, remaining_const_pgroups, ind.c_str());
+  pscores2stream (out, pscores, CFG_BGROUP, remaining_mutable_pgroups, ind.c_str());
 
   // states
   for (int s = 0; s < pcfg.states(); ++s)

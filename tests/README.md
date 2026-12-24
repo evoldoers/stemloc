@@ -8,10 +8,11 @@ ones, against a binary of your choice; `make test DEBUG=1` and
 ## How a case works
 
 Each line of `cases` gives a case's name and the arguments it passes to
-stemloc. The arguments are read by the shell, with two variables set:
-`$EXAMPLES` names [`examples/`](../examples) and `$DATA` names
-[`tests/data/`](data). The case runs in an empty directory of its own, and
-passes if
+stemloc. The arguments are read by the shell, with three variables set:
+`$EXAMPLES` names [`examples/`](../examples), `$DATA` names
+[`tests/data/`](data), and `$stemloc` names the program under test, for a
+case that runs it more than once. The case runs in an empty directory of
+its own, and passes if
 
 - its standard output is the same as `expected/CASE/stdout`,
 - its exit status is the same as `expected/CASE/status`,
@@ -43,7 +44,12 @@ the same expected files.
   sequence names that contain `/`;
 - the version string (`-v`);
 - saving and loading the grammar set (`-sg`, `-lg`), and training each of
-  its three grammars (`-tf`, `-ta`, `-tc`).
+  its three grammars (`-tf`, `-ta`, `-tc`); a parameter set (`-ps`) that
+  the grammar set does not have;
+- the grammar file format: `data/syntax.eg`, which uses each part of it,
+  read and written, and what `-sg` writes read and written again
+  unchanged; and a parameter group written without its outer parentheses,
+  which is refused.
 
 `data/default.eg` is the default grammar set as `stemloc -to -sg` writes
 it; the `save-gramset` case checks that it is still what stemloc writes.

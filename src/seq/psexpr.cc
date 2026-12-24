@@ -30,24 +30,19 @@ sstring PFunc_builder::token_list_to_string (SExpr& token_list, int offset)
   return sstring::join (toks, "");
 }
 
-sstring PFunc_builder::score_sexpr (FScore sc, bool use_bitscores)
+sstring PFunc_builder::score_sexpr (FScore sc)
 {
   sstring s;
-  if (use_bitscores)
-    {
-      if (sc <= -InfinityScore)
-	s << PK_INFINITE;
-      else if (sc == 0)
-	s << 0;
-      else
-	s << -FScore2Bits (sc);
-    }
+  if (sc <= -InfinityScore)
+    s << PK_INFINITE;
+  else if (sc == 0)
+    s << 0;
   else
-    s << FScore2Prob (sc);
+    s << -FScore2Bits (sc);
   return s;
 }
 
-void PFunc_builder::pscores2stream (ostream& out, const PScores& pscores, const char* tag, const vector<int>& pgroups_to_show, const char* indent, bool use_bitscores)
+void PFunc_builder::pscores2stream (ostream& out, const PScores& pscores, const char* tag, const vector<int>& pgroups_to_show, const char* indent)
 {
   if (pgroups_to_show.size())
     {
@@ -55,23 +50,12 @@ void PFunc_builder::pscores2stream (ostream& out, const PScores& pscores, const 
       for_const_contents (vector<int>, pgroups_to_show, g)
 	{
 	  out << indent << " (";
-	  const int sz = pscores.group_size(*g);
-	  if (sz == 1)
+	  for (int v = 0; v < pscores.group_size(*g); ++v)
 	    {
-	      out << SExpr_atom(pscores.group_suffix[*g][0]) << ' ' << score_sexpr (pscores[PVar(*g,0)], use_bitscores);
-	      // commented out due to clutter...
+	      if (v > 0)
+		out << '\n' << indent << "  ";
+	      out << '(' << SExpr_atom(pscores.group_suffix[*g][v]) << ' ' << score_sexpr (pscores[PVar(*g,v)]) << ')';
 	    }
-	  else
-	    for (int v = 0; v < sz; ++v)
-	      {
-		if (v > 0)
-		  out << '\n' << indent << "  ";
-		out << '(' << SExpr_atom(pscores.group_suffix[*g][v]) << ' ' << score_sexpr (pscores[PVar(*g,v)], use_bitscores);
-
-		// commented out due to clutter...
-
-		out << ')';
-	      }
 	  out << ")\n";
 	}
       out << indent << " )  ;; end " << tag << '\n';
@@ -83,49 +67,37 @@ void PFunc_builder::pfunc2stream (ostream& out, const PScores& pscores, const PF
   pfunc.show (out, &pscores.group_suffix, true);
 }
 
-void PFunc_builder::init_pgroups (PScores& pscores, SymPVar& sym2pvar, SExpr& grammar_sexpr, const char* tag, set<int>* mutable_pgroups, bool force_rate, bool disallow_rate, bool use_bitscores)
+void PFunc_builder::init_pgroups (PScores& pscores, SymPVar& sym2pvar, SExpr& grammar_sexpr, const char* tag, set<int>* mutable_pgroups)
 {
   const vector<SExpr*> all_sexpr = grammar_sexpr.find_all (tag);
   for_const_contents (vector<SExpr*>, all_sexpr, sexpr)
     {
       const vector<SExpr*> all_child_sexpr = (*sexpr)->values();
       for_const_contents (vector<SExpr*>, all_child_sexpr, c_sexpr)
-	init_pgroup (pscores, sym2pvar, **c_sexpr, mutable_pgroups, force_rate, disallow_rate, use_bitscores);
+	init_pgroup (pscores, sym2pvar, **c_sexpr, mutable_pgroups);
     }
 }
 
-PGroup PFunc_builder::init_pgroup (PScores& pscores, SymPVar& sym2pvar, SExpr& pgroup_sexpr, set<int>* mutable_pgroups, bool force_rate, bool disallow_rate, bool use_bitscores)
+PGroup PFunc_builder::init_pgroup (PScores& pscores, SymPVar& sym2pvar, SExpr& pgroup_sexpr, set<int>* mutable_pgroups)
 {
+  // a group is a list of (name value) pairs; a bare (name value) is a common slip, so name the fix
+  if (pgroup_sexpr.is_atom() || pgroup_sexpr.child.empty())
+    THROWEXPR ("In (" << pgroup_sexpr << "):\nA parameter group is a list of (name value) pairs, such as ((p 1) (q 1))");
+  if (pgroup_sexpr.child.size() >= 2 && pgroup_sexpr[0].is_atom() && pgroup_sexpr[1].is_atom())
+    THROWEXPR ("In (" << pgroup_sexpr << "):\nA parameter group is a list of (name value) pairs: write ((" << pgroup_sexpr[0].atom << ' ' << pgroup_sexpr[1].atom << ")) for a group of one");
+
   // get all param names & values
   vector<sstring> suffix;
   vector<FScore> score;
-  // check if first two child S-expressions are atoms, not lists; if so, this is a rate declaration
-  const bool looks_like_rate = pgroup_sexpr.child.size() >= 2 && pgroup_sexpr[0].is_atom() && pgroup_sexpr[1].is_atom();
-  if (disallow_rate && looks_like_rate)
-    THROWEXPR ("In " << pgroup_sexpr << "\nSingle-element probability groups are not allowed\n");
-  if (force_rate && !looks_like_rate)
-    THROWEXPR ("In " << pgroup_sexpr << "\nThis does not look like a rate parameter declaration\n");
-  if (force_rate || looks_like_rate)
+  for_contents (list<SExpr>, pgroup_sexpr.child, child_iter)
     {
-      suffix.push_back (pgroup_sexpr[0].get_atom());
-      score.push_back (Prob2FScore (pgroup_sexpr[1].get_atom().to_nonneg_double_strict()));
-    }
-  else  // treat it as a group of probability parameters (KNOWN BUG: internal representation means that single-element PGroups are still treated as rates)
-    for_contents (list<SExpr>, pgroup_sexpr.child, child_iter)
-    {
+      if (child_iter->is_atom() || child_iter->child.size() != 2 || !(*child_iter)[0].is_atom() || !(*child_iter)[1].is_atom())
+	THROWEXPR ("In (" << pgroup_sexpr << "):\nExpected a (name value) pair, found " << *child_iter);
       suffix.push_back (child_iter->tag());
       const sstring dbl_string = child_iter->value().get_atom();
-      FScore sc;
-      if (dbl_string == sstring (PK_INFINITE))
-	{
-	  if (!use_bitscores)
-	    THROWEXPR ("Illegal infinite value in assignment " << pgroup_sexpr);
-	  sc = -InfinityScore;
-	}
-      else if (use_bitscores)
-	sc =  -Bits2FScore(dbl_string.to_double());
-      else
-	sc = Prob2FScore (dbl_string.to_nonneg_double_strict());
+      const FScore sc = dbl_string == sstring (PK_INFINITE)
+	? -InfinityScore
+	: -Bits2FScore (dbl_string.to_double_strict ("Parameter value is not a number"));
       score.push_back (sc);
     }
 

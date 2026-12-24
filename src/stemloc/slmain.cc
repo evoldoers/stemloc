@@ -188,6 +188,9 @@ void Stemloc::load_gramset()
       PCFG_builder::init_gramset (sexpr_file.sexpr.find_or_die (CFG_GRAMSET), gramset);
     }
 
+  if (param_set.size() && gramset.phmm_cfg_map.find (param_set) == gramset.phmm_cfg_map.end())
+    THROWEXPR ("No parameter set named '" << param_set << "' (valid values: " << map_keys (gramset.phmm_cfg_map) << ")");
+
   const sstring local_ss (STEMLOC_LOCAL), global_ss (STEMLOC_GLOBAL);
   for_contents (PHMM_CFG_map, gramset.phmm_cfg_map, phmm_cfg)
     {

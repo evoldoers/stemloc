@@ -24,18 +24,21 @@ struct PFunc_builder
   typedef map<sstring,PVar> SymPVar;
 
   // output
-  static void pscores2stream (ostream& out, const PScores& pscores, const char* tag, const vector<int>& pgroups_to_show, const char* indent = "", bool use_bitscores = false);
+  // pscores2stream writes each group as a list of (name value) pairs, the values in bits
+  static void pscores2stream (ostream& out, const PScores& pscores, const char* tag, const vector<int>& pgroups_to_show, const char* indent = "");
 
   static void pfunc2stream (ostream& out, const PScores& pscores, const PFunc& pfunc);
 
-  static sstring score_sexpr (FScore sc, bool use_bitscores);
+  static sstring score_sexpr (FScore sc);  // in bits, or "infinite" for probability zero
 
   // input
   // PScores and PFuncs
   static PFunc init_pfunc (const SymPVar& sym2pvar, SExpr& pfunc_sexpr, int offset = 0);
-  static PGroup init_pgroup (PScores& pscores, SymPVar& sym2pvar, SExpr& pgroup_sexpr, set<int>* mutable_pgroups = 0, bool force_rate = false, bool disallow_rate = false, bool use_bitscores = false);
-  // init_pgroups: mutable_pgroups can be used to record indices of all PGroup's with this tag. Typically this is used to distinguish mutable from constant pgroups (e.g. in xrate)
-  static void init_pgroups (PScores& pscores, SymPVar& sym2pvar, SExpr& grammar_sexpr, const char* tag, set<int>* mutable_pgroups = 0, bool force_rate = false, bool disallow_rate = false, bool use_bitscores = false);
+  // init_pgroup reads a group written as a list of (name value) pairs, the values in bits.
+  // mutable_pgroups, if given, receives the index of each group read, so that trained groups can be told from fixed ones.
+  static PGroup init_pgroup (PScores& pscores, SymPVar& sym2pvar, SExpr& pgroup_sexpr, set<int>* mutable_pgroups = 0);
+  // init_pgroups reads every group in every (tag ...) list of grammar_sexpr
+  static void init_pgroups (PScores& pscores, SymPVar& sym2pvar, SExpr& grammar_sexpr, const char* tag, set<int>* mutable_pgroups = 0);
 
   static void assert_valid_token (const sstring& atom, const SExpr& sexpr);
 

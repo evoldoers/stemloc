@@ -1,0 +1,7 @@
+;; A parameter group written without its outer parentheses, which stemloc
+;; refuses: a group is a list of (name value) pairs, so this group of one
+;; is written ((more 0.152)). See doc/grammar-format.md, section 3.
+(model-set
+ (single-scfg
+  (bgroup
+   (more 0.152))))
