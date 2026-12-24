@@ -7,7 +7,6 @@
 class Pair_PHMM : public Pair_HMM<PFunc>
 {
 private:
-  const PScope* pscope;  // for Telegraph calibration
   const vector<vector<sstring> >* group_suffix;   // for display only
 
 public:

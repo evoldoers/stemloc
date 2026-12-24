@@ -47,7 +47,7 @@ sstring PFunc_builder::score_sexpr (FScore sc, bool use_bitscores)
   return s;
 }
 
-void PFunc_builder::pscores2stream (ostream& out, const PScores& pscores, const char* tag, const vector<int>& pgroups_to_show, const char* indent, const PCounts* pcounts, bool use_bitscores)
+void PFunc_builder::pscores2stream (ostream& out, const PScores& pscores, const char* tag, const vector<int>& pgroups_to_show, const char* indent, bool use_bitscores)
 {
   if (pgroups_to_show.size())
     {

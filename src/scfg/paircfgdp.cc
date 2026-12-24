@@ -143,7 +143,6 @@ Pair_CFG_DP_sparse_allocator::Pair_CFG_DP_sparse_allocator (const Named_profile&
 							    const Pair_envelope& pair_env,
 							    const Pair_CFG_scores& cfg)
   : Pair_CFG_DP_allocator_base (npx, npy, xenv, yenv, pair_env, cfg),
-    _dummy_inf_score (-InfinityScore),
     xenv_begin (xenv.subseq.begin()),
     yenv_begin (yenv.subseq.begin())
 { }

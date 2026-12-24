@@ -22,18 +22,12 @@ template<class T>
 struct array2d_dense_vector : vector<T>
 {
   inline array2d_dense_vector() : vector<T>() { }
-  inline array2d_dense_vector (const array2d_dense_vector<T>& a) : vector<T> (a) { }
   inline array2d_dense_vector (int xsize, int ysize, const T& default_val) : vector<T> (xsize*ysize, default_val) { }
-  inline const T& get_xy_or_default (int x, int y, int xsize, int ysize) const { return (*this) [x + y * xsize]; }
-  inline T& get_xy (int x, int y, int xsize, int ysize) { return (*this) [x + y * xsize]; }
+  inline const T& get_xy_or_default (int x, int y, int xsize, int /* ysize */) const { return (*this) [x + y * xsize]; }
+  inline T& get_xy (int x, int y, int xsize, int /* ysize */) { return (*this) [x + y * xsize]; }
 };
 
 // array2d class
-
-/* Problems: confusingly, operator<< and operator>> output the transpose of the array, i.e. rows become columns
-   This confusion arises from the (x,y) indexing convention of arrays and the (row,col) indexing of matrices.
-   As a workaround, use write_rowcol() and read_rowcol() methods.
-*/
 
 template <class T, class xy_container_type = array2d_dense_vector<T> >
 class array2d
@@ -86,8 +80,14 @@ public:
     }
 
   // iterators
-  struct xy_iterator : public iterator <forward_iterator_tag, T>
+  struct xy_iterator
   {
+    // iterator traits
+    typedef forward_iterator_tag iterator_category;
+    typedef T value_type;
+    typedef ptrdiff_t difference_type;
+    typedef T* pointer;
+    typedef T& reference;
     // data
     int x, y;
     array2d_type* a;
@@ -189,9 +189,6 @@ public:
   // constructors
   array2d() : _xsize(0), _ysize(0), _data() {}
 
-  array2d (const array2d_type& a) :
-    _xsize(a._xsize), _ysize(a._ysize), _data(a._data) {}
-  
   array2d (int xsize, int ysize, const value_type& t) :
     _xsize(xsize), _ysize(ysize), _data(xsize, ysize, t)
     {}
@@ -201,12 +198,13 @@ public:
     {}
 };
 
+// operator<< writes one line for each y, listing the entries for x = 0, 1, 2...
 template <class T, class xy_container_type>
 ostream& operator<< (ostream& out, const array2d<T,xy_container_type>& a)
 {
   for (int y = 0; y < a.ysize(); y++)
     for (int x = 0; x < a.xsize(); x++)
-      out << ((array2d<T,xy_container_type>&) a) (x, y) << (x < a.xsize()-1 ? " " : "\n");
+      out << a (x, y) << (x < a.xsize()-1 ? " " : "\n");
   return out;
 }
 

@@ -47,7 +47,7 @@ public:
   sstring() : string_with_streambuf(), ostream(&sbuf) {}
   sstring (size_type n, const char value = '\0') : string_with_streambuf(n,value), ostream(&sbuf) {}
   sstring (int n, const char value = '\0') : string_with_streambuf(n,value), ostream(&sbuf) {}
-  sstring (const sstring& x) : string_with_streambuf(x), ostream(&sbuf) {}
+  sstring (const sstring& x) : basic_ios<char>(), string_with_streambuf(x), ostream(&sbuf) {}
 
   sstring(const_iterator first, const_iterator last) : string_with_streambuf(first, last), ostream(&sbuf) {}
 

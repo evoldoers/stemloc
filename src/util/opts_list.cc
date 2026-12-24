@@ -371,11 +371,7 @@ bool Opts_list::parse()
 	  opt.erase (opt.begin());
 	  opt.to_lower();
 
-	  const Parse_status stat = parse_opt (opt);
-	  if (stat == PARSE_OK || stat == PARSE_NOT_OK)
-	    return stat == PARSE_OK;
-
-	  else if (bool_opts.find(opt) != bool_opts.end())
+	  if (bool_opts.find(opt) != bool_opts.end())
 	    *bool_opts[opt] = 1;
 	  
 	  else if (bool_no_opts.find(opt) != bool_no_opts.end())
@@ -436,7 +432,3 @@ void Opts_list::parse_or_die()
     }
 }
 
-Opts_list::Parse_status Opts_list::parse_opt (const sstring& opt)
-{
-  return UNPARSED;
-}

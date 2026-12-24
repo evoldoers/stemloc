@@ -705,10 +705,10 @@ void Pair_CFG_alignment::show (ostream& o) const
   int i, xpos, ypos;
 
   for (i = 0, xpos = xstart; i < (int) xfold.size(); ++i)
-    gappedx[i] = xfold[i] == GAP_CHAR ? GAP_CHAR : npx.seq[xpos++];
+    gappedx[i] = xfold[i] == GAP_CHAR ? (char) GAP_CHAR : npx.seq[xpos++];
 
   for (i = 0, ypos = ystart; i < (int) yfold.size(); ++i)
-    gappedy[i] = yfold[i] == GAP_CHAR ? GAP_CHAR : npy.seq[ypos++];
+    gappedy[i] = yfold[i] == GAP_CHAR ? (char) GAP_CHAR : npy.seq[ypos++];
 
   sstring ss_cons (xfold.size());
   sstring ps_cons (xfold.size());

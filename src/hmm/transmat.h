@@ -98,12 +98,10 @@ struct Transition_matrix : Grammar_state_enum, Stream_saver
   // output method
   void show_transitions (ostream& o) const;
 
-  // the show_transitions() method needs a bunch of virtuals
-  // a templated base class might be cleaner, but i can't be arsed to code that right now...
-  // (probably a better way to handle this would be with template specializations, c.f. Transducer_score_manipulator<> in "src/handel/transducer.h")
+  // show_transitions() displays elements through these virtuals
   virtual const char* element_descriptor() const { return "element"; }
   virtual int         element_width() const { return 1; }
-  virtual void        show_element (const T& element, ostream& o) const { o << '?'; }
+  virtual void        show_element (const T& /* element */, ostream& o) const { o << '?'; }
   void transmat_show_element (const T& element, ostream& o) const { show_element (element, o); }
 };
 
@@ -128,7 +126,7 @@ struct Transition_methods : Grammar_state_enum
 
   // do a topological sort of null states (sources first), throwing an exception if a cycle is detected
   template<class TScoreMatrix>
-  static vector<int> topological_sort (const TScoreMatrix& ts, const vector<int>& null_states, bool suppress_cycle_warning = false);
+  static vector<int> topological_sort (const TScoreMatrix& ts, const vector<int>& null_states);
 };
 
 // template method code

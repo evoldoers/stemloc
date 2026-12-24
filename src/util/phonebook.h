@@ -12,9 +12,8 @@ public:
 
   Phonebook() : map<sstring,int>() { }
 
-  // lookup() method
-  
-  const int lookup (const sstring& k, const int default_value = -1) const
+  // lookup() returns default_value if k is absent
+  int lookup (const sstring& k, const int default_value = -1) const
     { const_iterator i = find (k); return i == end() ? default_value : (*i).second; }
 };
 

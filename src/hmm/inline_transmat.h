@@ -62,11 +62,9 @@ vector<vector<int> > Transition_methods::selected_incoming_states (const TScoreM
 
 // topological sort
 template <class TScoreMatrix>
-vector<int> Transition_methods::topological_sort (const TScoreMatrix& ts, const vector<int>& null_states, bool suppress_cycle_warning)
+vector<int> Transition_methods::topological_sort (const TScoreMatrix& ts, const vector<int>& null_states)
 {
-  // this code was written to do topological sorts of null states
-  // so the word "null" crops up a lot in the variable namespace
-  // and i can't be bothered to change it
+  // sorts null_states so that each state follows its predecessors among them
 
   // the topological sort algorithm looks like this:
   // while not done

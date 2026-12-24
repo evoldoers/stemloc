@@ -358,7 +358,7 @@ class Edge {
 // operator for column pointers.
 /*****************************************************************/
 
-class greater_index : binary_function<Column*, Column*, bool> {
+class greater_index {
  public:
   bool operator()(Column* x, Column* y) { return *y  < *x; }
 };
@@ -370,7 +370,7 @@ class greater_index : binary_function<Column*, Column*, bool> {
 // operator for column pointers.
 /*****************************************************************/
 
-class smaller_index : binary_function<Column*, Column*, bool> {
+class smaller_index {
  public:
   bool operator()(Column* x, Column* y) { return *x  < *y; }
 };
@@ -382,7 +382,7 @@ class smaller_index : binary_function<Column*, Column*, bool> {
 // operator for edge pointers.
 /*****************************************************************/
 
-class smaller_weight : binary_function<Edge*, Edge*, bool> {
+class smaller_weight {
  public:
   bool operator()(Edge* x, Edge* y) { return x->weight  < y->weight; }
 };
@@ -910,7 +910,7 @@ class MultiSequenceDag {
       }
       if (!result) { 
 	expectedAccuracy += delta;
-	if (outputForGUI && guiStartWeight >= edge->weight && !(guiFrame = ++guiFrame % guiStepSize)) {
+	if (outputForGUI && guiStartWeight >= edge->weight && !(guiFrame = (guiFrame + 1) % guiStepSize)) {
 	  cout << "Weight " << edge->weight << endl << 
 	    this->GetSequences() << endl;
 	}

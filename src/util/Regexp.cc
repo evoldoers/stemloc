@@ -1424,7 +1424,7 @@ int Regexp::SubLength( unsigned int i ) const
 
 int Regexp::safeIndex( unsigned int i ) const
 {
-	return i < Regexp::NSUBEXP ? i : Regexp::NSUBEXP;
+	return i < Regexp::NSUBEXP ? i : (unsigned int) Regexp::NSUBEXP;
 }
 
 const sstring Regexp::operator[]( unsigned int i ) const

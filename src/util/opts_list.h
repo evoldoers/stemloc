@@ -108,10 +108,6 @@ struct Opts_list {
   bool parse();  // returns TRUE if parsed OK
   void parse_or_die();
 
-  // virtual parse method
-  enum Parse_status { UNPARSED = 0, PARSE_OK = 1, PARSE_NOT_OK = 2 };
-  virtual Parse_status parse_opt (const sstring& opt);
-
   // parser helper methods
   double next_double();
   int    next_int();

@@ -8,12 +8,6 @@ Pair_envelope::Pair_envelope (int xlen, int ylen, int init_val)
   initialise_full (xlen, ylen, init_val);
 }
 
-Pair_envelope& Pair_envelope::operator= (const Pair_envelope& pair_env)
-{
-  allow_cut = pair_env.allow_cut;
-  return *this;
-}
-
 void Pair_envelope::initialise_full (int xlen, int ylen, int init_val)
 {
   if (init_val)

@@ -106,7 +106,6 @@ private:
   // private data
   vector<Score> _cell;
   array2d<By_start_indices> by_start_indices;
-  const Score _dummy_inf_score;  // initialised to -InfinityScore
   const Subseq_iterator xenv_begin;
   const Subseq_iterator yenv_begin;
   // public methods

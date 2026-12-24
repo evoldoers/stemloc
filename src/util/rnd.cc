@@ -32,7 +32,7 @@ void Rnd::add_opts (Opts_list& ol)
   ol.post_parse_callback.push_back (&force_seed);
 }
 
-bool Rnd::seed_on_time (Opts_list* ol)
+bool Rnd::seed_on_time (Opts_list*)
 {
   struct timeval tv;
   struct timezone tz;
@@ -41,7 +41,7 @@ bool Rnd::seed_on_time (Opts_list* ol)
   return TRUE;
 }
 
-bool Rnd::force_seed (Opts_list* ol)
+bool Rnd::force_seed (Opts_list*)
 {
   if (seeded)
     CTAG(8,RND) << "Warning -- used random number generator during initialisation\n";
@@ -49,7 +49,7 @@ bool Rnd::force_seed (Opts_list* ol)
   return 1;
 }
 
-bool Rnd::log_seed (Opts_list* ol)
+bool Rnd::log_seed (Opts_list*)
 {
   CTAG(8,RND) << "Random number seed = " << Rnd::seed_val << "\n";
   return 1;

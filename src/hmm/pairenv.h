@@ -15,8 +15,6 @@ struct Pair_envelope
   Pair_envelope();
   Pair_envelope (int xlen, int ylen, int init_val = 1);
   Pair_envelope (const Pairwise_path& path);
-  // assignment operator
-  Pair_envelope& operator= (const Pair_envelope& pair_env);
   // builders
   void initialise_full (int xlen, int ylen, int init_val = 1);
   void initialise_banded (int xlen, int ylen, int band_size);  // band_size = size of alignment band (-1 to unlimit)

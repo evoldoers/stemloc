@@ -231,13 +231,13 @@ void PCFG_builder::grammar2stream (ostream& out, const Pair_PCFG& pcfg, const PS
   if (null_emit_group_index >= 0)
     {
       const vector<int> gvec (1, (int) null_emit_group_index);
-      pscores2stream (out, pscores, CFG_NULL_EMIT, gvec, ind.c_str(), (PCounts*) 0, true);
+      pscores2stream (out, pscores, CFG_NULL_EMIT, gvec, ind.c_str(), true);
     }
 
   if (null_extend_group_index >= 0)
     {
       const vector<int> gvec (1, (int) null_extend_group_index);
-      pscores2stream (out, pscores, CFG_NULL_EXTEND, gvec, ind.c_str(), (PCounts*) 0, true);
+      pscores2stream (out, pscores, CFG_NULL_EXTEND, gvec, ind.c_str(), true);
     }
 
   vector<int> remaining_mutable_pgroups, remaining_const_pgroups;
@@ -250,8 +250,8 @@ void PCFG_builder::grammar2stream (ostream& out, const Pair_PCFG& pcfg, const PS
 	  remaining_mutable_pgroups.push_back (g);
       }
 
-  pscores2stream (out, pscores, CFG_CONST_BGROUP, remaining_const_pgroups, ind.c_str(), (PCounts*) 0, true);
-  pscores2stream (out, pscores, CFG_BGROUP, remaining_mutable_pgroups, ind.c_str(), (PCounts*) 0, true);
+  pscores2stream (out, pscores, CFG_CONST_BGROUP, remaining_const_pgroups, ind.c_str(), true);
+  pscores2stream (out, pscores, CFG_BGROUP, remaining_mutable_pgroups, ind.c_str(), true);
 
   // states
   for (int s = 0; s < pcfg.states(); ++s)
