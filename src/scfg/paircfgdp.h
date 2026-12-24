@@ -6,18 +6,6 @@
 #include "scfg/subseqiter.h"
 #include "util/strsaver.h"
 
-// Uncomment the following line to use dense(fast,fat) rather than sparse(slow,slim) DP matrices
-// (this is now controlled by the Makefile - ihh, 1/27/2005)
-// #define DART_USE_DENSE_CFGDP_ALLOCATORS
-
-// (should probably template this, make a factory class & let program auto-detect optimal memory strategy)
-// Switched to sparse matrices by default, since Rfam training was aborting due to lack of memory (October 1, 2003 -- ihh)
-#ifdef DART_USE_DENSE_CFGDP_ALLOCATORS
-#define CFG_DP_MATRIX_BASE_CLASS Pair_CFG_DP_dense_allocator
-#else /* DART_USE_DENSE_CFGDP_ALLOCATORS */
-#define CFG_DP_MATRIX_BASE_CLASS Pair_CFG_DP_sparse_allocator
-#endif /* DART_USE_DENSE_CFGDP_ALLOCATORS */
-
 /// A class for figuring out the accessible DP matrix cells for a given subseq pair, given the fold envelope.
 /*
  * The "flag_pair" is a combination of two subsequence connection flags,
@@ -139,22 +127,8 @@ public:
   void alloc();
 };
 
-// dense DP matrix container
-// faster and fatter
-class Pair_CFG_DP_dense_allocator : public Pair_CFG_DP_allocator_base
-{
-  // private data
-private:
-  vector<Score> _cell;
-  // public methods
-public:
-  // accessors
-  inline Score& cell (int state, int xsubseq_idx, int ysubseq_idx);
-  inline const Score& cell (int state, int xsubseq_idx, int ysubseq_idx) const;
-};
-
 // DP matrix class
-class Pair_CFG_DP_matrix : public Pair_CFG_state_type_enum, public CFG_DP_MATRIX_BASE_CLASS, protected Stream_saver
+class Pair_CFG_DP_matrix : public Pair_CFG_state_type_enum, public Pair_CFG_DP_sparse_allocator, protected Stream_saver
 {
   // typedefs
 public:
@@ -462,13 +436,6 @@ inline Score Pair_CFG_DP_sparse_allocator::read_cell (int state, int xsubseq_idx
   if (xs == 0) return -InfinityScore;
   return _cell [ind.offset + xsubseq.by_start_index + xs * (state + states * ysubseq.by_start_index)];
 }
-
-// Pair_CFG_DP_dense_allocator methods: cell accessors
-inline Score& Pair_CFG_DP_dense_allocator::cell (int state, int xsubseq_idx, int ysubseq_idx)
-{ return _cell [state + states * (xsubseq_idx + ysubseq_idx * xsubseqs)]; }
-
-inline const Score& Pair_CFG_DP_dense_allocator::cell (int state, int xsubseq_idx, int ysubseq_idx) const
-{ return _cell [state + states * (xsubseq_idx + ysubseq_idx * xsubseqs)]; }
 
 // Pair_CFG_DP_matrix::Cell_coords constructor
 Pair_CFG_DP_matrix::Cell_coords::Cell_coords (int s, int x, int y)

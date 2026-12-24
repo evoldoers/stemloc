@@ -97,18 +97,10 @@ public:
 
   reference operator()(int x, int y)
   {
-#ifdef DART_DEBUG
-    if (x < 0 || x >= _xsize || y < 0 || y >= _ysize)
-      DART_DEBUG_ERROR ("array2d overflow");
-#endif
     return _data.get_xy (x, y, _xsize, _ysize);
   }
   const_reference operator()(int x, int y) const
   {
-#ifdef DART_DEBUG
-    if (x < 0 || x >= _xsize || y < 0 || y >= _ysize)
-      DART_DEBUG_ERROR ("array2d overflow");
-#endif
     return _data.get_xy_or_default (x, y, _xsize, _ysize);
   }
 
@@ -246,16 +238,10 @@ public:
     // override operator[] to do range checking for debug compilation
     reference operator[] (int col)
     {
-#ifdef DART_DEBUG
-      if (col < 0 || col >= _end - _begin) DART_DEBUG_ERROR ("Row_view overflow");
-#endif /* DART_DEBUG */
       return _begin[col];
     }
     const_reference operator[] (int col) const
     {
-#ifdef DART_DEBUG
-      if (col < 0 || col >= _end - _begin) DART_DEBUG_ERROR ("Row_view overflow");
-#endif /* DART_DEBUG */
       return _begin[col];
     }
   };
@@ -276,16 +262,10 @@ public:
     // override operator[] to do range checking for debug compilation
     reference operator[] (int col)
     {
-#ifdef DART_DEBUG
-      if (col < 0 || col >= _end - _begin) DART_DEBUG_ERROR ("Column_view overflow");
-#endif /* DART_DEBUG */
       return _begin[col];
     }
     const_reference operator[] (int col) const
     {
-#ifdef DART_DEBUG
-      if (col < 0 || col >= _end - _begin) DART_DEBUG_ERROR ("Column_view overflow");
-#endif /* DART_DEBUG */
       return _begin[col];
     }
   };

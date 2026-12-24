@@ -36,12 +36,7 @@ public:
   string_with_streambuf (long n, const char value) : basic_string<char>(n,value), sbuf(*this) { }
   string_with_streambuf (const basic_string<char>& x) : basic_string<char>(x), sbuf(*this) { }
   string_with_streambuf (const string_with_streambuf& x) : basic_string<char>(x), sbuf(*this) { }
-#ifdef __STL_MEMBER_TEMPLATES
-  template <class InputIterator>
-  string_with_streambuf(InputIterator first, InputIterator last) : basic_string<char>(first, last), sbuf(*this) { }
-#else /* __STL_MEMBER_TEMPLATES */
   string_with_streambuf(const_iterator first, const_iterator last) : basic_string<char>(first, last), sbuf(*this) { }
-#endif /* __STL_MEMBER_TEMPLATES */
   string_with_streambuf (const char* x) : basic_string<char>(x), sbuf(*this) { }
   string_with_streambuf (const char* x, size_type n) : basic_string<char>(x,n), sbuf(*this) { }
 };
@@ -57,12 +52,7 @@ public:
   sstring (const basic_string<char>& x) : string_with_streambuf(x), ostream(&sbuf) {}
   sstring (const sstring& x) : string_with_streambuf(x), ostream(&sbuf) {}
 
-#ifdef __STL_MEMBER_TEMPLATES
-  template <class InputIterator>
-  sstring(InputIterator first, InputIterator last) : string_with_streambuf(first, last), ostream(&sbuf) {}
-#else /* __STL_MEMBER_TEMPLATES */
   sstring(const_iterator first, const_iterator last) : string_with_streambuf(first, last), ostream(&sbuf) {}
-#endif /* __STL_MEMBER_TEMPLATES */
 
   sstring (const char* x) : string_with_streambuf(x), ostream(&sbuf) {}
   sstring (const char* x, size_type n) : string_with_streambuf(x,n), ostream(&sbuf) {}

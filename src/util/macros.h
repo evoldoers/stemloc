@@ -80,10 +80,6 @@ struct Eat_white_type
 
 #define FLUSH Flush_type()
 
-#ifdef DART_DEBUG
-#define DART_DEBUG_MODE_STRING "debug"
-#else
 #define DART_DEBUG_MODE_STRING "release"
-#endif
 
 #endif

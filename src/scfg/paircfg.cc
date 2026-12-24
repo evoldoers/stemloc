@@ -369,18 +369,8 @@ vector<int> Pair_CFG_scores::nonemit_states_unsorted() const
 
 vector<int> Pair_CFG_scores::nonemit_states() const
 {
-  // the following #if'd-out line ensures bifurcation states are properly sorted (i.e. filled after their target states)
-  //  if bifurcations involving empty subsequences are allowed.
-  // however, this requires that bifurcation states never bifurcate back to themselves
-  //  (since bifurcations are considered to be null transitions).
-  // practically, it's more useful to have self-looping bifurcations than empty-subsequence bifurcations,
-  //  so this code is not compiled in, but it's left here in case, one day, I decide to make this optional.
-  //
-  // Addendum (29/1/2004): ran into problems with the TKF structure tree grammar, which *does* have self-looping empty bifurcations.
-  // Fixed this by patching the grammar to add direct transitions that reproduce the effect of these bifurcations.
-#if FALSE
-  ((Pair_CFG_scores*) this) -> add_fake_bifurcation_transitions();  // a hacky cast for a hacky technique
-#endif /* FALSE */
+  // The sort ignores bifurcations. A bifurcation state may therefore bifurcate back to itself,
+  // but a bifurcation into empty subsequences is not guaranteed to be filled after its target states.
   const vector<int> unsorted = nonemit_states_unsorted();
   return Transition_methods::topological_sort (*this, unsorted);
 }

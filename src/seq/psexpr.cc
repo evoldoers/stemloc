@@ -60,13 +60,6 @@ void PFunc_builder::pscores2stream (ostream& out, const PScores& pscores, const 
 	    {
 	      out << SExpr_atom(pscores.group_suffix[*g][0]) << ' ' << score_sexpr (pscores[PVar(*g,0)], use_bitscores);
 	      // commented out due to clutter...
-#if 0
-	      if (pcounts)
-		{
-		  print_count (out, (*pcounts)[PVar(*g,0)]);
-		  print_time (out, pcounts->wait[*g]);
-		}
-#endif
 	    }
 	  else
 	    for (int v = 0; v < sz; ++v)
@@ -76,10 +69,6 @@ void PFunc_builder::pscores2stream (ostream& out, const PScores& pscores, const 
 		out << '(' << SExpr_atom(pscores.group_suffix[*g][v]) << ' ' << score_sexpr (pscores[PVar(*g,v)], use_bitscores);
 
 		// commented out due to clutter...
-#if 0
-		if (pcounts)
-		  out << " (" << PK_COUNT << ' ' << (*pcounts)[PVar(*g,v)] << ')';
-#endif
 
 		out << ')';
 	      }

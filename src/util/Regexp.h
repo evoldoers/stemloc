@@ -26,9 +26,6 @@ public:
 	const sstring operator[]( unsigned int i ) const;
 	int SubLength( unsigned int i ) const;
 
-#if defined( _RE_DEBUG )
-	void Dump();
-#endif
 private:
 	const char * str;	/* used to return substring offsets only */
 	mutable sstring m_szError;

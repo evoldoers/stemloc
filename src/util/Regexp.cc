@@ -283,9 +283,6 @@ public:
 		
 		return((OP(p) == BACK) ? p-offset : p+offset);
 	}
-#ifdef _RE_DEBUG
-	char* CRegProgramAccessor::regprop( char* op );
-#endif
 };
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -323,14 +320,7 @@ public:
 
 	regexp_internal * getCopy();
 
-#ifdef _RE_DEBUG
-	void  regdump();
-#endif
 	
-#ifdef _DEBUG
-	sstring m_originalPattern;
-	sstring m_modifiedPattern;
-#endif
 };
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -494,18 +484,12 @@ regexp_internal::regexp_internal( const char* exp, bool iCase )
     regmlen(0),
     program(0)
 {
-#if _DEBUG
-	m_originalPattern = exp;		// keep a version of the pattern for debugging
-#endif
 
 	if ( iCase )
 	{
 		char * out = new char[(strlen( exp ) * 4) + 1];
 		ignoreCase( exp, out );
 
-#if _DEBUG
-		m_modifiedPattern = out;	// and the modified version if there is one
-#endif
 		status = regcomp( out );
 		delete [] out;
 	}
@@ -523,10 +507,6 @@ regexp_internal::regexp_internal( const regexp_internal & orig )
 	  regmlen(orig.regmlen),
 	  numSubs(orig.numSubs)
 {
-#if _DEBUG
-	m_originalPattern = orig.m_originalPattern;
-	m_modifiedPattern = orig.m_modifiedPattern;
-#endif
 	status = orig.status;
 	count = 0;
 	program = new char[m_programSize];
@@ -1060,9 +1040,6 @@ CRegExecutor::CRegExecutor( regexp_internal * p, char* str )
 {
 }
 
-#ifdef _RE_DEBUG
-int regnarrate = 0;
-#endif
 
 // regexec - match a regexp against a string
 
@@ -1151,16 +1128,8 @@ bool CRegExecutor::regmatch( char* prog )
 	char* scan;	// Current node. 
 	char* next;		// Next node. 
 
-#ifdef _RE_DEBUG
-	if (prog != NULL && regnarrate)
-		_ftprintf(stderr, "%s(\n", regprop(prog));
-#endif
 	for (scan = prog; scan != NULL; scan = next)
 	{
-#ifdef _RE_DEBUG
-		if (regnarrate)
-			_ftprintf(stderr, "%s...\n", regprop(scan));
-#endif
 		next = regnext(scan);
 
 		switch (OP(scan))
@@ -1355,97 +1324,6 @@ size_t CRegExecutor::regrepeat( char* node )
 	// NOTREACHED 
 }
 
-#ifdef _RE_DEBUG
-
-// regdump - dump a regexp onto stdout in vaguely comprehensible form
-
-void regexp_internal::regdump()
-{
-	char* s;
-	char op = EXACTLY;	// Arbitrary non-END op. 
-	char* next;
-
-	s = strinc(program);
-	while (op != END)
-	{	// While that wasn't END last time... 
-		op = OP(s);
-		_tprintf("%2d%s", s-program, regprop(s));	// Where, what. 
-		next = regnext(s);
-		if (next == NULL)		// Next ptr. 
-			_tprintf("(0)");
-		else 
-			_tprintf("(%d)", (s-program)+(next-s));
-		s += 3;
-		if (op == ANYOF || op == ANYBUT || op == EXACTLY)
-		{
-			// Literal string, where present. 
-			while (*s != '\0')
-			{
-				_putchar(*s);
-				s = strinc(s);
-			}
-			s = strinc(s);
-		}
-		_putchar('\n');
-	}
-
-	// Header fields of interest. 
-	if (regstart != '\0')
-		_tprintf("start `%c' ", regstart);
-	if (reganch)
-		_tprintf("anchored ");
-	if (regmust != NULL)
-		_tprintf("must have \"%s\"", regmust);
-	_tprintf("\n");
-}
-
-// regprop - printable representation of opcode
-
-#define OUTPUT(s) case s: p = s; break
-char* CRegProgramAccessor::regprop( char* op )
-{
-	char* p;
-	static char buf[50];
-
-	(void) strcpy(buf, ":");
-
-	switch (OP(op))
-	{
-	OUTPUT( BOL );
-	OUTPUT( EOL );
-	OUTPUT( ANY );
-	OUTPUT( ANYOF );
-	OUTPUT( ANYBUT );
-	OUTPUT( BRANCH );
-	OUTPUT( EXACTLY );
-	OUTPUT( NOTHING );
-	OUTPUT( BACK );
-	OUTPUT( END );
-	OUTPUT( STAR );
-	OUTPUT( PLUS );
-	OUTPUT( WORDA );
-	OUTPUT( WORDZ );
-	case OPEN+1: case OPEN+2: case OPEN+3:
-	case OPEN+4: case OPEN+5: case OPEN+6:
-	case OPEN+7: case OPEN+8: case OPEN+9:
-		_stprintf(buf+strlen(buf), "OPEN%d", OP(op)-OPEN);
-		p = NULL;
-		break;
-	case CLOSE+1: case CLOSE+2: case CLOSE+3:
-	case CLOSE+4: case CLOSE+5: case CLOSE+6:
-	case CLOSE+7: case CLOSE+8: case CLOSE+9:
-		_stprintf(buf+strlen(buf), "CLOSE%d", OP(op)-CLOSE);
-		p = NULL;
-		break;
-	default:
-		regerror( REGERR_CORRUPTED_OPCODE );
-		break;
-	}
-	if (p != NULL)
-		(void) strcat(buf, p);
-	return(buf);
-}
-#endif
 
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -1543,17 +1421,6 @@ int Regexp::SubLength( unsigned int i ) const
 	return ret;
 }
 
-#ifdef _RE_DEBUG
-void Regexp::Dump()
-{
-	if ( rc )
-		rc->regdump();
-#if defined( _DEBUG )
-	else
-		TRACE0( "No regexp to dump out\n" );
-#endif
-}
-#endif
 
 int Regexp::safeIndex( unsigned int i ) const
 {

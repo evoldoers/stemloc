@@ -177,18 +177,6 @@ void Local_fold_string::add (const Local_fold_string& local_fold_string)
   start = new_start;
 }
 
-void Subseq::Fold_envelope_base::init_pseudovecs()
-{
-#ifdef DART_USE_BIFURCATION_PSEUDOVECTORS
-  for (int subseq_idx = 0; subseq_idx < (int) subseq.size(); ++subseq_idx)
-    {
-      subseq[subseq_idx].bif_in.init (*this, subseq_idx);
-      subseq[subseq_idx].bif_out_l.init (*this, subseq_idx);
-      subseq[subseq_idx].bif_out_r.init (*this, subseq_idx);
-    }
-#endif /* DART_USE_BIFURCATION_PSEUDOVECTORS */
-}
-
 Fold_envelope::Fold_envelope (int seqlen)
 {
   initialise_full (seqlen);
@@ -311,7 +299,6 @@ void Fold_envelope::initialise_from_fold_string (const sstring& fold_string, int
     THROWEXPR ("Too many >'s\nFold string: " << fold_string);
 
   make_global();
-  init_pseudovecs();
 }
 
 void Fold_envelope::initialise_local_fold_string_neighbourhood (const Local_fold_string& local_fold_string, int max_subseq_len, int min_loop_len, int min_overlap_len, bool band_3prime)
@@ -472,7 +459,6 @@ void Fold_envelope::initialise_local_fold_string_neighbourhood (const Local_fold
 	    subseq[idx].start_flag = TRUE;
 	}
     }
-  init_pseudovecs();
 
   if (CTAGGING(1,FOLDENV_DEBUG))
     {
@@ -485,7 +471,6 @@ void Fold_envelope::initialise_local_fold_string_constrained (const Local_fold_s
 {
   initialise_local_fold_string_neighbourhood (local_fold_string, max_subseq_len, min_loop_len, 0, TRUE);
   make_global();
-  init_pseudovecs();
 }
 
 void Fold_envelope::initialise_full (int seqlen, int min_loop_len)
@@ -528,7 +513,6 @@ void Fold_envelope::initialise_full (int seqlen, int min_loop_len)
     }
   if (seqlen >= 0)
     make_global();
-  init_pseudovecs();
 }
 
 void Fold_envelope::initialise_3prime (int seqlen)
@@ -548,7 +532,6 @@ void Fold_envelope::initialise_3prime (int seqlen)
 	connect_l (new_subseq_idx, new_subseq_idx - 1);
     }
   make_global();
-  init_pseudovecs();
 }
 
 void Fold_envelope::initialise_3prime_banded (int seqlen, int max_subseq_len, int min_loop_len)
@@ -585,7 +568,6 @@ void Fold_envelope::initialise_3prime_banded (int seqlen, int max_subseq_len, in
       connect_subseq (new_subseq (start, len), cflag_mask (len, min_loop_len));
     }
   make_global();
-  init_pseudovecs();
 }
 
 void Fold_envelope::make_local (int min_start_len)
@@ -649,7 +631,6 @@ void Fold_envelope::initialise_from_subseq_coords_with_cflag_mask (const Subseq_
     make_global();
   else
     CTAG(6,FOLDENV) << "Empty subsequence co-ordinate set; creating null fold envelope\n";
-  init_pseudovecs();
 }
 
 void Fold_envelope::clear()
@@ -728,14 +709,12 @@ void Fold_envelope::connect_lr (int outside, int inside_lr)
 
 void Fold_envelope::connect_b (int outside, int inside_l, int inside_r)
 {
-#ifndef DART_USE_BIFURCATION_PSEUDOVECTORS
   Subseq& outsub = subseq[outside];
   Subseq& lsub = subseq[inside_l];
   Subseq& rsub = subseq[inside_r];
   outsub.bif_in.push_back (Subseq::Bifurc_in (inside_l, inside_r));
   lsub.bif_out_r.push_back (Subseq::Bifurc_out_r (outside, inside_r));
   rsub.bif_out_l.push_back (Subseq::Bifurc_out_l (outside, inside_l));
-#endif /* DART_USE_BIFURCATION_PSEUDOVECTORS */
 }
 
 bool Fold_envelope::test_bifs() const
@@ -879,7 +858,6 @@ Fold_envelope& Fold_envelope::operator= (const Fold_envelope& env)
   by_len = env.by_len;
   first_with_end = env.first_with_end;
   first_after_end = env.first_after_end;
-  init_pseudovecs();
   return *this;
 }
 

@@ -38,8 +38,6 @@ class istream_get_iterator
 
   istream_get_iterator(istream& __s) : _M_stream(&__s) { _M_read(); }
   reference operator*() const { return _M_value; }
-#ifndef __SGI_STL_NO_ARROW_OPERATOR
-#endif /* __SGI_STL_NO_ARROW_OPERATOR */
   istream_get_iterator operator++(int)  {
     istream_get_iterator __tmp = *this;
     _M_read();

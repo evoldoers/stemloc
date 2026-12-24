@@ -36,19 +36,11 @@ struct Transition_matrix : Grammar_state_enum, Stream_saver
 
   inline T& transition (int source, int dest)
   {
-#ifdef DART_DEBUG
-    if (source == End || dest == Start)
-      DART_DEBUG_ERROR ("HMMs can't have *->Start or End->* transitions");
-#endif /* DART_DEBUG */
     return _matrix (tm_index(source), tm_index(dest));
   }
 
   inline const T& transition (int source, int dest) const
   {
-#ifdef DART_DEBUG
-    if (source == End || dest == Start)
-      DART_DEBUG_ERROR ("HMMs can't have *->Start or End->* transitions");
-#endif /* DART_DEBUG */
     return _matrix (tm_index(source), tm_index(dest));
   }
 

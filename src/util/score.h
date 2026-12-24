@@ -217,27 +217,11 @@ public:
 
   static inline Score score_pr_product (const Score a, const Score b)
   {
-#ifdef DART_DEBUG
-    if (a <= -InfinityScore)
-      {
-	if (b >= InfinityScore) cancelled_infinities_error();
-	return -InfinityScore;
-      }
-    else if (b <= -InfinityScore)
-      {
-	if (a >= InfinityScore) cancelled_infinities_error();
-	return -InfinityScore;
-      }
-    else if (a >= InfinityScore || b >= InfinityScore)
-      return InfinityScore;
-    return a + b;
-#else /* DART_DEBUG */
     if (a >= InfinityScore || b >= InfinityScore)
       return InfinityScore;
     if (a <= -InfinityScore || b <= -InfinityScore)
       return -InfinityScore;
     return a + b;
-#endif /* DART_DEBUG */
   }
   static inline Score score_pr_product (const Score a, const Score b, const Score c) { return score_pr_product (score_pr_product (a, b), c); }    // just for convenience
   static inline void  score_pr_product_accum (Score&a, const Score b) { a = score_pr_product(a,b); }
@@ -250,22 +234,12 @@ public:
     Score diff = a - b;
     if (diff > 0) {   //  a > b
       if (diff >= DartScorePSumLookup) {
-#if 0  /* commented out, because the warnings started to get on my nerves */
-#ifdef DART_DEBUG
-	inc_overflows (diff);
-#endif /* DART_DEBUG */
-#endif /* 0 */
 	return a;
       } else {
 	return a + score_pr_sum_lookup[diff];
       }
     } else {          //  b > a
       if (diff <= -DartScorePSumLookup) {
-#if 0  /* commented out, because the warnings started to get on my nerves */
-#ifdef DART_DEBUG
-	inc_overflows (-diff);
-#endif /* DART_DEBUG */
-#endif /* 0 */
 	return b;
       } else {
 	return b + score_pr_sum_lookup[-diff];
@@ -301,22 +275,12 @@ public:
       Score diff = loglike2score (a - b);
       if (diff > 0) {
 	if (diff >= DartScorePSumLookup) {
-#if 0  /* commented out, because the warnings started to get on my nerves */
-#ifdef DART_DEBUG
-	  inc_overflows (diff);
-#endif /* DART_DEBUG */
-#endif /* 0 */
 	  return a;
 	} else {
 	  return a + score2loglike (score_pr_sum_lookup[diff]);
 	}
       } else {
 	if (diff <= -DartScorePSumLookup) {
-#if 0  /* commented out, because the warnings started to get on my nerves */
-#ifdef DART_DEBUG
-	  inc_overflows (-diff);
-#endif /* DART_DEBUG */
-#endif /* 0 */
 	  return b;
 	} else {
 	  return b + score2loglike (score_pr_sum_lookup[-diff]);

@@ -150,9 +150,6 @@ struct Subseq : Subseq_coords, Fold_char_enum, Connection_enum, Stream_saver
     // Note this is not a valid inside->outside ordering.
     // by_start.size() = L+1, where L is the sequence length.
     vector<vector<int> > by_start;
-
-    // Subseq pseudovec initialiser
-    void init_pseudovecs();
   };
 
   // Bifurcation typedefs

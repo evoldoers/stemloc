@@ -187,7 +187,7 @@ Pair_CFG_DP_matrix::Pair_CFG_DP_matrix (const Named_profile& npx,
 					const Pair_CFG_scores& cfg,
 					const Pair_envelope& pair_env,
 					bool local) :
-  CFG_DP_MATRIX_BASE_CLASS (npx, npy, xenv, yenv, pair_env, cfg),
+  Pair_CFG_DP_sparse_allocator (npx, npy, xenv, yenv, pair_env, cfg),
   local (local),
   _show_out (0)
 {

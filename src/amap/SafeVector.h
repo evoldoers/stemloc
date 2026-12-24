@@ -1,8 +1,7 @@
 /////////////////////////////////////////////////////////////////
 // SafeVector.h
 //
-// STL vector with array bounds checking.  To enable bounds
-// checking, #define ENABLE_CHECKS.
+// The STL vector, under the name AMAP uses for it.
 /////////////////////////////////////////////////////////////////
 
 #ifndef SAFEVECTOR_H
@@ -27,21 +26,6 @@ class SafeVector : public std::vector<TYPE>{
   SafeVector (size_t size, const TYPE &value) : std::vector<TYPE>(size, value) {}
   SafeVector (const SafeVector &source) : std::vector<TYPE>(source) {}
 
-#ifdef ENABLE_CHECKS
-
-  // [] array bounds checking
-  TYPE &operator[](int index){
-    assert (index >= 0 && index < (int) size());
-    return std::vector<TYPE>::operator[] ((size_t) index);
-  }
-
-  // [] const array bounds checking
-  const TYPE &operator[] (int index) const {
-    assert (index >= 0 && index < (int) size());
-    return std::vector<TYPE>::operator[] ((size_t) index) ;
-  }
-
-#endif
 };
 
 // some commonly used vector types
