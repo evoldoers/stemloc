@@ -23,6 +23,11 @@ RD0500/26-66         UACGACCCUGUCACGGUCGUGA-CGCGGGUUCgAAUCCCGCC
 The [tutorial](doc/tutorial.md) works through stemloc's features by
 example.
 
+stemloc also runs in the browser, compiled to WebAssembly, at
+<https://evoldoers.github.io/stemloc/>. The page draws the predicted
+structures and the posterior probability matrices as dot plots; see
+[`web/README.md`](web/README.md).
+
 ## Building
 
 stemloc needs GNU make and a C++17 compiler. It has no other dependencies.
@@ -41,6 +46,12 @@ example `make CXX=clang++ VARIANT=clang`.
 
 The sources compile without warnings under `-Wall -Wextra` with gcc and
 clang, and the tests pass with both on x86-64 Linux.
+
+With [Emscripten](https://emscripten.org/), `make WASM=1` builds stemloc
+as a WebAssembly module for browsers (`build/wasm/stemloc.js` and
+`stemloc.wasm`), `make site` assembles the web front end in `build/site`,
+and `make test WASM=node` builds a command-line WebAssembly stemloc that
+runs under node and tests it.
 
 ## Using stemloc
 
@@ -176,6 +187,7 @@ expected output when a change to it is intended.
 | `src/util` | strings, logging, option parsing, integer log-probability scores |
 | `examples` | the example sequences and alignments used in the tutorial and tests |
 | `tests` | the regression tests |
+| `web` | the web front end |
 | `tools` | `make-logtags.pl`, which generates `src/util/logtags.h` |
 
 ## References

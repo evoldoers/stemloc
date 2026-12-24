@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stemloc: RNA structural alignment</title>
+<link rel="stylesheet" href="style.css">
+<script src="structure.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>stemloc</h1>
+  <p class="tagline">Structural alignment of RNA sequences with pair stochastic context-free grammars,
+  running in your browser as WebAssembly. Nothing you enter leaves this page.</p>
+</header>
+
+<main>
+<section class="controls" aria-label="Input and options">
+  <div class="inputhead">
+    <label for="input">Sequences (FASTA or Stockholm)</label>
+    <span class="loaders">
+      <label for="example">Example</label>
+      <select id="example"><option value="">—</option></select>
+      <label class="filebutton">Open file…<input type="file" id="file" accept=".fa,.fasta,.rna,.dna,.stk,.sto,.txt,*"></label>
+    </span>
+  </div>
+  <textarea id="input" spellcheck="false" rows="10"></textarea>
+
+  <div class="options">
+    <label>Alignment
+      <select id="mode">
+        <option value="global">global (-g)</option>
+        <option value="local">local (-l)</option>
+      </select>
+    </label>
+    <label>Three or more sequences
+      <select id="multi">
+        <option value="liberal">progressive, liberal</option>
+        <option value="conservative">progressive, conservative (-con)</option>
+        <option value="ama">sequence annealing (-ama)</option>
+        <option value="pairwise">all pairs (-p)</option>
+      </select>
+    </label>
+    <label title="Number of structures per sequence in the fold envelope. Empty: stemloc's default, all subsequences up to -len, with no prefolding (-nf -1).">Folds per sequence (-nf)
+      <input id="nf" type="text" inputmode="numeric" placeholder="−1: all" size="6"></label>
+    <label title="Number of alignments in the alignment envelope. −1: no limit.">Alignments (-na)
+      <input id="na" type="text" inputmode="numeric" placeholder="100" size="6"></label>
+    <label title="Longest subsequence the fold envelope considers.">Max subseq length (-len)
+      <input id="len" type="text" inputmode="numeric" placeholder="none" size="6"></label>
+    <label title="Band width of the alignment envelope.">Band (-band)
+      <input id="band" type="text" inputmode="numeric" placeholder="none" size="6"></label>
+    <label title="Number of hits to report (local alignment).">Hits (-mh)
+      <input id="mh" type="text" inputmode="numeric" placeholder="1" size="6"></label>
+    <label class="check"><input id="posteriors" type="checkbox" checked> Posterior dot plots (-paf, -pff)</label>
+    <label class="check"><input id="intermediates" type="checkbox"> Show intermediate alignments</label>
+    <label class="wide">Other options
+      <input id="extra" type="text" placeholder="e.g. -fast -xbp -rf" spellcheck="false"></label>
+  </div>
+
+  <div class="actions">
+    <button id="run" type="button">Align</button>
+    <button id="stop" type="button" disabled>Stop</button>
+    <button id="reset" type="button" class="quiet">Reset options</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+  <p class="command">Command: <code id="command"></code></p>
+  <details id="logbox">
+    <summary>Log</summary>
+    <pre id="log"></pre>
+  </details>
+</section>
+
+<section id="results" aria-label="Results"></section>
+</main>
+
+<footer>
+  <p>stemloc finds the structure and alignment that score best under a pair SCFG, searching within
+  envelopes of likely structures and alignments.
+  The method: I. Holmes (2005), <a href="https://doi.org/10.1186/1471-2105-6-73">Accelerated
+  probabilistic inference of RNA structure evolution</a>, <i>BMC Bioinformatics</i> 6:73.
+  Sequence annealing: R. K. Bradley, L. Pachter and I. Holmes (2008),
+  <a href="https://doi.org/10.1093/bioinformatics/btn495">Specific alignment of structured RNA:
+  stochastic grammars and sequence annealing</a>, <i>Bioinformatics</i> 24(23):2677–2683.
+  Structures are drawn with loops as regular polygons, as in R. E. Bruccoleri and G. Heinrich (1988),
+  <a href="https://doi.org/10.1093/bioinformatics/4.1.167">An improved algorithm for nucleic acid
+  secondary structure display</a>, <i>CABIOS</i> 4(1):167–173.</p>
+  <p>Large inputs take a long time and much memory: the browser gives stemloc at most 4 GB.
+  For long sequences, limit the envelopes with <code>-nf</code>, <code>-na</code>,
+  <code>-len</code> and <code>-band</code>, or build stemloc and run it on the command line.</p>
+</footer>
+</body>
+</html>
