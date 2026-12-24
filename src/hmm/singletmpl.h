@@ -163,8 +163,6 @@ struct Single_meta_HMM : Single_HMM<T>
   // among other things.
   vector<vector<int> > metascore_idx;   // metascore_idx[state] = index of metascore vector used by state <state>
 
-  // helpers
-
   // constructors
 
   Single_meta_HMM() :
@@ -185,8 +183,6 @@ struct Single_HMM_scores : Single_meta_HMM<Score>
 {
   // constructor
   Single_HMM_scores();
-
-  // templated copy constructor
 
   // assignment
   Single_HMM_scores& operator= (const Single_HMM_scores& s);

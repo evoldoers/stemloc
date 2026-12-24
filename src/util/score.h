@@ -325,8 +325,6 @@ public:
     }
   static inline void loge_pr_sum_accum (Loge& a, const Loge b) { a = loge_pr_sum (a, b); }
 
-  // slow (but hopefully more accurate) probability-sum methods for Loge's
-  
   // display methods
 
   static void show_score (Score sc, ostream& o);         // displays the score, or "infinity", or "OVERFLOW"

@@ -82,18 +82,8 @@ class Alignment_path
   // if transducer_gap_ordering is true, then insertions from higher-numbered rows will be placed first
   // (c.f. Holmes 2003 transducer paper); otherwise, insertions from lower-numbered rows are placed first.
   void compose (const Decomposition& decomp, bool squash_columns, bool transducer_gap_ordering = false);
-  // compose_and_log() method is same as compose(), but chatters to logfile if logging is turned on
-  // decompose() method breaks up a multiple alignment into a set of pairwise paths
   // verify_decomposition() throws an error if Decomposition is invalid
   static void verify_decomposition (const Decomposition& decomp);
-
-  // The following three realign_* methods can be used to disassemble an Alignment_path
-  // according to a tree, adjust alignments on a branch or the neighbourhood of a node,
-  // and reassemble the Alignment_path.
-
-  // All three methods return a map from the old to the new Alignment_path as a pairwise path.
-  // Every 1 in the first row of the map corresponds to a column in the old Alignment_path,
-  // and every 1 in the second row corresponds to a column in the new Alignment_path.
 
   // debugging output method
   void show (ostream& o, const vector<sstring>& row_names) const;
@@ -235,8 +225,6 @@ struct Alignment : Named_rows, Stream_saver
   void reset (int rows = 0, int cols = 0);
   void clear() { reset(0); }
 
-  // Primitive I/O; Stockholm methods are more up-to-date.
-  // read_MUL() needs a Sequence_database to store the sequences that are read in
   // write_MUL() needs an Alphabet
   void write_MUL (ostream& out, const Alphabet& alphabet, const sstring* column_labels = 0, bool print_empty_rows = false) const;
 };
@@ -267,7 +255,6 @@ struct Aligned_score_profile : array2d<const Symbol_score_map*> {
   inline int columns() const { return ysize(); }
   // initialiser
   void init (const Alignment& align, const vector<Named_profile*>& np, const Alphabet& alph);
-  // sliding-window method
   // output
   void show (ostream& out) const;
 };

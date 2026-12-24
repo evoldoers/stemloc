@@ -142,7 +142,7 @@ class Alphabet
   // methods
   int size() const { return alphabet_size; }
 
-  // chars() & chars_toupper() methods return C strings containing nondegenerate symbols (e.g. ACGT for DNA)
+  // C string of the nondegenerate symbols in upper case (e.g. ACGT for DNA)
   const char* nondegenerate_chars_toupper() const { return chars_uc.c_str(); }
 
   // basic query/conversion methods
@@ -237,8 +237,6 @@ class Alphabet
   Weight_profile&         seq2weight  (const Biosequence& seq,     Weight_profile& prof) const;
 
   Score_profile&          seq2score  (const Biosequence& seq,    Score_profile& prof) const;
-
-  // sequence conversion methods that dynamically allocate & return a new sequence
 
   Symbol_weight_map       flat_weight_map (double weight) const;      // "*" (weight = 1) or "N" (DNA, weight = .25) or "X" (protein, weight = .05)
   Symbol_score_map        flat_score_map (int score) const;           // like flat_weight_map() but in score space

@@ -119,8 +119,6 @@ struct Subseq : Subseq_coords, Fold_char_enum, Connection_enum, Stream_saver
   struct Bifurc_out_l { int out; int l; Bifurc_out_l (int out = -1, int l = -1) : out(out), l(l) { } };
   struct Bifurc_out_r { int out; int r; Bifurc_out_r (int out = -1, int r = -1) : out(out), r(r) { } };
 
-  // Subseq_pointer and Subseq_index_pointer (vector<> iterators)
-
   // Fold_envelope base class.
   // A "fold envelope" explicitly lists an iteration over subsequences in a context-free grammar.
   // As such, it takes O(L^3) memory for the full CFG iteration, but less if constrained,
@@ -255,7 +253,7 @@ public:
   //             initialise_local() calls make_local()
   //             initialise_local_fold_string_neighbourhood() sets flags itself
 
-  // First, envelope_string serialisation, together with the to_envelope_string() method.
+  // envelope_string deserialisation
   void initialise_from_envelope_string (const sstring& str);
 
   // initialise_local_fold_string_neighbourhood() is used to extend an existing structure.
@@ -308,7 +306,7 @@ public:
   // The following method fully connects an envelope.
   void connect_all (int min_loop_len = 0);
 
-  // The following methods can be used to test envelope correctness in various ways.
+  // envelope correctness test
   bool test_bifs() const;  // tests consistency of bifurcation co-ordinates
 
   // accessor to check if an envelope is global

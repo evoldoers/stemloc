@@ -12,8 +12,6 @@ public:
 
   Phonebook() : map<sstring,int>() { }
 
-  // contains() method
-  
   // lookup() method
   
   const int lookup (const sstring& k, const int default_value = -1) const

@@ -24,7 +24,6 @@ struct PFunc_builder
   typedef map<sstring,PVar> SymPVar;
 
   // output
-  // PScores, PFunc, PCounts
   static void pscores2stream (ostream& out, const PScores& pscores, const char* tag, const vector<int>& pgroups_to_show, const char* indent = "", const PCounts* pcounts = 0, bool use_bitscores = false);
 
   static void pfunc2stream (ostream& out, const PScores& pscores, const PFunc& pfunc);

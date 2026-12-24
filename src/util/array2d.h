@@ -290,10 +290,6 @@ public:
     }
   };
 
-  // row & column accessors
-
-  // misc get & set methods
-
   // constructors
   array2d() : _xsize(0), _ysize(0), _data() {}
 

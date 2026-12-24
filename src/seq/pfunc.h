@@ -148,6 +148,4 @@ PFunc operator/ (PFunc l, Prob r);
 PFunc operator/ (PFunc l, PVar r);
 PFunc operator/ (PFunc l, PFunc r);
 
-// Kronecker delta class for PFuncs
-
 #endif

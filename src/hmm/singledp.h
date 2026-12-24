@@ -57,8 +57,4 @@ struct Single_emit_calculator : Metascore_calculator
   
 };
 
-// factory for the above DP classes
-// converts Digitized_biosequence's into Score_profile's before passing them to DP routines
-// hence this class is somewhat slow, and this is reflected in the name
-
 #endif

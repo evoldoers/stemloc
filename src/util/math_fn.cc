@@ -51,36 +51,6 @@ double Math_fn::log_gamma(double x)
   return (double) value;
 }
 
-/* Function: factorial()
- * 
- * Purpose:  Calculate the factorial of an integer
- *           
- * Return:   x!
- */          
-
-/* Function: log_factorial()
- * 
- * Purpose:  Calculate the log-factorial of an integer
- *           
- * Return:   log (x!)
- */          
-
-/* Function: nCk()
- * 
- * Purpose:  Calculate the combinatorial coefficient for two ints
- *           
- * Return:   n!/(k!(n-k)!)
- */          
-
-/* Function: log_dirichlet()
- * 
- * Purpose:  Calculate the log probability of a probability
- *           vector given a single Dirichlet component, alpha.
- *           Follows Sjolander (1996) appendix, lemma 2.
- *           
- * Return:   log P(p | alpha)
- */          
-
 /* Function: log_dirichlet_normaliser()
  * 
  * Purpose:  Calculate the normaliser for a single Dirichlet component, alpha.
@@ -103,5 +73,3 @@ double Math_fn::log_dirichlet_normaliser (const vector<double>& alpha)
   logz -= log_gamma (sum);
   return logz;
 }
-
-// p_extend(len) calculates a loop probability from a waiting time

@@ -142,7 +142,6 @@ struct Pair_CFG_parse_tree : vector<Pair_CFG_branch>, Pair_CFG_state_type_enum
   int new_branch (int xl, int xr, int yl, int yr, int p);
   int new_lchild (int xl, int xr, int yl, int yr, int p);
   int new_rchild (int xl, int xr, int yl, int yr, int p);
-  // test methods
   // method to return alignment
   Pair_CFG_alignment alignment (const vector<State_type>& state_type, const Named_profile& npx, const Named_profile& npy) const;
   Pair_CFG_alignment alignment (const vector<State_type>& state_type, const set<int>& paired_states, const Named_profile& npx, const Named_profile& npy) const;
@@ -339,10 +338,6 @@ public:
   vector<int> nonemit_states() const;  // sorted topologically; throws exception if null cycle detected
   vector<vector<int> > selected_outgoing_states (const vector<int>& selection) const;
   vector<vector<int> > selected_incoming_states (const vector<int>& selection) const;
-
-  // Elimination of null bifurcations (transformation A->B) and null state paths (transformation B->C).
-  // Notes:
-  //  -- Caller must call Fold_envelope::remove_empty_bifurcations() to enforce non-empty constraint on DP algorithms when Pair SCFGs with eliminated null bifurcations are used.
 
   // End of null state & bifurcation elimination method prototypes
 

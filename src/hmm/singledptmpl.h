@@ -4,8 +4,6 @@
 #include <time.h>
 #include "hmm/singletmpl.h"
 
-// abstract DP interfaces
-
 // matrix factory interface
 
 struct Single_matrix_factory

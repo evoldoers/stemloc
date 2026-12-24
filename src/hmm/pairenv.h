@@ -21,7 +21,6 @@ struct Pair_envelope
   void initialise_full (int xlen, int ylen, int init_val = 1);
   void initialise_banded (int xlen, int ylen, int band_size);  // band_size = size of alignment band (-1 to unlimit)
   void add_pairwise_path (const Pairwise_path& path, bool allow = TRUE);  // if allow=FALSE, then path is masked out
-  // initialise_from_posterior_matrix() assumes that post.xsize() == xlen and post.ysize() == ylen
   // helper method to count allowed cells
   int cells() const;
   // output methods

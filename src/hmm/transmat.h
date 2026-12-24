@@ -113,7 +113,6 @@ struct Transition_matrix : Grammar_state_enum, Stream_saver
   virtual int         element_width() const { return 1; }
   virtual void        show_element (const T& element, ostream& o) const { o << '?'; }
   void transmat_show_element (const T& element, ostream& o) const { show_element (element, o); }
-
 };
 
 typedef Transition_matrix<Score> Transition_scores;
@@ -166,18 +165,6 @@ struct Transition_methods : Grammar_state_enum
   // do a topological sort of null states (sources first), throwing an exception if a cycle is detected
   template<class TScoreMatrix>
   static vector<int> topological_sort (const TScoreMatrix& ts, const vector<int>& null_states, bool suppress_cycle_warning = false);
-
-  // eliminate null states
-  // returns a matrix with the same dimensions, but transitions between "emit" (i.e. non-null) states
-  // are increased to effectively incorporate sum over all paths via null states.
-  //
-  // if zero2null is true, then transition probs to null states are set to zero;
-  //  otherwise, they are set to the sum-over-null-paths probability.
-  //
-  // if s is non-null, then the sum-over-null-paths probabilities from null to emit states are stored in the null->emit transitions of *s.
-  //
-  // See (Holmes, 2003) or comments in C++ file for algebra of state elimination and restoral.
-  //  static Concrete_transition_probs eliminate (const Transition_bfloats& tp, const vector<int>& null_states, bool zero2null = true, Concrete_transition_probs* s = 0);
 };
 
 // template method code
