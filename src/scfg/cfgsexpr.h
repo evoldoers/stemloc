@@ -14,7 +14,7 @@ struct PHMM_CFG
   Pair_PHMM hmm;  // pair HMM used for pre-aligning
   Odds_PCFG cfg;  // pair SCFG used for aligning-and-folding
   Alphabet_group hmm_null_emit;  // null model for HMM (we don't have an Odds_PHMM class to hold this, ugh)
-  set<int> hmm_pad_states;  // non-pad states in the HMM (again, no class to hold this; formerly held in Quick_align)
+  set<int> hmm_pad_states;  // non-pad states in the HMM (again, no class to hold this)
   PScores hmm_pscores, cfg_pscores;
   set<int> hmm_mutable_pgroups, cfg_mutable_pgroups;
   Dirichlet_prior hmm_prior, cfg_prior;

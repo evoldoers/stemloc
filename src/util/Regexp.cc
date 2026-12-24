@@ -347,7 +347,7 @@ protected:
 	virtual void regtail(char* p, char* val) = 0;
 	virtual void regoptail(char* p, char* val) = 0;
 
-  // virtual destructor, to keep gcc happy -- added by ihh, December 14, 2003
+  // virtual destructor, to keep gcc happy
   virtual ~CRegCompilerBase() { }
 };
 
@@ -437,7 +437,7 @@ void CRegCompiler::regtail(char* p, char* val)
 	((unsigned char*)scan)[1] = (unsigned char) (next_ptr >> 8);
 	((unsigned char*)scan)[2] = (unsigned char) (next_ptr & 0xff);
 
-	// debugging assertion added by ihh -- December 5, 2003
+	// debugging assertion
 	if (regnext(scan) != val)
 	  regerror( REGERR_CORRUPTED );
 }

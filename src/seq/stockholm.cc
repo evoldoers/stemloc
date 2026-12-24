@@ -147,7 +147,7 @@ void Stockholm::write_Stockholm_NSE (ostream& out, char annotation_wildcard_char
   // create local output mask
   Output_mask out_mask;
   out_mask.initialise_local (path);
-  // extend the output mask using annotations (hacky, intended to fix bug where unaligned fold chars are sometimes chopped off; 2/27/2008)
+  // extend each row's output mask to the residues that carry #=GR annotations, so that their fold characters are not cut off
   Alignment_path::Sequence_coords seq_coords (path.create_seq_coords());
   for (int col = 0; col < path.columns(); ++col)
     {

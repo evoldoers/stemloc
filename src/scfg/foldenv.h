@@ -351,8 +351,7 @@ inline bool Subseq_coords::allowed_by_pair_env (const Pair_envelope& pair_env,
 						const Subseq_coords& xsubseq,
 						const Subseq_coords& ysubseq)
 {
-  // cut the following line to stop allowing all zero-length subseqs, regardless of pair envelope; October 1, 2003 -- ihh
-  //  xsubseq.len == 0 || ysubseq.len == 0 ||
+  // both ends must be allowed cuts, zero-length subseqs included
   return pair_env.allow_cut (xsubseq.start, ysubseq.start) && pair_env.allow_cut (xsubseq.end(), ysubseq.end());
 }
 

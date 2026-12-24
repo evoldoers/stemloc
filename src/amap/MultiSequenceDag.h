@@ -1000,8 +1000,8 @@ const bool MultiSequenceDag::nucSim[26][26]   = {{1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,
 // Updates the consensus character
 /*****************************************************************/
 void Column::UpdateConsensus(MultiSequence* sequences, int numSequences, bool isNuc /* = false */) {
-  unsigned int charCount[26] = {0}; // formerly pepCount
-  unsigned int charGroupCount[10] = {0}; // formerly pepGroupCount
+  unsigned int charCount[26] = {0};  // count of each letter in the column
+  unsigned int charGroupCount[10] = {0};  // count of each residue group
 
   unsigned int threshold = seqPositions.size() / 2;
   char groupConsensus = 0;

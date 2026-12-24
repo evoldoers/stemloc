@@ -107,7 +107,7 @@ public:
 
   static inline Score prob2score (const Prob p)
   { return p >= InfinityProb ? InfinityScore : (p <= ZeroProb ? -InfinityScore : (Score) (DartScore2NatsRatio * log(p))); }
-  static inline Prob  score2prob (const Score sc)  // exp(...) calls in this function were formerly DartScore2ProbTiny
+  static inline Prob  score2prob (const Score sc)
     {
       if (sc <= 0)
 	{
@@ -137,7 +137,7 @@ public:
 
   static inline FScore prob2fscore (const Prob p)
   { return p >= InfinityProb ? InfinityScore : (p <= ZeroProb ? -InfinityScore : (FScore) (DartScore2NatsRatio * log(p))); }
-  static inline Prob   fscore2prob (const FScore sc)  // exp(...) calls in this function were formerly DartScore2ProbTiny
+  static inline Prob   fscore2prob (const FScore sc)
     {
       if (sc <= 0)
 	return sc <= -DartScoreHuge ? 0. : exp ((double) sc / DartScore2NatsRatio);
