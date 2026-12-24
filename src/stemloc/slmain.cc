@@ -503,6 +503,8 @@ void Stemloc::build_pairwise_alignments()
     {
       // do alignments
       CTAG(8,STEMLOC) << "Building pairwise alignments\n";
+      // the pairwise alignments are the final output unless build_multiple_alignments() builds on them
+      const bool pairwise_is_final = !multi || seq_db.size() <= 2;
       // loop through sequence database, do CYK algorithm on all sequence pairs
       for (int i = 0; i < seq_db.size(); ++i)
 	for (int j = i + 1; j < seq_db.size(); ++j)
@@ -597,7 +599,7 @@ void Stemloc::build_pairwise_alignments()
 		  }
 		    
 		// output
-		if (show_intermediates || !multi)
+		if (show_intermediates || pairwise_is_final)
 		  cyk_alignment.show (cout);
 		  
 		// do Waterman-Eggert style blocking-out

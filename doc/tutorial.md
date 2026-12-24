@@ -330,7 +330,8 @@ aligned region appended.
 Given more than two sequences, stemloc aligns every pair and then combines
 the pairwise alignments into a multiple alignment. By default it shows
 each intermediate alignment as well; `--noshow-intermediates` shows only
-the final one, and `-p` stops after the pairwise alignments.
+the final one (for two sequences, their pairwise alignment), and `-p`
+stops after the pairwise alignments.
 
 **Progressive alignment** (`-m`, the default) starts from the
 highest-scoring pairwise alignment and adds the remaining sequences to it

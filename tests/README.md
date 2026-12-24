@@ -37,7 +37,8 @@ the same expected files.
   structure);
 - progressive multiple alignment, liberal and conservative (`-p`,
   `--noshow-intermediates`, `-utr`, `-con`), and sequence annealing
-  (`-ama`, `-cr`, `-gf`, `-ewt`, `-gui`);
+  (`-ama`, `-cr`, `-gf`, `-ewt`, `-gui`); `--noshow-intermediates` with two
+  sequences, whose pairwise alignment is the final one;
 - the posterior probability matrices (`-paf`, `-pff`), including for
   sequence names that contain `/`;
 - the version string (`-v`);
