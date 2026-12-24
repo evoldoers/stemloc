@@ -46,6 +46,10 @@ the same expected files.
 - saving and loading the grammar set (`-sg`, `-lg`), and training each of
   its three grammars (`-tf`, `-ta`, `-tc`); a parameter set (`-ps`) that
   the grammar set does not have;
+- the grammar set written by hand in `examples/simple.eg`, used for
+  pairwise alignment, local and global, with posterior matrices and
+  fold envelopes limited by its single-sequence grammar, for multiple
+  alignment, and saved and trained;
 - the grammar file format: `data/syntax.eg`, which uses each part of it,
   read and written, and what `-sg` writes read and written again
   unchanged; and a parameter group written without its outer parentheses,
@@ -55,7 +59,9 @@ the same expected files.
 it; the `save-gramset` case checks that it is still what stemloc writes.
 `data/train.stk` is a small training set: the annotated alignments
 `examples/dynalign.trna.aligned.folded`, `examples/k10-3utr.aligned` and
-`examples/B12.mul`.
+`examples/B12.mul`. `data/train-canonical.stk` holds the first two of
+these with every base pair removed that is not AU, CG, GC, UA, GU or UG,
+which `examples/simple.eg` does not allow.
 
 ## Changing the expected output
 

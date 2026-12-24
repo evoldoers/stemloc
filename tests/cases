@@ -54,6 +54,14 @@ train-compare            -to -tc $DATA/train.stk -ps 1 -mr 2 -sg trained.eg
 train-then-align         $EXAMPLES/dynalign.trna -nf 10 -tf $DATA/train.stk -mr 1
 paramset-unknown         $EXAMPLES/dynalign.trna -ps 9
 
+# A grammar set written by hand (doc/grammar-format.md)
+simple-global            $EXAMPLES/dynalign.trna -lg $EXAMPLES/simple.eg
+simple-local             $EXAMPLES/dynalign.trna -lg $EXAMPLES/simple.eg -l
+simple-posteriors        $EXAMPLES/dynalign.trna -lg $EXAMPLES/simple.eg -nf 10 -paf align -pff fold
+simple-multiple          $EXAMPLES/tRNA.rna -lg $EXAMPLES/simple.eg -fast --noshow-intermediates
+simple-save              -to -lg $EXAMPLES/simple.eg -sg simple.eg
+simple-train             -to -lg $EXAMPLES/simple.eg -ps simple -tf $DATA/train-canonical.stk -ta $DATA/train-canonical.stk -tc $DATA/train-canonical.stk -mr 2 -sg trained.eg
+
 # The grammar file format: what -sg writes reads back the same; errors
 grammar-syntax           -to -lg $DATA/syntax.eg -sg saved.eg && "$stemloc" -to -lg saved.eg -sg resaved.eg
 grammar-bare-group       -to -lg $DATA/bare-group.eg

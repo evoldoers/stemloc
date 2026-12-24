@@ -1,0 +1,318 @@
+;; A small grammar set for stemloc, described in doc/grammar-format.md.
+;; Load it with:  stemloc -lg examples/simple.eg SEQUENCES
+;;
+;; Each parameter is given in bits: a value v is the probability 2^-v.
+;; Base pairs are limited to the canonical pairs AU, CG, GC, UA, GU and UG;
+;; any other pair has probability zero.
+
+(model-set
+
+ ;; Grammar F folds a single sequence. stemloc uses it only to choose
+ ;; the fold envelopes when -nf limits them.
+ ;; Its rules are those of Knudsen & Hein (1999):
+ ;;   S -> L S | L      L -> a F a' | a      F -> a F a' | L S
+ (single-scfg
+  (name Simple_fold)
+  (null-emit
+   ((nullA 2) (nullC 2) (nullG 2) (nullU 2)))
+  (bgroup
+   ((more 0.152) (last 3.322))          ; S -> L S | L
+   ((pair 3.322) (unpaired 0.152))      ; L -> a F a' | a
+   ((stack 0.322) (loop 2.322))         ; F -> a F a' | L S
+   ((pairAU 2.322) (pairCG 1.889) (pairGC 1.889)
+    (pairUA 2.322) (pairGU 5.059) (pairUG 5.059)))
+
+  (state (name S) (type (null)))
+  (state (name SBif) (type (bifurcation (left L) (right S))))
+  (state (name L) (type (null)))
+  (state
+   (name Unpaired)
+   (type (x l))
+   (emit (x a) (prob 1))
+   (emit (x c) (prob 1))
+   (emit (x g) (prob 1))
+   (emit (x u) (prob 1))
+  )
+  (state
+   (name Pair)
+   (type (x l r))
+   (emit (x a u) (prob pairAU / nullA / nullU))
+   (emit (x c g) (prob pairCG / nullC / nullG))
+   (emit (x g c) (prob pairGC / nullG / nullC))
+   (emit (x u a) (prob pairUA / nullU / nullA))
+   (emit (x g u) (prob pairGU / nullG / nullU))
+   (emit (x u g) (prob pairUG / nullU / nullG))
+  )
+  (state (name F) (type (null)))
+  (state (name FBif) (type (bifurcation (left L) (right S))))
+
+  (transition (from start) (to S) (prob 1))
+  (transition (from S) (to SBif) (prob more))
+  (transition (from S) (to L) (prob last))
+  (transition (from L) (to Pair) (prob pair))
+  (transition (from L) (to Unpaired) (prob unpaired))
+  (transition (from Unpaired) (to end) (prob 1))
+  (transition (from Pair) (to F) (prob 1))
+  (transition (from F) (to Pair) (prob stack))
+  (transition (from F) (to FBif) (prob loop)))
+
+ (model-pair
+  (name simple)
+
+  ;; Grammar A is a pair HMM that aligns the sequences without their
+  ;; structure, to choose the alignment envelope. It models sequence y
+  ;; given sequence x. -l and -g set the parameters local and global.
+  (pair-hmm
+   (name Simple_align)
+   (null-emit
+    ((nullA 2) (nullC 2) (nullG 2) (nullU 2)))
+   (const-bgroup
+    ((local infinite) (global 0)))
+   (bgroup
+    ((stay 0.152) (open 3.322))         ; Match -> Match | Insert
+    ((extend 0.515) (close 1.737))      ; Insert -> Insert | Match
+    ((same 0.515) (different 1.737)))   ; y's base is or is not x's
+
+   (state
+    (name LeftPadX)
+    (padding)
+    (type (x l))
+   (emit (x a) (prob 1))
+   (emit (x c) (prob 1))
+   (emit (x g) (prob 1))
+   (emit (x u) (prob 1))
+   )
+   (state
+    (name LeftPadY)
+    (padding)
+    (type (y l))
+   (emit (y a) (prob 1))
+   (emit (y c) (prob 1))
+   (emit (y g) (prob 1))
+   (emit (y u) (prob 1))
+   )
+   (state
+    (name Match)
+    (type (x l) (y l))
+   (emit (x a) (y a) (prob same / nullA))
+   (emit (x a) (y c) (prob different / 3 / nullC))
+   (emit (x a) (y g) (prob different / 3 / nullG))
+   (emit (x a) (y u) (prob different / 3 / nullU))
+   (emit (x c) (y a) (prob different / 3 / nullA))
+   (emit (x c) (y c) (prob same / nullC))
+   (emit (x c) (y g) (prob different / 3 / nullG))
+   (emit (x c) (y u) (prob different / 3 / nullU))
+   (emit (x g) (y a) (prob different / 3 / nullA))
+   (emit (x g) (y c) (prob different / 3 / nullC))
+   (emit (x g) (y g) (prob same / nullG))
+   (emit (x g) (y u) (prob different / 3 / nullU))
+   (emit (x u) (y a) (prob different / 3 / nullA))
+   (emit (x u) (y c) (prob different / 3 / nullC))
+   (emit (x u) (y g) (prob different / 3 / nullG))
+   (emit (x u) (y u) (prob same / nullU))
+   )
+   (state
+    (name InsertX)
+    (type (x l))
+   (emit (x a) (prob 1))
+   (emit (x c) (prob 1))
+   (emit (x g) (prob 1))
+   (emit (x u) (prob 1))
+   )
+   (state
+    (name InsertY)
+    (type (y l))
+   (emit (y a) (prob 1))
+   (emit (y c) (prob 1))
+   (emit (y g) (prob 1))
+   (emit (y u) (prob 1))
+   )
+   (state
+    (name RightPadX)
+    (padding)
+    (type (x l))
+   (emit (x a) (prob 1))
+   (emit (x c) (prob 1))
+   (emit (x g) (prob 1))
+   (emit (x u) (prob 1))
+   )
+   (state
+    (name RightPadY)
+    (padding)
+    (type (y l))
+   (emit (y a) (prob 1))
+   (emit (y c) (prob 1))
+   (emit (y g) (prob 1))
+   (emit (y u) (prob 1))
+   )
+
+   (transition (from start) (to end) (prob 1))
+   (transition (from start) (to LeftPadX) (prob local))
+   (transition (from start) (to LeftPadY) (prob local))
+   (transition (from start) (to Match) (prob local + global * stay))
+   (transition (from start) (to InsertX) (prob global * open / 2))
+   (transition (from start) (to InsertY) (prob global * open / 2))
+   (transition (from LeftPadX) (to LeftPadX) (prob local))
+   (transition (from LeftPadX) (to LeftPadY) (prob local))
+   (transition (from LeftPadX) (to Match) (prob local))
+   (transition (from LeftPadY) (to LeftPadY) (prob local))
+   (transition (from LeftPadY) (to Match) (prob local))
+   (transition (from Match) (to Match) (prob stay))
+   (transition (from Match) (to InsertX) (prob open / 2))
+   (transition (from Match) (to InsertY) (prob open / 2))
+   (transition (from Match) (to RightPadX) (prob local))
+   (transition (from Match) (to RightPadY) (prob local))
+   (transition (from Match) (to end) (prob 1))
+   (transition (from InsertX) (to InsertX) (prob extend))
+   (transition (from InsertX) (to Match) (prob close))
+   (transition (from InsertX) (to end) (prob 1))
+   (transition (from InsertY) (to InsertY) (prob extend))
+   (transition (from InsertY) (to Match) (prob close))
+   (transition (from InsertY) (to end) (prob 1))
+   (transition (from RightPadX) (to RightPadX) (prob local))
+   (transition (from RightPadX) (to RightPadY) (prob local))
+   (transition (from RightPadX) (to end) (prob local))
+   (transition (from RightPadY) (to RightPadY) (prob local))
+   (transition (from RightPadY) (to end) (prob local)))
+
+  ;; Grammar C is the pair SCFG that aligns the sequences and their
+  ;; structures together. It is grammar F with each rule made pairwise:
+  ;; a base, or a base pair, is emitted in both sequences (Match,
+  ;; PairMatch) or in one of them (Insert, PairInsert). Like grammar A,
+  ;; it models y given x.
+  (pair-scfg
+   (name Simple_compare)
+   (null-emit
+    ((nullA 2) (nullC 2) (nullG 2) (nullU 2)))
+   (bgroup
+    ((more 0.152) (last 3.322))           ; S -> L S | L
+    ((pairMatch 3.644) (pairInsert 6.644)
+     (match 0.234) (insert 4.059))        ; L -> pair | base, in both or one
+    ((stack 0.358) (stackInsert 5.644)
+     (loop 2.322))                        ; F -> pair F | L S
+    ((same 0.515) (different 1.737))      ; y's base is or is not x's
+    ((pairSame 0.737) (pairDifferent 1.322))  ; y's pair is or is not x's
+    ((pairAU 2.322) (pairCG 1.889) (pairGC 1.889)
+     (pairUA 2.322) (pairGU 5.059) (pairUG 5.059)))
+
+   (state (name S) (type (null)))
+   (state (name SBif) (type (bifurcation (left L) (right S))))
+   (state (name L) (type (null)))
+   (state
+    (name Match)
+    (type (x l) (y l))
+   (emit (x a) (y a) (prob same / nullA))
+   (emit (x a) (y c) (prob different / 3 / nullC))
+   (emit (x a) (y g) (prob different / 3 / nullG))
+   (emit (x a) (y u) (prob different / 3 / nullU))
+   (emit (x c) (y a) (prob different / 3 / nullA))
+   (emit (x c) (y c) (prob same / nullC))
+   (emit (x c) (y g) (prob different / 3 / nullG))
+   (emit (x c) (y u) (prob different / 3 / nullU))
+   (emit (x g) (y a) (prob different / 3 / nullA))
+   (emit (x g) (y c) (prob different / 3 / nullC))
+   (emit (x g) (y g) (prob same / nullG))
+   (emit (x g) (y u) (prob different / 3 / nullU))
+   (emit (x u) (y a) (prob different / 3 / nullA))
+   (emit (x u) (y c) (prob different / 3 / nullC))
+   (emit (x u) (y g) (prob different / 3 / nullG))
+   (emit (x u) (y u) (prob same / nullU))
+   )
+   (state
+    (name InsertX)
+    (type (x l))
+   (emit (x a) (prob 1))
+   (emit (x c) (prob 1))
+   (emit (x g) (prob 1))
+   (emit (x u) (prob 1))
+   )
+   (state
+    (name InsertY)
+    (type (y l))
+   (emit (y a) (prob 1))
+   (emit (y c) (prob 1))
+   (emit (y g) (prob 1))
+   (emit (y u) (prob 1))
+   )
+   (state
+    (name PairMatch)
+    (type (x l r) (y l r))
+   (emit (x a u) (y a u) (prob pairAU * pairSame / nullA / nullU / nullA / nullU))
+   (emit (x a u) (y c g) (prob pairAU * pairDifferent / 5 / nullA / nullU / nullC / nullG))
+   (emit (x a u) (y g c) (prob pairAU * pairDifferent / 5 / nullA / nullU / nullG / nullC))
+   (emit (x a u) (y u a) (prob pairAU * pairDifferent / 5 / nullA / nullU / nullU / nullA))
+   (emit (x a u) (y g u) (prob pairAU * pairDifferent / 5 / nullA / nullU / nullG / nullU))
+   (emit (x a u) (y u g) (prob pairAU * pairDifferent / 5 / nullA / nullU / nullU / nullG))
+   (emit (x c g) (y a u) (prob pairCG * pairDifferent / 5 / nullC / nullG / nullA / nullU))
+   (emit (x c g) (y c g) (prob pairCG * pairSame / nullC / nullG / nullC / nullG))
+   (emit (x c g) (y g c) (prob pairCG * pairDifferent / 5 / nullC / nullG / nullG / nullC))
+   (emit (x c g) (y u a) (prob pairCG * pairDifferent / 5 / nullC / nullG / nullU / nullA))
+   (emit (x c g) (y g u) (prob pairCG * pairDifferent / 5 / nullC / nullG / nullG / nullU))
+   (emit (x c g) (y u g) (prob pairCG * pairDifferent / 5 / nullC / nullG / nullU / nullG))
+   (emit (x g c) (y a u) (prob pairGC * pairDifferent / 5 / nullG / nullC / nullA / nullU))
+   (emit (x g c) (y c g) (prob pairGC * pairDifferent / 5 / nullG / nullC / nullC / nullG))
+   (emit (x g c) (y g c) (prob pairGC * pairSame / nullG / nullC / nullG / nullC))
+   (emit (x g c) (y u a) (prob pairGC * pairDifferent / 5 / nullG / nullC / nullU / nullA))
+   (emit (x g c) (y g u) (prob pairGC * pairDifferent / 5 / nullG / nullC / nullG / nullU))
+   (emit (x g c) (y u g) (prob pairGC * pairDifferent / 5 / nullG / nullC / nullU / nullG))
+   (emit (x u a) (y a u) (prob pairUA * pairDifferent / 5 / nullU / nullA / nullA / nullU))
+   (emit (x u a) (y c g) (prob pairUA * pairDifferent / 5 / nullU / nullA / nullC / nullG))
+   (emit (x u a) (y g c) (prob pairUA * pairDifferent / 5 / nullU / nullA / nullG / nullC))
+   (emit (x u a) (y u a) (prob pairUA * pairSame / nullU / nullA / nullU / nullA))
+   (emit (x u a) (y g u) (prob pairUA * pairDifferent / 5 / nullU / nullA / nullG / nullU))
+   (emit (x u a) (y u g) (prob pairUA * pairDifferent / 5 / nullU / nullA / nullU / nullG))
+   (emit (x g u) (y a u) (prob pairGU * pairDifferent / 5 / nullG / nullU / nullA / nullU))
+   (emit (x g u) (y c g) (prob pairGU * pairDifferent / 5 / nullG / nullU / nullC / nullG))
+   (emit (x g u) (y g c) (prob pairGU * pairDifferent / 5 / nullG / nullU / nullG / nullC))
+   (emit (x g u) (y u a) (prob pairGU * pairDifferent / 5 / nullG / nullU / nullU / nullA))
+   (emit (x g u) (y g u) (prob pairGU * pairSame / nullG / nullU / nullG / nullU))
+   (emit (x g u) (y u g) (prob pairGU * pairDifferent / 5 / nullG / nullU / nullU / nullG))
+   (emit (x u g) (y a u) (prob pairUG * pairDifferent / 5 / nullU / nullG / nullA / nullU))
+   (emit (x u g) (y c g) (prob pairUG * pairDifferent / 5 / nullU / nullG / nullC / nullG))
+   (emit (x u g) (y g c) (prob pairUG * pairDifferent / 5 / nullU / nullG / nullG / nullC))
+   (emit (x u g) (y u a) (prob pairUG * pairDifferent / 5 / nullU / nullG / nullU / nullA))
+   (emit (x u g) (y g u) (prob pairUG * pairDifferent / 5 / nullU / nullG / nullG / nullU))
+   (emit (x u g) (y u g) (prob pairUG * pairSame / nullU / nullG / nullU / nullG))
+   )
+   (state
+    (name PairInsertX)
+    (type (x l r))
+   (emit (x a u) (prob pairAU / nullA / nullU))
+   (emit (x c g) (prob pairCG / nullC / nullG))
+   (emit (x g c) (prob pairGC / nullG / nullC))
+   (emit (x u a) (prob pairUA / nullU / nullA))
+   (emit (x g u) (prob pairGU / nullG / nullU))
+   (emit (x u g) (prob pairUG / nullU / nullG))
+   )
+   (state
+    (name PairInsertY)
+    (type (y l r))
+   (emit (y a u) (prob pairAU / nullA / nullU))
+   (emit (y c g) (prob pairCG / nullC / nullG))
+   (emit (y g c) (prob pairGC / nullG / nullC))
+   (emit (y u a) (prob pairUA / nullU / nullA))
+   (emit (y g u) (prob pairGU / nullG / nullU))
+   (emit (y u g) (prob pairUG / nullU / nullG))
+   )
+   (state (name F) (type (null)))
+   (state (name FBif) (type (bifurcation (left L) (right S))))
+
+   (transition (from start) (to S) (prob 1))
+   (transition (from S) (to SBif) (prob more))
+   (transition (from S) (to L) (prob last))
+   (transition (from L) (to PairMatch) (prob pairMatch))
+   (transition (from L) (to PairInsertX) (prob pairInsert / 2))
+   (transition (from L) (to PairInsertY) (prob pairInsert / 2))
+   (transition (from L) (to Match) (prob match))
+   (transition (from L) (to InsertX) (prob insert / 2))
+   (transition (from L) (to InsertY) (prob insert / 2))
+   (transition (from Match) (to end) (prob 1))
+   (transition (from InsertX) (to end) (prob 1))
+   (transition (from InsertY) (to end) (prob 1))
+   (transition (from PairMatch) (to F) (prob 1))
+   (transition (from PairInsertX) (to F) (prob 1))
+   (transition (from PairInsertY) (to F) (prob 1))
+   (transition (from F) (to PairMatch) (prob stack))
+   (transition (from F) (to PairInsertX) (prob stackInsert / 2))
+   (transition (from F) (to PairInsertY) (prob stackInsert / 2))
+   (transition (from F) (to FBif) (prob loop)))))

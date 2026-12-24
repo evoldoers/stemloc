@@ -1,0 +1,23 @@
+# STOCKHOLM 1.0
+#=GF CC   The first two alignments of train.stk, for training examples/simple.eg.
+#=GF CC   A base pair is removed from both sequences wherever either sequence
+#=GF CC   has a pair other than AU, CG, GC, UA, GU or UG, which that grammar
+#=GF CC   does not allow.
+#=GF CC   DynAlign test set: two tRNAs for aspartic acid (anticodon GUC).
+#=GF CC   RD0260 is from Phage T5 (virus), RD0500 is from Haloferax volcanii (archaea).
+#=GF CC   Original source: Bayreuth tRNA database (Sprinzl et al, NAR 24).
+
+RD0260         GCGACCGGGGCUGGCUUGGUA-AUGGUACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAAAUCCCAUCGGUCGCGCCA
+#=GR RD0260 SS <<<<<<<..<<<.........-..>>>.<<<<<.......>>>>>.....<<<<<.......>>>>>>>>>>>>....
+RD0500         GCCCGGGUGGUGUAGU-GGCCCAUCAUACGACCCUGUCACGGUCGUGA-CGCGGGUUCGAAUCCCGCCUCGGGCGCCA
+#=GR RD0500 SS <<<<<<<..<<<....-.......>>>.<<<<<.......>>>>>...-.<<<<<.......>>>>>>>>>>>>....
+#=GC SS_cons   <<<<<<<..<<<............>>>.<<<<<.......>>>>>.....<<<<<.......>>>>>>>>>>>>....
+//
+#=GF CC   K10 3'UTRs from Drosophilae melanogaster & pseudoobscura.
+#=GF CC   Structure from Serano & Cohen, Development 121, 3809-3818 (1995).
+
+#=GR k10_dmel_utr3/681-733 SS <<<<<<<<<.<<<<<<<........>>>>>>>..>>>.>>>>>>
+k10_dmel_utr3/681-733         CUUGAUUGUAUUUUUAAAUUAAUUCUUAAAAACUACAAAUUAAG
+k10_dpse_utr3/681-733         CUUGAUUGUAUUUUUAGGUUCACUCUUAGAAAUCACAAAUUAAG
+#=GR k10_dpse_utr3/681-733 SS <<<<<<<<<.<<<<<<<........>>>>>>>..>>>.>>>>>>
+//

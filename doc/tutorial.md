@@ -467,8 +467,8 @@ stemloc has three kinds of grammar:
 
 Together they form a grammar set. `-sg FILE` saves it and `-lg FILE` loads
 it; `stemloc -to -sg default.eg` writes the default set. The file is an
-S-expression, with each parameter given as a negative log2 probability, in
-bits:
+S-expression that gives each grammar's states, transitions and parameters,
+each parameter as a negative log2 probability, in bits:
 
 ```
 (model-set
@@ -487,6 +487,15 @@ bits:
   ...
   (pair-scfg
   ...
+```
+
+Because the file gives the grammars' states and rules as well as their
+parameters, `-lg` can load grammars of a different design.
+[`grammar-format.md`](grammar-format.md) describes the format, with a small
+grammar set written by hand, `examples/simple.eg`, as its example:
+
+```
+$ bin/stemloc -lg examples/simple.eg examples/dynalign.trna
 ```
 
 `-tf FILE`, `-ta FILE` and `-tc FILE` train grammar F, A or C on the

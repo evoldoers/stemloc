@@ -21,7 +21,8 @@ RD0500/26-66         UACGACCCUGUCACGGUCGUGA-CGCGGGUUCgAAUCCCGCC
 ```
 
 The [tutorial](doc/tutorial.md) works through stemloc's features by
-example.
+example, and [`doc/grammar-format.md`](doc/grammar-format.md) describes the
+file format for its grammars.
 
 stemloc also runs in the browser, compiled to WebAssembly, at
 <https://evoldoers.github.io/stemloc/>. The page draws the predicted
@@ -141,8 +142,12 @@ the sequence-annealing mode in Bradley, Pachter and Holmes (2008).
 The single-sequence SCFG (`Super_stem`), the four pair HMMs
 (`Quick_align_1` to `_4`) and the four pair SCFGs (`Super_pair_1` to `_4`)
 form a grammar set. `stemloc -to -sg FILE` writes the default set to FILE,
-as an S-expression listing each grammar's parameters as negative log2
-probabilities (bits); `-lg FILE` loads a set.
+as an S-expression listing each grammar's states, transitions and
+parameters, the parameters as negative log2 probabilities (bits);
+`-lg FILE` loads a set. A loaded set can hold grammars of any design:
+[`doc/grammar-format.md`](doc/grammar-format.md) describes the format, with
+[`examples/simple.eg`](examples/simple.eg), a small grammar set written by
+hand, as its example.
 
 `-tf`, `-ta` and `-tc` train, by expectation maximisation, the folding,
 alignment and comparison grammars on a Stockholm file of alignments
@@ -185,7 +190,7 @@ expected output when a change to it is intended.
 | `src/telegraph` | the parameter-string format of the built-in defaults |
 | `src/seq` | sequences, alphabets, alignments, Stockholm format, parameter functions |
 | `src/util` | strings, logging, option parsing, integer log-probability scores |
-| `examples` | the example sequences and alignments used in the tutorial and tests |
+| `examples` | the example sequences, alignments and grammar set used in the tutorial, the documentation and the tests |
 | `tests` | the regression tests |
 | `web` | the web front end |
 | `tools` | `make-logtags.pl`, which generates `src/util/logtags.h` |
