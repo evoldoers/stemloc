@@ -29,8 +29,9 @@ the same expected files.
 
 - pairwise alignment of two tRNAs under each of the envelope options (`-nf`,
   `-na`, `-rf`, `-ra`, `-band`, `-len`, `-mb`), local and global, with more
-  than one hit (`-mh`, `-ms`), with a parameter set given (`-ps`), and with
-  envelopes too tight to hold any alignment;
+  than one hit (`-mh`, `-ms`) and with fewer hits to be had than `-mh`
+  asks for, with a parameter set given (`-ps`), and with envelopes too
+  tight to hold any alignment;
 - alignments and structures given in Stockholm input, which constrain the
   alignment envelope, the fold envelopes or both (`-xbp` relaxes a given
   structure);

@@ -1,0 +1,36 @@
+# STOCKHOLM 1.0
+#=GR RD0260/26-67 SS ..<<<<<.......>>>>>.....(<<<<.......>>>>).
+RD0260/26-67         UACUCCCCUGUCACGGGAGAGAAUGUGGGUUCAAAUCCCAUC
+#=GC PS_cons         UAC..CCCUGUCACGG..G.GA..G.GGGUUC.AAUCCC..C
+RD0500/26-66         UACGACCCUGUCACGGUCGUGA-CGCGGGUUCgAAUCCCGCC
+#=GR RD0500/26-66 SS ..<<<<<.......>>>>>...-.<<<<<.......>>>>>.
+#=GC SS_cons         ..<<<<<.......>>>>>.....<<<<<.......>>>>>.
+#=GF SC              31.872
+//
+# STOCKHOLM 1.0
+#=GR RD0260/43-47 SS (...)
+RD0260/43-47         AGAGA
+#=GC PS_cons         .GA..
+RD0500/45-49         UGACG
+#=GR RD0500/45-49 SS (...)
+#=GC SS_cons         <...>
+#=GF SC              -3.158
+//
+# STOCKHOLM 1.0
+#=GR RD0260/43-47 SS (...)
+RD0260/43-47         AGAGA
+#=GC PS_cons         ...G.
+RD0500/46-50         GACGC
+#=GR RD0500/46-50 SS <...>
+#=GC SS_cons         <...>
+#=GF SC              -5.693
+//
+# STOCKHOLM 1.0
+#=GR RD0260/64-68 SS <...>
+RD0260/64-68         CAUCG
+#=GC PS_cons         .....
+RD0500/65-67         -CCU-
+#=GR RD0500/65-67 SS -...-
+#=GC SS_cons         .....
+#=GF SC              -11.324
+//

@@ -570,11 +570,18 @@ void Stemloc::build_pairwise_alignments()
 		  cyk.cfg_dump (CL);
 		    
 		// test for -inf score
-		if (cyk.final_score == -InfinityScore && hit == 1)
+		if (cyk.final_score == -InfinityScore)
 		  {
-		    CLOGERR << "Warning: alignment score for '" << npx.name << "' and '" << npy.name << "' is -infinity; skipping.\n";
-		    CLOGERR << " (this usually means there is no valid alignment of the sequences, which often means that the precomputed structures or alignments are too restrictive;\n";
-		    CLOGERR << "  try setting -nf or -na higher?)\n";
+		    if (hit == 1)
+		      {
+			CLOGERR << "Warning: alignment score for '" << npx.name << "' and '" << npy.name << "' is -infinity; skipping.\n";
+			CLOGERR << " (this usually means there is no valid alignment of the sequences, which often means that the precomputed structures or alignments are too restrictive;\n";
+			CLOGERR << "  try setting -nf or -na higher?)\n";
+		      }
+		    else
+		      // the earlier hits are blocked out of the alignment envelope, and nothing else fits in it
+		      // (in global mode, every alignment uses the first and last cells, so there is only ever one hit)
+		      CTAG(5,STEMLOC_CMP) << "No alignment #" << hit << " for '" << npx.name << "' and '" << npy.name << "'; stopping\n";
 		    break;
 		  }
 		

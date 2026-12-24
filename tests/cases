@@ -9,6 +9,8 @@ trna-sampled-envelopes   $EXAMPLES/dynalign.trna -rf -ra -rndseed 1
 trna-banded              $EXAMPLES/dynalign.trna -band 10 -len 60
 trna-max-hits            $EXAMPLES/dynalign.trna -l -mh 3
 trna-min-score           $EXAMPLES/dynalign.trna -l -mh 3 -ms 10
+trna-hits-exhausted      $EXAMPLES/dynalign.trna -l -mh 10 -fast
+trna-global-max-hits     $EXAMPLES/dynalign.trna -mh 3
 trna-paramset            $EXAMPLES/dynalign.trna -ps 2
 trna-memory-limit        $EXAMPLES/dynalign.trna -mb 20
 trna-memory-ample        $EXAMPLES/dynalign.trna -mb 4096
