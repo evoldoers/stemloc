@@ -43,20 +43,6 @@ void Pair_envelope::initialise_banded (int xlen, int ylen, int band_size)
     }
 }
 
-void Pair_envelope::initialise_from_posterior_matrix (const array2d<Prob>& post, Prob min_prob)
-{
-  initialise_full (post.xsize(), post.ysize(), 0);
-  const double ratio = 1. / min_prob;
-  for (int x = 0; x < post.xsize(); ++x)
-    for (int y = 0; y < post.ysize(); ++y)
-      allow_cut(x+1,y+1) = (int) (ratio * post(x,y));
-  allow_cut(0,0) = 1;
-  for (int x = 0; x < post.xsize(); ++x)
-    allow_cut(x+1,0) = 1;
-  for (int y = 0; y < post.ysize(); ++y)
-    allow_cut(0,y+1) = 1;
-}
-
 Pair_envelope::Pair_envelope (const Pairwise_path& path)
   : allow_cut (path.count_steps_in_row(0) + 1, path.count_steps_in_row(1) + 1, 0)
 {
@@ -93,17 +79,6 @@ int Pair_envelope::cells() const
     if (*cell)
       ++c;
   return c;
-}
-
-ostream& operator<< (ostream& out, const Pair_envelope& pair_env)
-{
-  for (int y = 0; y < pair_env.allow_cut.ysize(); ++y)
-    {
-      for (int x = 0; x < pair_env.allow_cut.xsize(); ++x)
-	out << (pair_env.allow_cut(x,y) ? 'X' : '.');
-      out << "\n";
-    }
-  return out;
 }
 
 void Pair_envelope::render_dotplot (ostream& out, const Biosequence& xseq, const Biosequence& yseq, int max_level, bool use_ansi_color) const

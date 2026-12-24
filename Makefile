@@ -34,21 +34,19 @@ endif
 BUILD  := build/$(VARIANT)
 BINDIR := bin
 
-CPPFLAGS += -Isrc -Ithird_party
-CXXFLAGS += -std=c++17 $(OPTFLAGS) -Wall
+CPPFLAGS += -Isrc
+# The sources compile without warnings under these flags, with gcc and clang.
+WARNFLAGS ?= -Wall -Wextra
+CXXFLAGS  += -std=c++17 $(OPTFLAGS) $(WARNFLAGS)
 LDLIBS   += -lm
 
 # ---------------------------------------------------------------------------
 # Sources
 
-# stemloc's own modules, and the vendored libraries in third_party/
-MODULES        := stemloc scfg hmm amap telegraph seq util
-VENDOR_MODULES := newmat randlib
+MODULES := stemloc scfg hmm amap telegraph seq util
 
-SRCS        := $(foreach m,$(MODULES),$(wildcard src/$(m)/*.cc))
-VENDOR_SRCS := $(foreach m,$(VENDOR_MODULES),$(wildcard third_party/$(m)/*.cc))
-OBJS        := $(patsubst src/%.cc,$(BUILD)/obj/%.o,$(SRCS)) \
-               $(patsubst third_party/%.cc,$(BUILD)/obj/vendor/%.o,$(VENDOR_SRCS))
+SRCS := $(foreach m,$(MODULES),$(wildcard src/$(m)/*.cc))
+OBJS := $(patsubst src/%.cc,$(BUILD)/obj/%.o,$(SRCS))
 
 ifeq ($(VARIANT),release)
 STEMLOC := $(BINDIR)/stemloc
@@ -68,10 +66,6 @@ $(STEMLOC): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
 $(BUILD)/obj/%.o: src/%.cc
-	@mkdir -p $(dir $@)
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP -c -o $@ $<
-
-$(BUILD)/obj/vendor/%.o: third_party/%.cc
 	@mkdir -p $(dir $@)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP -c -o $@ $<
 

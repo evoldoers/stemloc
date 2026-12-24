@@ -11,14 +11,6 @@ Telegraph_PScores_adaptor::Telegraph_PScores_adaptor (PScores& pscores)
     io_groups.insert (g);
 }
 
-Telegraph_PScores_adaptor::Telegraph_PScores_adaptor (Dirichlet_prior& prior)
-  : pscores (*prior.pscores)
-{
-  for_const_contents (Dirichlet_prior::Assignment_set, prior.assignment, multi_ass)
-    for_const_contents (Multigroup, multi_ass->first, g)
-    io_groups.insert (g->group_idx);
-}
-
 sstring Telegraph_PScores_adaptor::telegraph_varname (int g, int v) const
 {
   sstring varname;
@@ -36,14 +28,6 @@ Regexp assign_re = "^[ \t\n]*([A-Za-z_][A-Za-z_0-9]*)[ \t\n]*\\[[ \t\n]*([A-Za-z
 
 // regexp to recognise "(int).(int)"
 Regexp bits_re = "^([\\+\\-]?[0-9]*)[ \t\n]*\\.[ \t\n]*([0-9]+)[ \t\n]*$";
-
-void Telegraph_PScores_adaptor::read (const char* filename, bool ignore_unknown_params, bool ignore_undefined_params)
-{
-  CTAG(5,TELEGRAPH) << "Reading parameters from Telegraph file '" << filename << "'\n";
-  ifstream in (filename);
-  if (!in) THROWEXPR ("Telegraph parameter file '" << filename << "' not found\n");
-  read (in, ignore_unknown_params, ignore_undefined_params);
-}
 
 void Telegraph_PScores_adaptor::read_from_string (const char* param_str, bool ignore_unknown_params, bool ignore_undefined_params)
 {
@@ -121,36 +105,4 @@ void Telegraph_PScores_adaptor::read (istream& in, bool ignore_unknown_params, b
 	    unseen << ' ' << sp->first;
 	CLOGERR << "Warning: Telegraph parameter file left the following parameters unassigned:" << unseen << "\n";
       }
-}
-
-void Telegraph_PScores_adaptor::write (const char* filename) const
-{
-  ofstream out (filename);
-  write (out);
-}
-
-void Telegraph_PScores_adaptor::write (ostream& out) const
-{
-  // figure out the precision
-  sstring tmp;
-  tmp << (int) (DartScore2BitsRatio-1);
-  const int prec = tmp.size();
-  // output the vars
-  for_const_contents (set<int>, io_groups, g)
-    {
-      const int group_size = pscores.pgroup_size(*g);
-      for (int v = 0; v < group_size; ++v)
-	{
-	  const Score sc = FScore2Score (pscores.group[*g][v]);
-	  const int div = abs(sc) / DartScore2BitsRatio;
-	  const int mod = abs(sc) % DartScore2BitsRatio;
-	  out << telegraph_varname(*g,v) << " => ";
-	  if (sc > 0) out << '-';
-	  out << div << '.';
-	  out.fill('0');
-	  out.width(prec);
-	  out << mod << ';';
-	  out << (v < group_size-1 ? '\t' : '\n');
-	}
-    }
 }

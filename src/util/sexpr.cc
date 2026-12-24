@@ -9,14 +9,6 @@
 SExpr::SExpr()
 { }
 
-SExpr::SExpr (Ptr begin, Ptr end, bool allow_quotes)
-{
-  init (begin, end, allow_quotes);
-}
-
-SExpr::SExpr (const char* atom) : atom (atom)
-{ }
-
 void SExpr::init (Ptr begin, Ptr end, bool allow_quotes)
 {
   // set member vars
@@ -222,23 +214,6 @@ void SExpr::swap (SExpr& sexpr)
   child.swap (sexpr.child);
 }
 
-sstring SExpr::to_string() const
-{
-  sstring s;
-  s << *this;
-  return s;
-}
-
-sstring SExpr::to_parenthesized_string() const
-{
-  sstring s;
-  if (is_list())
-    s << '(' << *this << ')';
-  else
-    s << *this;
-  return s;
-}
-
 ostream& operator<< (ostream& out, const SExpr& sexpr)
 {
   if (sexpr.is_atom())
@@ -293,15 +268,6 @@ ostream& operator<< (ostream& out, const SExpr_atom& atom)
   else
     out << (sstring&) atom;
   return out;
-}
-
-vector<SExpr_atom> SExpr_atom::from_vector (const vector<sstring>& s)
-{
-  vector<SExpr_atom> v;
-  v.reserve(s.size());
-  for_const_contents (vector<sstring>, s, str)
-    v.push_back (SExpr_atom (*str));
-  return v;
 }
 
 SExpr_atom& SExpr::tag()
@@ -373,34 +339,6 @@ SExpr& SExpr::find_or_die (const char* child_tag, int offset)
   return find_or_die (child_tag_str, offset);
 }
 
-SExpr* SExpr::find_recursive (const sstring& tag, int max_depth)
-{
-  set<SExpr*> current, next;
-  next.insert (this);
-  while (next.size() && max_depth-- != 0)
-    {
-      current.swap(next);
-      next.clear();
-      for_const_contents (set<SExpr*>, current, sxpr)
-	{
-	  for_contents (list<SExpr>, (**sxpr).child, c)
-	    {
-	      if (c->has_tag())
-		if (c->tag() == tag)
-		  return &*c;
-	      next.insert (&*c);
-	    }
-	}
-    }
-  return (SExpr*) 0;
-}
-
-SExpr* SExpr::find_recursive (const char* tag, int max_depth)
-{
-  sstring tag_str (tag);
-  return find_recursive (tag_str, max_depth);
-}
-
 vector<SExpr*> SExpr::find_all (const sstring& child_tag, int offset)
 {
   vector<SExpr*> matches;
@@ -415,22 +353,6 @@ vector<SExpr*> SExpr::find_all (const sstring& child_tag, int offset)
 vector<SExpr*> SExpr::find_all (const char* child_tag, int offset)
 {
   return find_all (sstring (child_tag), offset);
-}
-
-SExpr* SExpr::find_any (const vector<sstring>& child_tags, int offset)
-{
-  SExpr *ret = NULL;
-  for_const_contents (vector<sstring>, child_tags, tag)
-    if ((ret = find (*tag)))
-      break;
-  return ret;
-}
-
-SExpr* SExpr::find_any (const char* child_tag_str, int offset)
-{
-  const sstring child_tag_s (child_tag_str);
-  const vector<sstring> child_tag_v = child_tag_s.split();
-  return find_any (child_tag_v, offset);
 }
 
 const SExpr_atom& SExpr::get_atom() const
@@ -496,16 +418,6 @@ bool SExpr::operator!= (const SExpr& sexpr) const
   return !(*this == sexpr);
 }
 
-SExpr_file::SExpr_file (const vector<sstring>& filename, bool allow_quotes)
-{
-  if (filename.size())
-    for_const_contents (vector<sstring>, filename, fn)
-      read_text_from_file (fn->c_str());
-  else
-    read_text_from_stdin();
-  parse_text(allow_quotes);
-}
-
 SExpr_file::SExpr_file (const char* filename, bool allow_quotes)
 {
   if (filename)
@@ -544,209 +456,3 @@ void SExpr_file::parse_text(bool allow_quotes)
   sexpr.init (text.begin(), text.end(), allow_quotes);
 }
 
-Regexp SExpr_validator::brackets_regexp ("^[ \t]*\\([ \t]*([^ \t\\(\\)]+)[ \t]*\\)[ \t]*$");
-Regexp SExpr_validator::quote_regexp ("^[ \t]*'([^ \t\\(\\)]+)[ \t]*$");
-Regexp SExpr_validator::list_regexp ("^[ \t]*([^ \t]+)(\\*|\\+)[ \t]*$");
-Regexp SExpr_validator::tagval_regexp ("^[ \t]*\\([ \t]*([^ \t]+)[ \t]+([^ \t]+)[ \t]*\\)[ \t]*$");
-Regexp SExpr_validator::leftemit_regexp ("^[ \t]*([^ \t]+)[ \t]+([^ \t]+)[ \t]*$");
-Regexp SExpr_validator::nonwhite_regexp ("^[ \t]*([^ \t]+)[ \t]*$");
-Regexp SExpr_validator::rule_regexp ("^[ \t]*([^ \t]+)[ \t]*->[ \t]*(.*)$");
-
-SExpr_validator::SExpr_validator (const char* grammar_str)
-  : warnings(0)
-{
-  const sstring gram (grammar_str);
-  const vector<sstring> rule = gram.split(";");
-  for_const_contents (vector<sstring>, rule, r) {
-    if (rule_regexp.Match(r->c_str())) {
-      const sstring lhs = rule_regexp[1];
-      const sstring rhs = rule_regexp[2];
-      const vector<sstring> rhs_opts = rhs.split("|");
-      grammar[lhs] = rhs_opts;
-      if (start_nonterm.size() == 0)
-	start_nonterm = lhs;
-      if (CTAGGING(2,SEXPR_SYNTAX))
-	CL << "Rule #" << grammar.size() << ": " << lhs << " -> " << sstring::join(rhs_opts," | ") << ";\n";
-    }
-  }
-}
-
-bool SExpr_validator::parse (const SExpr& sexpr, bool issue_warnings)
-{
-  warnings = duplicate_warnings = 0;
-  printed_warnings.clear();
-  bool ok = parse (start_nonterm, sexpr, issue_warnings);
-  if (duplicate_warnings > 0)
-    CLOGERR << duplicate_warnings << " duplicate syntax warning" << (duplicate_warnings > 1 ? "s" : "") << '\n';
-  return ok;
-}
-
-bool SExpr_validator::parse (sstring nonterm, SExpr_iterator begin, SExpr_iterator end, bool issue_warnings)
-{
-  if (CTAGGING(-1,SEXPR_VALIDATOR))
-    {
-      SExpr dump_sexpr;
-      dump_sexpr.child.insert (dump_sexpr.child.begin(), begin, end);
-      CL << "Attempting to match " << nonterm << " to " << dump_sexpr << "\n";
-    }
-
-  bool list_length_equals_one = false;
-  if (begin != end) {
-    SExpr_iterator begin_plus_one = begin;
-    ++begin_plus_one;
-    list_length_equals_one = end == begin_plus_one;
-  }
-
-  // implicitly recognized: Atom, Wild, End
-  if (nonterm == "Atom") {
-    return list_length_equals_one && begin->is_atom();
-  } else if (nonterm == "Wild") {
-    return true;
-  } else if (nonterm == "End") {
-    return begin == end;
-  }
-
-  // implicitly recognized: lists
-  const char* s = nonterm.c_str();
-  if (list_regexp.Match(s)) {  // X*, X+
-    sstring list_nonterm = list_regexp[1];
-    sstring list_star_or_plus = list_regexp[2];
-    bool ok = true;
-    if (begin == end && list_star_or_plus == "+")
-      ok = false;
-    int old_warnings = warnings, new_warnings = 0;
-    for (SExpr_iterator iter = begin; iter != end; ++iter) {
-      warnings = old_warnings;
-      if (!parse (list_nonterm, *iter, issue_warnings)) {
-	ok = false;
-	if (!issue_warnings)  // if not giving warnings, don't bother trying to process the other list items: we have a fail, so bail
-	  break;
-	new_warnings += warnings - old_warnings;
-      }
-    }
-    warnings = old_warnings + new_warnings;
-    return ok;
-  }
-
-  // implicitly recognized: brackets
-  if (brackets_regexp.Match(s)) {  // (X)
-    if (list_length_equals_one && begin->is_list())
-      return parse (brackets_regexp[1], begin->child.begin(), begin->child.end(), issue_warnings);
-    if (issue_warnings)
-      warn (nonterm, begin, end);
-    return false;
-  }
-
-  // implicitly recognized: quoted atoms
-  if (quote_regexp.Match(s)) {  // 'atom
-    sstring atom = quote_regexp[1];
-    return list_length_equals_one && begin->is_atom() && begin->atom == atom;
-  }
-
-  // try to match the nonterminal using the grammar
-  Grammar::const_iterator grammar_iter = grammar.find(nonterm);
-  if (grammar_iter != grammar.end()) {
-    const vector<sstring>& rhs_options = grammar_iter->second;
-
-    // first pass: shallow, without warnings (this pass only performed if issue_warnings==true)
-    int shallow_matches = 0;
-    if (issue_warnings)
-      for_const_contents (vector<sstring>, rhs_options, rhs_opt) {
-	if (match_rhs (*rhs_opt, begin, end, issue_warnings, true))
-	  ++shallow_matches;
-      }
-
-    // second pass: deep, with warnings
-    // if shallow_matches==1, then there is a unique shallow match, and so we can peg the warning lower down the tree
-    for_const_contents (vector<sstring>, rhs_options, rhs_opt) {
-      if (match_rhs (*rhs_opt, begin, end, issue_warnings && shallow_matches == 1, false))
-	return true;
-    }
-
-    // fail
-    if (issue_warnings)
-      warn (nonterm, begin, end);
-    return false;
-  }
-
-  // no grammar rule matched
-  CLOGERR << "Nonterminal " << nonterm << " not found in grammar\n";
-  return false;
-}
-
-bool SExpr_validator::match_rhs (sstring rhs, SExpr_iterator begin, SExpr_iterator end, bool issue_warnings, bool shallow)
-{
-  bool list_length_equals_one = false;
-  SExpr_iterator begin_plus_one = begin;
-  if (begin != end) {
-    ++begin_plus_one;
-    list_length_equals_one = end == begin_plus_one;
-  }
-
-  // resolve deterministic transition paths X -> ... -> Y
-  Grammar::const_iterator gram_iter;
-  while ((gram_iter = grammar.find(rhs)) != grammar.end() && gram_iter->second.size() == 1)
-    rhs = gram_iter->second.front();
-
-  const char* s = rhs.c_str();
-  if (tagval_regexp.Match(s)) {  // (tag X)
-    sstring tag = tagval_regexp[1];
-    sstring val = tagval_regexp[2];
-    if (!list_length_equals_one || !begin->is_list())
-      return false;
-    if (begin->child.size() == 0)
-      return false;
-
-    // shallow-match quoted tags if we can
-    if (quote_regexp.Match(tag.c_str()) && (!begin->child.front().is_atom() || begin->child.front().atom != quote_regexp[1]))
-      return false;
-
-    SExpr_iterator child_begin_plus_one = begin->child.begin();
-    ++child_begin_plus_one;
-
-    return shallow
-      ? true
-      : (parse (tag, begin->child.front(), issue_warnings)
-	 && parse (val, child_begin_plus_one, begin->child.end(), issue_warnings));
-
-  } else if (leftemit_regexp.Match(s)) {  // tag X
-    sstring tag = leftemit_regexp[1];
-    sstring val = leftemit_regexp[2];
-    if (end == begin)
-      return false;
-
-    // shallow-match quoted tags if we can
-    if (quote_regexp.Match(tag.c_str()) && (!begin->is_atom() || begin->atom != quote_regexp[1]))
-      return false;
-
-    return shallow
-      ? true
-      : (parse (tag, *begin, issue_warnings)
-	 && parse (val, begin_plus_one, end, issue_warnings));
-
-  } else if (nonwhite_regexp.Match(s)) {  // X
-    sstring nonterm = nonwhite_regexp[1];
-    return shallow ? true : parse (nonterm, begin, end, issue_warnings);
-  }
-
-  // RHS unrecognizable
-  CLOGERR << "Warning: can't understand RHS option in syntax validation grammar rule: " << rhs << "\n";
-  return false;
-}
-
-void SExpr_validator::warn (sstring nonterm, SExpr_iterator begin, SExpr_iterator end)
-{
-  if (warnings == 0)
-    {
-      SExpr dump_sexpr;
-      dump_sexpr.child.insert (dump_sexpr.child.begin(), begin, end);
-      sstring warning;
-      warning << "Syntax warning: the following does not look like a " << nonterm << ": " << dump_sexpr;
-      if (printed_warnings.find (warning) == printed_warnings.end()) {
-	CLOGERR << warning << "\n";
-	printed_warnings.insert(warning);
-      } else
-	++duplicate_warnings;
-    }
-  ++warnings;
-}

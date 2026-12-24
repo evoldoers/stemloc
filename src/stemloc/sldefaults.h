@@ -6,9 +6,7 @@
 
 struct Stemloc_defaults
 {
-  static void init_quickstem_params (Telegraph_PScores_adaptor& fold_tgio);
   static void init_quickalign_params (Telegraph_PScores_adaptor& align_tgio);
-  static void init_stempair_params (Telegraph_PScores_adaptor& cmp_tgio);
 
   static void init_superstem_params (Telegraph_PScores_adaptor& fold_tgio);
   static void init_superpair_params (Telegraph_PScores_adaptor& cmp_tgio);

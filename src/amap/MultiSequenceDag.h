@@ -5,7 +5,6 @@
 // and aligning using sequence-annealing.
 /*****************************************************************/
 
-
 #ifndef MULTISEQUENCEDAG_H
 #define MULTISEQUENCEDAG_H
 
@@ -201,7 +200,6 @@ class Column {
     return matchAccuracy;
   }
 
-
   /*****************************************************************/
   // Column::SetMatchAccuracy()
   //
@@ -212,7 +210,6 @@ class Column {
   void SetMatchAccuracy (float delta) {
     matchAccuracy = delta;
   }
-
 
   /*****************************************************************/
   // Column::operator<<()
@@ -231,7 +228,6 @@ class Column {
     os << ']' << endl;
     return os;
   } 
-
 };
 
 /*****************************************************************/
@@ -347,10 +343,6 @@ class Edge {
   // Compares two edges based on their weights.
   /*****************************************************************/
 
-  bool operator< (Edge const e2) {
-    return weight < e2.weight;
-  }
-
   /*****************************************************************/
   // Edge::ostream&()
   //
@@ -364,7 +356,6 @@ class Edge {
     return os;
   }
 };
-
 
 /*****************************************************************/
 // greater_index
@@ -474,7 +465,6 @@ class MultiSequenceDag {
       }
     }
   }
-
 
   /*****************************************************************/
   // MultiSequenceDag::DfsF()
@@ -703,32 +693,17 @@ class MultiSequenceDag {
     return 0;
   }
 
-  
   /*****************************************************************/
   // MultiSequenceDag::GetColumns()
   //
   // Returns the list of current columns in the the alignment DAG.
   /*****************************************************************/
 
-  list<Column*> *GetColumns() {
-    return &columns;
-  }
-  
   /*****************************************************************/
   // MultiSequenceDag::operator<<()
   //
   // Output operator.
   /*****************************************************************/
-
-  friend ostream& operator<<(ostream& os,const MultiSequenceDag& msaDag) {
-    for (list<Column*>::const_iterator iter = msaDag.columns.begin(); iter != msaDag.columns.end(); iter++)
-      os << **iter;
-    os << "seqPos2colIndex: \n";
-    for (MPIIC::const_iterator iter = msaDag.seqPos2colIndex.begin(); 
-	 iter != msaDag.seqPos2colIndex.end(); iter++)
-      os << '(' << iter->first.first << ',' << iter->first.second << ',' << iter->second->GetIndex() << ')' << endl;
-    return os;
-  } 
 
   /*****************************************************************/
   // MultiSequenceDag::GetMultiSequence()
@@ -793,12 +768,10 @@ class MultiSequenceDag {
       } else {
 	annot << NOANNOT;
       }
-
     }
 
     return annot;
   }
-
 
   /*****************************************************************/
   // MultiSequenceDag::GetSequences()
@@ -852,7 +825,6 @@ class MultiSequenceDag {
     }
     return s + colors;
   }
-
 
   /*****************************************************************/
   // MultiSequenceDag::GetStockade()
@@ -975,7 +947,6 @@ class MultiSequenceDag {
 	  comment << "Total improvement = " << expectedAccuracy;
 	  stockade.align.add_gf_annot ("AMAP", comment);
 	  stockade.align.write_Stockholm (cout);
-
 	}
       }
 
@@ -984,10 +955,7 @@ class MultiSequenceDag {
 
     return this->GetStockade();
   }
-
-
 };
-
 
                                                // A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
 const char MultiSequenceDag::pepGroup[26]     =  {5,0,0,4,4,1,5,3,2,0,3,2,2,7,0,0,7,3,6,6,0,2,1,0,1,0};
@@ -1017,7 +985,6 @@ const bool MultiSequenceDag::pepSim[26][26]   = {{1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,
 						 {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0}, // X
 						 {0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0}, // Y
 						 {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1}};// Z
-
 
 // nucGroup partitions the nucleotides into the purines and pyrimidines,
 // {A,G,R} and {C,T,U,Y}
@@ -1053,7 +1020,6 @@ const bool MultiSequenceDag::nucSim[26][26]   = {{1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,
 						 {0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,0}, // Y
 						 {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1}};// Z
 
-
 /*****************************************************************/
 // Column::UpdateConsensus()
 //
@@ -1088,6 +1054,5 @@ void Column::UpdateConsensus(MultiSequence* sequences, int numSequences, bool is
   if (!consensus) 
     consensus = groupConsensus;
 }
-
 
 #endif

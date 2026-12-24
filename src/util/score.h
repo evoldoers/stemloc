@@ -13,7 +13,6 @@
 // typedefs
 
 typedef double Prob;       // a Prob represents a probability
-typedef long double Rate;  // a Rate represents a rate (changed from "double" to "long double" to fix xrate large-matrix precision problems at suggestion of Peter Schattner -- 12/15/2008, IH)
 
 typedef int    Score;   // a Score is a log-probability in base 2^.001, rounded to the nearest integer
 typedef double FScore;  // an FScore (Floating-point Score) is a log-probability in base 2^.001, not rounded
@@ -154,18 +153,6 @@ private:
   static unsigned int overflows;
   static unsigned int overflow_notify;
 
-  static inline void inc_overflows (int lookup)
-  {
-    if (lookup < DartScorePSumOverflow)
-      if (++overflows == overflow_notify)
-	{
-	  CLOGERR << "warning -- hit " << overflows << " log(1+e^-x) lookup overflows; consider using a multiset\n";
-	  overflow_notify *= 100;
-	}
-  }
-
-  static void cancelled_infinities_error();
-
 public:
 
   static inline Score prob2score (const Prob p)
@@ -182,9 +169,6 @@ public:
 	return sc >= DartScore2ProbLookup ? (sc >= DartScoreHuge ? InfinityProb : exp ((double) sc / DartScore2NatsRatio)) : 1. / score2prob_lookup[sc];
     }
 
-  static inline Prob  score2boltzmann (const Score sc, const double kT) { return score2prob ((Score) (((double)sc) / kT)); }
-  static vector<Prob> score2boltzmann_vector (const vector<Score>& sc, const double kT);
-
   static inline Score loglike2score (const Loge loglike)
     {
       return (Score) minmax (loglike * DartScore2NatsRatio, (Loge) -InfinityScore, (Loge) InfinityScore);
@@ -199,7 +183,6 @@ public:
   static inline Log2  score2bits (const Score score) { return ((double) score) / ((double) DartScore2BitsRatio); }
   static inline Score bits2score (const Log2 bits) { return (Score) round (bits * ((double) DartScore2BitsRatio)); }
 
-  static inline FScore score2fscore (const Score score) { return (FScore) score; }
   static inline Score  fscore2score (const FScore score) { return (Score) round (score); }
 
   static inline FScore prob2fscore (const Prob p)
@@ -215,35 +198,11 @@ public:
   static inline Log2   fscore2bits (const FScore score) { return (score) / (DartScore2BitsRatio); }
   static inline FScore bits2fscore (const Log2 bits) { return (FScore) (bits * ((double) DartScore2BitsRatio)); }
 
-  static inline FScore loglike2fscore (const Loge loglike)
-    {
-      return (FScore) minmax (loglike * DartScore2NatsRatio, (Loge) -InfinityScore, (Loge) InfinityScore);
-    }
-  static inline Loge   fscore2loglike (const FScore sc)
-    {
-      if (sc >= InfinityScore) return InfinityLoge;
-      if (sc <= -InfinityScore) return -InfinityLoge;
-      return ((Loge) sc) / DartScore2NatsRatio;
-    }
-  
   static inline Log2 loglike2bits (const Loge loglike) { return loglike / Loge2; }
-  static inline Loge bits2loglike (const Log2 bits) { return bits * Loge2; }
 
   static inline Prob loglike2prob (const Loge loglike) { return loglike >= DartLogeHuge ? InfinityProb : (loglike <= -DartLogeHuge ? 0. : exp(loglike)); }
   static inline Loge prob2loglike (const Prob prob) { return prob <= ZeroProb ? -InfinityLoge : log(prob); }
   
-  static inline Prob bits2prob (const Log2 bits) { return loglike2prob (bits2loglike (bits)); }
-  static inline Log2 prob2bits (const Prob prob) { return loglike2bits (prob2loglike (prob)); }
-
-  static inline void scale_score (Score& score, const double beta) { if (score > -InfinityScore && score < InfinityScore) score = (Score) (beta * (double) score); }
-  
-  static inline vector<Score> prob2score_vector (const vector<Prob>& p_vector)
-    {
-      vector<Score> v (p_vector.size());
-      for (int i = 0; i < (int) p_vector.size(); ++i) v[i] = prob2score (p_vector[i]);
-      return v;
-    }
-
   static inline vector<FScore> prob2fscore_vector (const vector<Prob>& p_vector)
     {
       vector<FScore> v (p_vector.size());
@@ -252,31 +211,8 @@ public:
     }
 
   static vector<Prob> score2prob_vector_normalised (const vector<Score>& sc_vector);    // normalises probabilities
-  static vector<Prob> score2prob_vector_unnormalised (const vector<Score>& sc_vector);  // doesn't normalise probabilities
-
-  static vector<Prob> fscore2prob_vector_normalised (const vector<FScore>& sc_vector);    // normalises probabilities
-  static vector<Prob> fscore2prob_vector_unnormalised (const vector<FScore>& sc_vector);  // doesn't normalise probabilities
 
   static void normalise_pr (vector<Prob>& weight_vector);
-  static void normalise_sc (vector<Score>& score_vector);
-
-  static inline array2d<Score> prob2score_array2d (const array2d<Prob>& p_array)
-    {
-      array2d<Score> a (p_array.xsize(), p_array.ysize());
-      for (int x = 0; x < p_array.xsize(); ++x)
-	for (int y = 0; y < p_array.ysize(); ++y)
-	  a(x,y) = prob2score (p_array(x,y));
-      return a;
-    }
-
-  static inline array2d<Prob> loglike2prob_array2d (const array2d<Loge>& ll_array)
-    {
-      array2d<Prob> p (ll_array.xsize(), ll_array.ysize());
-      for (int x = 0; x < ll_array.xsize(); ++x)
-	for (int y = 0; y < ll_array.ysize(); ++y)
-	  p(x,y) = loglike2prob (ll_array(x,y));
-      return p;
-    }
 
   // probability-space arithmetic for Scores
 
@@ -356,13 +292,9 @@ public:
       return *(x.begin());
     }
 
-  static Score score_pr_diff_slow (const Score a, const Score b)
-  { return max (a, b) + prob2score (1. - score2prob (-abs (b - a))); }
-
   // the same probability-space arithmetic, but for Loge's
 
   static inline Loge loge_pr_product (const Loge a, const Loge b) { return a + b; }  // no real danger of overflow
-  static inline Loge loge_pr_product (const Loge a, const Loge b, Loge c) { return a + b + c; }
   static inline void loge_pr_product_accum (Loge& a, const Loge b) { a = loge_pr_product(a,b); }
 
   static Loge loge_pr_sum (const Loge a, const Loge b)
@@ -394,52 +326,11 @@ public:
     }
   static inline void loge_pr_sum_accum (Loge& a, const Loge b) { a = loge_pr_sum (a, b); }
 
-  static Loge loge_pr_sum (multiset<Loge>& x)    // accurate(ish), efficient method for summing long series; corrupts x
-    {
-      if (x.empty()) return -InfinityLoge;
-      while (x.size() > 1)
-	{
-	  multiset<Loge>::iterator i = x.begin();
-	  multiset<Loge>::iterator j = i;
-	  ++j;
-	  const Loge ij_sum = loge_pr_sum (*i, *j);
-	  x.erase (i, ++j);
-	  x.insert (ij_sum);
-	}
-      return *(x.begin());
-    }
-
   // slow (but hopefully more accurate) probability-sum methods for Loge's
   
-  static inline Loge loge_pr_sum_slow (const Loge a, const Loge b) { return a > b ? a + log(1+exp(b-a)) : b + log(1+exp(a-b)); }
-  static inline void loge_pr_sum_accum_slow (Loge& a, const Loge b) { a = loge_pr_sum_slow (a, b); }
-
-  static Loge loge_pr_sum_slow (multiset<Loge>& x)
-    {
-      if (x.empty()) return -InfinityLoge;
-      while (x.size() > 1)
-	{
-	  multiset<Loge>::iterator i = x.begin();
-	  multiset<Loge>::iterator j = i;
-	  ++j;
-	  const Loge ij_sum = loge_pr_sum_slow (*i, *j);
-	  x.erase (i, ++j);
-	  x.insert (ij_sum);
-	}
-      return *(x.begin());
-    }
-
-  static Loge loge_pr_diff_slow (const Loge a, const Loge b)
-  { return max (a, b) + prob2loglike (1. - loglike2prob (-abs (b - a))); }
-
   // display methods
 
-  static void describe_scoring_scheme (ostream& o);      // reports the internal format to the logfile
   static void show_score (Score sc, ostream& o);         // displays the score, or "infinity", or "OVERFLOW"
-
-  // string conversion methods
-  static sstring score2bits_string (Score sc);
-  static Score bits2score_string (const sstring& str);
 
   // constructor & destructor
   Score_fns();

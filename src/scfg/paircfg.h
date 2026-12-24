@@ -56,7 +56,6 @@ struct Pair_CFG_state_type_enum
   struct Bifurcation_left_parent { int l; int p; Bifurcation_left_parent (int l, int p) : l(l), p(p) { } };
   struct Bifurcation_right_parent { int r; int p; Bifurcation_right_parent (int r, int p) : r(r), p(p) { } };
 };
-typedef Pair_CFG_state_type_enum::Bifurcation Bifurcation;
 
 // RNA_pair_path holds the co-ordinates, alignment path & structures
 // (but not the sequences) for a local alignment of two RNA sequences.
@@ -130,7 +129,6 @@ struct Pair_CFG_branch : Pair_CFG_state_type_enum, Fold_char_enum
   // accessors
   bool has_children() const { return lchild >= 0; }
   // recursive method to return alignment
-  Pair_CFG_alignment alignment (const vector<Pair_CFG_branch>& parse_tree, const vector<State_type>& state_type, const Named_profile& npx, const Named_profile& npy) const;
   Pair_CFG_alignment alignment (const vector<Pair_CFG_branch>& parse_tree, const vector<State_type>& state_type, const set<int>& paired_states, const Named_profile& npx, const Named_profile& npy) const;
   // helper method
   static set<int> get_paired_states (const vector<State_type>& state_type);
@@ -146,8 +144,6 @@ struct Pair_CFG_parse_tree : vector<Pair_CFG_branch>, Pair_CFG_state_type_enum
   int new_lchild (int xl, int xr, int yl, int yr, int p);
   int new_rchild (int xl, int xr, int yl, int yr, int p);
   // test methods
-  bool test_connections() const;
-  bool test_global (const Digitized_biosequence& dsqx, const Digitized_biosequence& dsqy) const;
   // method to return alignment
   Pair_CFG_alignment alignment (const vector<State_type>& state_type, const Named_profile& npx, const Named_profile& npy) const;
   Pair_CFG_alignment alignment (const vector<State_type>& state_type, const set<int>& paired_states, const Named_profile& npx, const Named_profile& npy) const;
@@ -195,25 +191,16 @@ public:
   // builders
   void init_bifurc (int state, int l, int r);
 
-  // reset method
-  void reset_state_types();
-
-  // comparison method
-  bool same_state_types (const Pair_CFG_state_typing& t) const;
-  
   // sort methods
   vector<vector<Bifurcation_left_parent> > left_parent() const;
   vector<vector<Bifurcation_right_parent> > right_parent() const;
 
   // state path parsing methods
   Pair_CFG_parse_tree parse (const Pair_CFG_local_path& local_path) const;
-  Pair_CFG_parse_tree parse (const vector<int>& state_path) const;
   Pair_CFG_parse_tree parse (const vector<int>& state_path, int xstart, int ystart) const;
-  vector<int> unparse (const Pair_CFG_parse_tree& parse_tree) const;
 
   // test methods
   bool test_state_types_valid() const;
-  bool test_branch_coords_consistent (const Pair_CFG_parse_tree& parse_tree) const;
 
   // method to check if this is a single or pair SCFG
   bool is_single_CFG() const;
@@ -233,17 +220,9 @@ public:
   inline int emit_yl_idx (int type, int emit_idx) const { return emit_yl_mul(type)==0 ? -1 : ((emit_idx / emit_yl_mul(type)) & 3); }  // assumes CFG_alphabet_size == 4
   inline int emit_yr_idx (int type, int emit_idx) const { return emit_yr_mul(type)==0 ? -1 : ((emit_idx / emit_yr_mul(type)) & 3); }  // assumes CFG_alphabet_size == 4
 
-  inline int emit_dxl (int type) const { return (type & EmitXL) >> ShiftXL; }
-  inline int emit_dxr (int type) const { return (type & EmitXR) >> ShiftXR; }
   inline int emit_dyl (int type) const { return (type & EmitYL) >> ShiftYL; }
   inline int emit_dyr (int type) const { return (type & EmitYR) >> ShiftYR; }
 
-  inline int emit_xylr_offset (int xl, int xr, int yl, int yr) const
-  { return ((((yr&3)<<2) | ((yl&3))<<2) | ((xr&3))<<2) | (xl&3); }  // assumes CFG_alphabet_size == 4
-
-  inline void decode_xylr_offset (int offset, int& xl, int& xr, int& yl, int& yr) const
-  { xl=offset&3; offset>>=2; xr=offset&3; offset>>=2; yl=offset&3; offset>>=2; yr=offset&3; }
-  
 private:
   static int _emit_sz[EmitStateTypes];
   static int _emit_xl_mul[EmitStateTypes];
@@ -273,9 +252,6 @@ public:
   vector<vector<int> > ylmeta_idx;   // ylmeta_idx[state] = index of yl-metascore vector used by state
   vector<vector<int> > yrmeta_idx;   // yrmeta_idx[state] = index of yr-metascore vector used by state
 
-  void reset_meta();
-  bool uses_metascores() const;
-  void assert_no_metascores() const;
   int  max_xmeta_idx() const;
   int  max_ymeta_idx() const;
   int  max_xlmeta_idx() const;
@@ -344,8 +320,6 @@ class Pair_CFG_scores : public Pair_CFG<Score>
 public:
   // constructors
   Pair_CFG_scores() : Pair_CFG<Score>() { }
-  Pair_CFG_scores (int states) : Pair_CFG<Score> (states, -InfinityScore) { }
-  Pair_CFG_scores (const Single_HMM_scores& hmm) : Pair_CFG<Score> (hmm) { }  // creates L-emitting SCFG
   Pair_CFG_scores (const Pair_HMM_scores& hmm) : Pair_CFG<Score> (hmm) { }  // creates L-emitting SCFG
 
   // templated copy constructor
@@ -360,16 +334,10 @@ public:
   Score path_emit_score (const Pair_CFG_parse_tree& parse_tree, const Digitized_biosequence& dsqx, const Digitized_biosequence& dsqy) const;
   Score path_score (const Pair_CFG_parse_tree& parse_tree, const Digitized_biosequence& dsqx, const Digitized_biosequence& dsqy) const;
 
-  // report/mask methods
-  struct XYMask { vector<bool> xmask; vector<bool> ymask; };
-  XYMask get_mask (const Pair_CFG_parse_tree& parse_tree, const Digitized_biosequence& dsqx, const Digitized_biosequence& dsqy, const set<int>& mask_states) const;
-  GFF ymask2gff (const XYMask& mask, const Named_profile& xprof, const Named_profile& yprof) const;
-
   // sort methods
   vector<int> emit_states() const;
   vector<int> nonemit_states_unsorted() const;
   vector<int> nonemit_states() const;  // sorted topologically; throws exception if null cycle detected
-  vector<vector<int> > incoming_states() const;
   vector<vector<int> > selected_outgoing_states (const vector<int>& selection) const;
   vector<vector<int> > selected_incoming_states (const vector<int>& selection) const;
 
@@ -377,64 +345,7 @@ public:
   // Notes:
   //  -- Caller must call Fold_envelope::remove_empty_bifurcations() to enforce non-empty constraint on DP algorithms when Pair SCFGs with eliminated null bifurcations are used.
 
-  // Two independent transformations:
-  // A->B: adds a new null states for each bifurcation, factoring in null-subtree bifurcations as direct transitions
-  // method call on a_cfg returns b_cfg
-  Pair_CFG_scores add_null_bifurc_transitions (vector<Prob>& empty_probs,  // a co-ordinates
-					       vector<int>& b2a_state,  // b->a mapping
-					       vector<int>& bifurc_prec_states) const;  // b co-ordinates
-
-  // B->C: eliminates all null states, factoring paths through null states into direct transitions between emit/bifurcation states
-  // method call on b_cfg returns c_cfg
-  Pair_CFG_scores eliminate_null_states (Concrete_transition_probs& tp_orig,  // b co-ordinates
-					 Concrete_transition_probs& tp_elim,  // b co-ordinates
-					 const vector<int>& bifurc_prec_states,  // b co-ordinates
-					 vector<int>& c2b_state) const;  // c->b mapping (state indices change due to removal of null states)
-
-  // sample paths through null states (i.e. from a C-path, restore the B-path).
-  // returned state path is in b co-ordinates
-  static vector<int> sample_eliminated_states (const Transition_probs& tp_orig,  // b co-ords
-					       const Transition_probs& tp_elim,  // b co-ords
-					       const vector<int>& c2b_state,  // c->b
-					       const Pair_CFG_scores& b_cfg,
-					       const vector<int>& c_path);  // c co-ords
-
-  // sample null (no-sequence emitting) subtrees (i.e. from a B-path, restore the A-path).
-  // returned state path is in a co-ordinates
-  static vector<int> sample_eliminated_bifurcations (const vector<Prob>& empty_probs,  // a co-ords
-						     const vector<int>& b2a_state,  // b->a
-						     const Pair_CFG_scores& a_cfg,
-						     const Pair_CFG_scores& b_cfg,
-						     const vector<int>& b_path);  // b co-ords
-
-  // helper to return null (non-emitting) parse tree probabilities
-  vector<Prob> empty_probs() const;  // null Inside probabilities, P(empty_sequence|state), indexed by state (excluding Start & End)
-
-  // helper to sample from the distribution of null parse trees rooted at a particular state
-  static vector<int> sample_null_subtree (const vector<Prob>& empty_probs,  // a co-ords
-					  const Pair_CFG_scores& a_cfg,
-					  int root_state);  // a co-ords
-
-  // wrapper to combine transformations A->B and B->C into a single transformation: A->C
-  Pair_CFG_scores eliminate_null_states_and_bifurcations (vector<Prob>& empty_probs,  // a co-ordinates
-							  Concrete_transition_probs& tp_orig,  // b co-ordinates
-							  Concrete_transition_probs& tp_elim,  // b co-ordinates
-							  vector<int>& b2a_state,  // b->a mapping
-							  vector<int>& c2b_state) const;  // c->b mapping
-
-  // wrapper to restore null paths AND subtrees (i.e. from a C-path, restore the A-path).
-  // returned state path is in a co-ordinates
-  static vector<int> sample_eliminated_states_and_bifurcations (const vector<Prob>& empty_probs,  // a co-ords
-								const Transition_probs& tp_orig,  // b co-ords
-								const Transition_probs& tp_elim,  // b co-ords
-								const vector<int>& b2a_state,  // b->a
-								const vector<int>& c2b_state,  // c->b
-								const Pair_CFG_scores& a_cfg,
-								const Pair_CFG_scores& b_cfg,
-								const vector<int>& c_path);  // c co-ords
-
   // End of null state & bifurcation elimination method prototypes
-
 
   // display methods
   const char* element_descriptor() const { return "scores"; }
@@ -447,7 +358,6 @@ public:
   // internal methods
 private:
   void zero_outgoing_bifurcation_transitions();  // sets transitions from bifurc states to -InfinityScore
-  void add_fake_bifurcation_transitions();  // adds two "fake" zero-score transitions from bifurc states, to fool topological sorter
 };
 
 // Pair_CFG_counts structure contains expected transition-usage counts
@@ -460,16 +370,11 @@ struct Pair_CFG_counts : Pair_CFG<Prob>
 
   // constructors
   Pair_CFG_counts (const Pair_CFG_scores& cfg) : Pair_CFG<Prob> (cfg, 0.0), log_likelihood (0.0) { }
-  Pair_CFG_counts (const Single_HMM_counts& hmm) : Pair_CFG<Prob> (hmm), log_likelihood (hmm.log_likelihood) { }
-  Pair_CFG_counts (const Pair_HMM_counts& hmm) : Pair_CFG<Prob> (hmm), log_likelihood (hmm.log_likelihood) { }
   
   // display methods
   const char* element_descriptor() const { return "counts"; }
   int  element_width() const { return 10; }
   void show_element (const Prob& element, ostream& o) const { o << element; }
-
-  // update methods
-  void add_counts_from_parse_tree (const Pair_CFG_scores& cfg, const Pair_CFG_parse_tree& parse_tree, const Digitized_biosequence& dsqx, const Digitized_biosequence& dsqy);
 };
 
 // template method code
@@ -749,30 +654,6 @@ Pair_CFG<T>::Pair_CFG (const Pair_HMM<T>& hmm) :
 }
 
 template <class T>
-bool Pair_CFG<T>::uses_metascores() const
-{
-  for_const_contents (vector<vector<int> >, xlmeta_idx, m)
-    if (m->size())
-      return 1;
-  for_const_contents (vector<vector<int> >, xrmeta_idx, m)
-    if (m->size())
-      return 1;
-  for_const_contents (vector<vector<int> >, ylmeta_idx, m)
-    if (m->size())
-      return 1;
-  for_const_contents (vector<vector<int> >, yrmeta_idx, m)
-    if (m->size())
-      return 1;
-  return 0;
-}
-
-template <class T>
-void Pair_CFG<T>::assert_no_metascores() const
-{
-  if (uses_metascores()) THROW Standard_exception ("Can't handle metascores");
-}
-
-template <class T>
 int Pair_CFG<T>::max_meta_idx (const vector<vector<int> >& meta_idx)
 {
   int max_i = -1;
@@ -873,15 +754,6 @@ bool Pair_CFG<T>::test_valid() const
   for (int s = 0; s < states(); ++s)
     if ((int) emit[s].size() != emit_size(state_type[s])) return 0;
   return 1;
-}
-
-template<class T>
-void Pair_CFG<T>::reset_meta()
-{
-  xlmeta_idx = vector<vector<int> > (states(), vector<int>());
-  xrmeta_idx = vector<vector<int> > (states(), vector<int>());
-  ylmeta_idx = vector<vector<int> > (states(), vector<int>());
-  yrmeta_idx = vector<vector<int> > (states(), vector<int>());
 }
 
 template<class S>

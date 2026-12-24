@@ -53,9 +53,7 @@ const char* Standard_exception::details() const
   return msg.c_str();
 }
 
-Format_exception::Format_exception (istream& in) : Dart_exception() { info = ""; setup_info (in); }
 Format_exception::Format_exception (istream& in, const char* prefix) : Dart_exception() { info << prefix << '\n'; setup_info (in); }
-Format_exception::Format_exception (istream& in, const sstring& prefix) : Dart_exception() { info << prefix << '\n'; setup_info (in); }
 
 void Format_exception::setup_info (istream& in)
 {
@@ -74,9 +72,4 @@ void Format_exception::setup_info (istream& in)
 const char* Format_exception::details() const
 {
   return info.c_str();
-}
-
-const char* String_exception::details() const
-{
-  return msg.c_str();
 }

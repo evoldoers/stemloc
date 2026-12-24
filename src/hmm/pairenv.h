@@ -22,11 +22,9 @@ struct Pair_envelope
   void initialise_banded (int xlen, int ylen, int band_size);  // band_size = size of alignment band (-1 to unlimit)
   void add_pairwise_path (const Pairwise_path& path, bool allow = TRUE);  // if allow=FALSE, then path is masked out
   // initialise_from_posterior_matrix() assumes that post.xsize() == xlen and post.ysize() == ylen
-  void initialise_from_posterior_matrix (const array2d<Prob>& post, Prob min_prob = 0.5);
   // helper method to count allowed cells
   int cells() const;
   // output methods
-  friend ostream& operator<< (ostream& out, const Pair_envelope& pair_env);
   void render_dotplot (ostream& out, const Biosequence& xseq, const Biosequence& yseq, int max_level = 1, bool use_ansi_color = TRUE) const;
 };
 

@@ -42,10 +42,6 @@ struct array2d_sparse_vector : vector< map<int,T> >
   // methods
   inline array2d_sparse_vector() : vector< map<int,T> >() { }
   inline array2d_sparse_vector (const array2d_sparse_vector<T>& a) : vector< map<int,T> > (a) { }
-  inline array2d_sparse_vector (int xsize, int ysize, const T& default_val)
-    : vector< map<int,T> > (ysize),
-      default_val (default_val)
-  { }
 
   inline const T& get_xy_or_default (int x, int y, int xsize, int ysize) const {
     const map<int,T>& col = (*this)[y];
@@ -78,11 +74,7 @@ public:
   typedef T          value_type;
   typedef T&         reference;
   typedef const T&   const_reference;
-  typedef T*         pointer;
   
-  typedef ptrdiff_t  difference_type;
-  typedef size_t     size_type;
-
   typedef array2d <value_type, xy_container_type> array2d_type;
 
  private:
@@ -91,12 +83,10 @@ public:
   
  public:
   
-  vector<int> dim() const { vector<int> d(2); d[0] = _xsize; d[1] = _ysize; return d; }
   int xsize() const { return _xsize; }
   int ysize() const { return _ysize; }
   int columns() const { return _xsize; }
   int rows() const { return _ysize; }
-  int rank() const { return 2; }
 
   bool operator== (const array2d_type& a) const
   { return _xsize == a._xsize && _ysize == a._ysize && _data == a._data; }
@@ -183,10 +173,6 @@ public:
   {
     // iterator typedefs (inheriting from iterator seems to crash the compiler)
   public:
-    typedef random_access_iterator_tag iterator_category;
-    typedef T value_type;
-    typedef ptrdiff_t difference_type;
-    typedef T* pointer;
     typedef T& reference;
 
     // the real stuff
@@ -203,12 +189,6 @@ public:
     const_reference operator*() const { return (*this)[0]; }
     bool operator== (const Row_iterator& i) const { return _same_row(i) && _col_offset==i._col_offset; }
     bool operator!= (const Row_iterator& i) const { return !(*this == i); }
-    Row_iterator& operator++() { ++_col_offset; return *this; }
-    Row_iterator operator++ (int) { Row_iterator tmp = *this; ++_col_offset; return tmp; }
-    Row_iterator& operator--() { --_col_offset; return *this; }
-    Row_iterator operator-- (int) { Row_iterator tmp = *this; --_col_offset; return tmp; }
-    Row_iterator& operator+= (ptrdiff_t d) { _col_offset += d; return *this; }
-    Row_iterator& operator-= (ptrdiff_t d) { _col_offset -= d; return *this; }
     friend Row_iterator operator+ (const Row_iterator& l, ptrdiff_t d) { Row_iterator res = l; res += d; return res; }
     friend Row_iterator operator- (const Row_iterator& l, ptrdiff_t d) { Row_iterator res = l; res -= d; return res; }
     ptrdiff_t operator- (const Row_iterator& i) const
@@ -222,10 +202,6 @@ public:
   {
     // iterator typedefs (inheriting from iterator seems to crash the compiler)
   public:
-    typedef random_access_iterator_tag iterator_category;
-    typedef T value_type;
-    typedef ptrdiff_t difference_type;
-    typedef T* pointer;
     typedef T& reference;
 
     // the real stuff
@@ -242,12 +218,6 @@ public:
     const_reference operator*() const { return (*this)[0]; }
     bool operator== (const Column_iterator& i) const { return _same_col(i) && _row_offset==i._row_offset; }
     bool operator!= (const Column_iterator& i) const { return !(*this == i); }
-    Column_iterator& operator++() { ++_row_offset; return *this; }
-    Column_iterator operator++ (int) { Column_iterator tmp = *this; ++_row_offset; return tmp; }
-    Column_iterator& operator--() { --_row_offset; return *this; }
-    Column_iterator operator-- (int) { Column_iterator tmp = *this; --_row_offset; return tmp; }
-    Column_iterator& operator+= (ptrdiff_t d) { _row_offset += d; return *this; }
-    Column_iterator& operator-= (ptrdiff_t d) { _row_offset -= d; return *this; }
     friend Column_iterator operator+ (const Column_iterator& l, ptrdiff_t d) { Column_iterator res = l; res += d; return res; }
     friend Column_iterator operator- (const Column_iterator& l, ptrdiff_t d) { Column_iterator res = l; res -= d; return res; }
     ptrdiff_t operator- (const Column_iterator& i) const
@@ -266,9 +236,6 @@ public:
     Row_iterator _begin;
     Row_iterator _end;
   public:
-    Row_view (array2d_type& a, int row)
-      : _begin (a, row, 0), _end (a, row, a.columns())
-    { }
 
     Row_view (array2d_type& a, int row, int begin_col, int end_col)
       : _begin (a, row, begin_col), _end (a, row, end_col)
@@ -299,9 +266,6 @@ public:
     Column_iterator _begin;
     Column_iterator _end;
   public:
-    Column_view (array2d_type& a, int col)
-      : _begin (a, col, 0), _end (a, col, a.columns())
-    { }
 
     Column_view (array2d_type& a, int col, int begin_row, int end_row)
       : _begin (a, col, begin_row), _end (a, col, end_row)
@@ -328,47 +292,7 @@ public:
 
   // row & column accessors
 
-  const Row_view row (int row) const { return Row_view (*this, row); }
-  const Row_view row (int row, int begin_col, int end_col) const { return Row_view (*this, row, begin_col, end_col); }
-
-  Row_view row (int row) { return Row_view (*this, row); }
-  Row_view row (int row, int begin_col, int end_col) { return Row_view (*this, row, begin_col, end_col); }
-
-  const Column_view column (int col) const { return Column_view (*this, col); }
-  const Column_view column (int col, int begin_row, int end_row) const { return Column_view (*this, col, begin_row, end_row); }
-  
-  Column_view column (int col) { return Column_view (*this, col); }
-  Column_view column (int col, int begin_row, int end_row) { return Column_view (*this, col, begin_row, end_row); }
-
   // misc get & set methods
-
-  void set_row (int row, const vector<value_type>& v)
-  {
-    for (int x = 0; x < xsize(); x++) (*this)(x,row) = v[x];
-  }
-
-  void set_column (int col, const vector<value_type>& v)
-  {
-    for (int y = 0; y < ysize(); y++) (*this)(col,y) = v[y];
-  }
-
-  vector<vector<value_type> > all_columns() const
-  {
-    vector<vector<value_type> > v (ysize(), vector<value_type> (xsize(), (value_type) 0));
-    for (int x = 0; x < xsize(); x++)
-      for (int y = 0; y < ysize(); y++)
-	v[x][y] = ((array2d_type&) *this)(x,y);
-    return v;
-  }
-
-  array2d_type transpose() const
-    {
-      array2d_type tmp (ysize(), xsize());
-      for (int x = 0; x < xsize(); x++)
-	for (int y = 0; y < ysize(); y++)
-	  tmp(y,x) = (*this)(x,y);
-      return tmp;
-    }
 
   // constructors
   array2d() : _xsize(0), _ysize(0), _data() {}
@@ -383,20 +307,6 @@ public:
   array2d (int xsize, int ysize) :
     _xsize(xsize), _ysize(ysize), _data(xsize, ysize, value_type())
     {}
-
-  // i/o methods
-  void write_rowcol (ostream& out) const
-  {
-    for (int x = 0; x < xsize(); x++)
-      for (int y = 0; y < ysize(); y++)
-	out << ((array2d_type&) *this) (x, y) << (y < ysize()-1 ? " " : "\n");
-  }
-  void read_rowcol (istream& in)
-  {
-    for (int x = 0; x < xsize(); x++)
-      for (int y = 0; y < ysize(); y++)
-	in >> (*this) (x, y);
-  }
 };
 
 template <class T, class xy_container_type>

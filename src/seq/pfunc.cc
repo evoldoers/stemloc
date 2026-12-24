@@ -17,16 +17,6 @@ bool PFunc::is_zero() const
   return FALSE;
 }
 
-bool PFunc::is_one() const
-{
-  if (!is_null())
-    if (opcode.size() == 1)
-      if (opcode[0] == CONST)
-	if (const_sc[0] == 0)
-	  return TRUE;
-  return FALSE;
-}
-
 set<PVar> PFunc::vars() const
 {
   return set<PVar> (pvar.begin(), pvar.end());

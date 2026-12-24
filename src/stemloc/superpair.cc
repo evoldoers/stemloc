@@ -211,34 +211,3 @@ void Super_pair::init_unpaired (int start, int match, int ins, int del, int end,
 	emit[match][idx] = (PFunc(single_nuc[i]) * PFunc(pair_nuc[i][j]) + PFunc(single_nuc[j]) * PFunc(pair_nuc[j][i])) / 2;
       }
 }
-
-Dirichlet_prior Super_pair::default_prior() const
-{
-  const double k = .1;  // pseudocount for all Laplace priors
-  // create the prior, assign idiotically simple pseudocounts to all PGroup's
-  // (not quite Laplace, because k<1; but close)
-  Dirichlet_prior prior (*pscore);
-  prior.assign_Laplace (start_in_stem, k);
-  prior.assign_Laplace (loop_extend, k);
-  prior.assign_Laplace (loop_gap_open, k);
-  prior.assign_Laplace (loop_gap_extend, k);
-  prior.assign_Laplace (loop_gap_swap, k);
-  prior.assign_Laplace (stem_extend, k);
-  prior.assign_Laplace (stem_gap_open, k);
-  prior.assign_Laplace (stem_gap_extend, k);
-  prior.assign_Laplace (stem_gap_swap, k);
-  prior.assign_Laplace (multi_extend, k);
-  prior.assign_Laplace (multi_bulge_open, k);
-  prior.assign_Laplace (post_stem, k);
-  prior.assign_Laplace (single_nuc, k);
-  for_const_contents (vector<Alphabet_group>, pair_nuc, pn)
-    prior.assign_Laplace (*pn, k);
-  prior.assign_Laplace (single_dinuc, k);
-  for_const_contents (vector<Alphabet_group>, pair_dinuc, pd)
-    prior.assign_Laplace (*pd, k);
-  // null model
-  prior.assign_Laplace (null_emit, k);
-  prior.assign_Laplace (null_extend, k);
-  // return the prior
-  return prior;
-}

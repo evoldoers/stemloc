@@ -16,7 +16,6 @@ struct Pair_CFG_trainer
   Dirichlet_prior prior;
   bool local;
   // constructors
-  Pair_CFG_trainer (const Stockholm_database& stock, Trainable_PCFG& cfg, bool local = FALSE);
   Pair_CFG_trainer (const Stockholm_database& stock, Pair_PCFG& cfg, Dirichlet_prior& prior, PScores& pscore, bool local = FALSE);
   // EM methods
   void train_pairwise (double min_inc = .001, int max_rounds = -1, int forgive = 0);  // requires alignments to be pairwise

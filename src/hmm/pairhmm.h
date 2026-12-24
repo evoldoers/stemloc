@@ -22,8 +22,6 @@ struct Pair_HMM_state_type_enum
 template<class T>
 struct Pair_HMM : Transition_matrix<T>, Pair_HMM_state_type_enum
 {
-  // typedefs
-  typedef T entry_type;
 
   // names
   sstring name;
@@ -50,7 +48,6 @@ struct Pair_HMM : Transition_matrix<T>, Pair_HMM_state_type_enum
   // dx/dy helpers
   int dx (int state) const { return type_dx (state_type[state]); }
   int dy (int state) const { return type_dy (state_type[state]); }
-  static State_type dxdy_type (int dx, int dy) { return dx==1 ? (dy==1 ? EmitXY : EmitX) : (dy==1 ? EmitY : Null); }
 
   // show method
   void show (ostream& o) const;
@@ -66,31 +63,20 @@ struct Pair_HMM_scores : Pair_HMM<Score>
 {
   Pair_HMM_scores (int states = 0, const Alphabet* alphabet = 0) : Pair_HMM<int> (states, -InfinityScore, alphabet) { }
 
-  vector<int>   find_optimal_state_path         (const Pairwise_path& path) const;      // looks for optimal state path by DP, throws exception if none compatible
   Pairwise_path convert_state_path_to_alignment (const vector<int>& state_path) const;
 
   Score path_transition_score (const vector<int>& state_path) const;
   Score path_emit_score (const vector<int>& state_path, const Score_profile& xseq, const Score_profile& yseq) const;
   Score path_score (const vector<int>& state_path, const Score_profile& xseq, const Score_profile& yseq) const;
 
-  Score pairwise_path_score (const Score_profile& xseq, const Score_profile& yseq, const Pairwise_path& path);  // returns Forward score
-
-  void scale_all_scores (double beta);     // multiplies all scores by beta
-
   // Regexps for parsing BLAST matrices
   static Regexp header_line_regexp;
   static Regexp nonempty_line_regexp;
 
-  // method to read a BLAST matrix into the pair_emit array for a state
-  void read_BLAST_matrix (istream& in, int state);
-  
   // sparseness methods
   vector<int>           null_states_unsorted() const;   // null states
   vector<int>           null_states() const;            // null states, sorted topologically (croaks on null cycles)
   vector<int>           emit_states() const;            // non-null states
-
-  // null state elimination method
-  void eliminate_null_states();
 
   // show methods
   const char* element_descriptor() const { return "scores"; }
@@ -103,8 +89,6 @@ struct Pair_HMM_scores : Pair_HMM<Score>
 struct Pair_HMM_derivatives : Pair_HMM<double>
 {
   sstring wrt;  // derivative is "with respect to" (wrt) the parameter described in this string (for display only)
-  Pair_HMM_derivatives (int states, const Alphabet* alphabet = 0);
-  Pair_HMM_derivatives (int states, const char* x, const Alphabet* alphabet = 0);   // x is a string describing the parameter w.r.t. which the derivatives are taken
 
   const char* element_descriptor() const { return wrt.c_str(); }
   int  element_width() const { return 10; }
@@ -115,21 +99,6 @@ struct Pair_HMM_derivatives : Pair_HMM<double>
 //
 struct Pair_HMM_mask : Pair_HMM<int>
 {
-  Pair_HMM_mask (const Pair_HMM_scores& hmm, bool init_flag = 1);
-  void set_incoming_transitions (int state);
-  void clear_incoming_transitions (int state);
-  void set_outgoing_transitions (int state);
-  void clear_outgoing_transitions (int state);
-  void set_emit (int state);
-  void clear_emit (int state);
-  void set_all_start();
-  void clear_all_start();
-  void set_all_end();
-  void clear_all_end();
-  void set_all_transitions();
-  void clear_all_transitions();
-  void set_all_emit();
-  void clear_all_emit();
   const char* element_descriptor() const { return "update flags"; }
   int  element_width() const { return 10; }
   void show_element (const double& element, ostream& o) const { o << element; }
@@ -145,20 +114,9 @@ struct Pair_HMM_counts : Pair_HMM<double>
 
   Pair_HMM_counts (const Pair_HMM_scores& hmm);
 
-  void   add_counts (const Pair_HMM_counts& counts);
-  void   subtract_counts (const Pair_HMM_counts& counts);
-  void   update_HMM_scores (Pair_HMM_scores& hmm, const Pair_HMM_mask& mask, bool sample = 0, double kT = 1) const;    // if sample==TRUE, probabilities are Dirichlet with pseudocounts scaled by 1/kT
-
-  double dloglike_dx (const Pair_HMM_scores& hmm, const Pair_HMM_derivatives& deriv) const;         // deriv structure contains derivatives dT/dX of transition & emission probabilities w.r.t. X
-
-  Score   add_counts_from_unaligned_sequences (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq);  // returns Forward score
-  Score   add_counts_from_state_path (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq, const vector<int>& state_path);  // returns score of state path
-
   const char* element_descriptor() const { return "counts"; }
   int  element_width() const { return 10; }
   void show_element (const Prob& element, ostream& o) const { o << element; }
-
-  Score add_counts_from_aligned_sequences (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq, const Pairwise_path& path);  // returns alignment score
 };
 
 // DP classes
@@ -175,7 +133,6 @@ struct Pair_emit_score_calculator
   ~Pair_emit_score_calculator();
 
   inline Score calc_single_emit_score (const vector<Score>& single, const Symbol_score_map& ssmap) const;
-  inline Score calc_pair_emit_score (const array2d<Score>& pair, const Symbol_score_map& ssmapx, const Symbol_score_map& ssmapy) const;
   inline Score calc_symbol_score_map_inner_product (const Symbol_score_map& ssmapx, const Symbol_score_map& ssmapy) const;
   inline Score calc_emit_score (int state, int xpos, int ypos) const;
 
@@ -203,29 +160,21 @@ struct Pair_DP_matrix_base : Pair_emit_score_calculator, Stream_saver
 
   void show (ostream& o) const;
   void show_sparse (ostream& o) const;  // only prints cells for which pair_env==1
-  sstring hmm_dump() const;
 
   inline char score2char (const Symbol_score_map& m) const;
 };
 
-
 class Pair_Viterbi_DP_matrix : public Pair_DP_matrix_base
 {
-public:
-  Pair_Viterbi_DP_matrix (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq);
-
-  vector<int> optimal_state_path() const;  // excludes Start, End
 
 private:
   inline Score calc_score (int dest_st, int xpos, int ypos, Score sc) const;
   void fill();
 };
 
-
 class Pair_forward_DP_matrix : public Pair_DP_matrix_base
 {
 public:
-  Pair_forward_DP_matrix (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq);
   Pair_forward_DP_matrix (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq, const array2d<int>& pair_env);
 
   vector<int> sample_state_path() const;   // excludes Start, End
@@ -250,12 +199,7 @@ public:
   const vector<array2d<Score> >& forward_cell;  // reference to forward_matrix.cell
   const Score& forward_score;  // reference to forward_matrix.final_score
 
-  Pair_forward_backward_DP_matrix (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq);
   Pair_forward_backward_DP_matrix (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq, const array2d<int>& pair_env);
-
-  Score post_state_score (int state, int x, int y) const;  // posterior probability of being in cell [state] after emitting (x) symbols of xseq & (y) symbols of yseq
-
-  void dump_forward_cell (ostream& o) const;  // hack method for displaying preserved_forward_cell
 
 private:
 
@@ -268,7 +212,6 @@ private:
 //                template & inline method defs                      //
 //                                                                   //
 ///////////////////////////////////////////////////////////////////////
-
 
 template<class T>
 Pair_HMM<T>::Pair_HMM (int states, const Alphabet* alphabet) :
@@ -393,23 +336,11 @@ bool Pair_HMM<T>::same_dimensions (const Pair_HMM<S>& s) const
   return 1;
 }
 
-
 Score Pair_emit_score_calculator::calc_single_emit_score (const vector<Score>& single, const Symbol_score_map& ssmap) const
 {
   Score sc = -InfinityScore;
   for_const_contents (Symbol_score_map, ssmap, ss)
     ScorePSumAcc (sc, ScorePMul (single[(*ss).first], (*ss).second));
-  return sc;
-}
-
-Score Pair_emit_score_calculator::calc_pair_emit_score (const array2d<Score>& pair, const Symbol_score_map& ssmapx, const Symbol_score_map& ssmapy) const
-{
-  Score sc = -InfinityScore;
-  for_const_contents (Symbol_score_map, ssmapx, ssx)
-    {
-      for_const_contents (Symbol_score_map, ssmapy, ssy)
-	ScorePSumAcc (sc, ScorePMul3 (pair ((*ssx).first, (*ssy).first), (*ssx).second, (*ssy).second));
-    }
   return sc;
 }
 

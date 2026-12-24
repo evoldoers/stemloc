@@ -81,10 +81,6 @@ struct Stockholm : Alignment, Fold_char_enum
 
   // constructors
   Stockholm (int rows = 0, int cols = 0);
-  static Stockholm* deep_copy (const Stockholm& stock, Sequence_database& seqdb);  // adds new Named_profiles to the Sequence_database, and updates the deep-links in np[] and prof_sc[]
-
-  // row accessor
-  sstring get_row_as_string (int row);
 
   // reset method
   void reset (int rows = 0, int cols = 0);
@@ -115,40 +111,20 @@ struct Stockholm : Alignment, Fold_char_enum
   int add_row (const vector<bool>& new_row, const sstring& new_row_name, Named_profile* new_np = 0);  // appends a new row
   void set_np (int row, const Named_profile& row_np);
 
-  // override Alignment::discard_wild_sequences to update np
-  void discard_wild_sequences (const Alphabet& alphabet);
-
   // const annotation accessors
   sstring get_gf_annot (const sstring& tag) const;  // GF accessor (concatenates multiline annotations)
-  sstring get_gc_annot (const sstring& tag) const;  // GC accessor
-  sstring get_gs_annot (const sstring& seqname, const sstring& tag) const;  // GS accessor
   sstring get_gr_annot (const sstring& seqname, const sstring& tag) const;  // GR accessor
 
   // nonconst annotation accessors
   // GF is problematic, can be split over multiple lines (well, all of them can really, but we ignore this)
-  void clear_annot();
-  void clear_gf_annot();
-  void clear_gf_annot (const sstring& tag);
   void add_gf_annot (const sstring& tag, const sstring& val);  // GF accessor; can only add lines
   void set_gc_annot (const sstring& tag, const sstring& val);  // GC accessor
-  void set_gs_annot (const sstring& seqname, const sstring& tag, const sstring& val);  // GS accessor
   void set_gr_annot (const sstring& seqname, const sstring& tag, const sstring& val);  // GR accessor
-
-  void add_multiline_gf_annot (const sstring& tag, const sstring& multiline_val);  // splits multiline_val by '\n', then calls add_gf_annot for each line
-
-  // method to erase empty columns & update #=GC/#=GR annotations
-  void erase_empty_columns();
-  void assert_flush() const;  // check that all rows & annotations have same length
 
   // accessors for specific annotations
   double get_alignment_weight() const;  // returns "#=GF WT" tag
   sstring get_fold_string (const sstring& seqname) const;  // returns "#=GR SS" tag (with gaps removed) or empty string
   void set_fold_string (const sstring& seqname, const sstring& fold_string);  // sets "#=GR SS" tag (adding gaps)
-  void add_gff (const GFF& gff);
-  void add_gff (const GFF_list& gff_list);
-  sstring get_ID() const;
-  sstring get_AC() const;
-  sstring get_name() const;  // returns ID (if it exists), AC (if it exists & ID doesn't) or empty string
 
   // helpers for specific annotations
   void propagate_consensus_fold (bool override_row_folds = FALSE);  // maps "#=GC SS_cons" to "#=GR SS" for each row
@@ -163,7 +139,6 @@ struct Stockade
   vector<Named_profile> np;
   // constructors
   Stockade (int rows = 0, int cols = 0);
-  Stockade (const Stockholm& s);
   // copy constructor
   Stockade (const Stockade& s);
   // assignment operator
@@ -187,11 +162,6 @@ public:
 
   // I/O methods
   void read (istream& in, Sequence_database& seq_db, int max_line = 0);		// increase max_line to accept long input lines
-  void write (ostream& out) const;
-
-  // builder method
-  void add (const Stockholm& stock);
-  void add (const Stockholm_database& stock_db);
 
   // the following method autodetects FASTA/Stockholm (if FASTA, creates a separate alignment for each sequence)
   // returns TRUE if Stockholm, FALSE if FASTA

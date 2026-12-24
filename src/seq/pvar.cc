@@ -28,21 +28,6 @@ void PVar::show (ostream& o, const vector<vector<sstring> >* group_suffix, bool 
 Kronecker_score boolean_delta_no  (2, Boolean_group::No_index);
 Kronecker_score boolean_delta_yes (2, Boolean_group::Yes_index);
 
-void PScores::normalise()
-{
-  for (int g = 0; g < groups(); ++g)
-    if (group_size (g) > 1)
-      {
-	// too lazy to write a NormaliseFSc right now - 4/29/2010
-	vector<Score> sc (group_size(g));
-	for (int v = 0; v < group_size(g); ++v)
-	  sc[v] = FScore2Score (group[g][v]);
-	NormaliseSc (sc);
-	for (int v = 0; v < group_size(g); ++v)
-	  group[g][v] = Score2FScore (sc[v]);
-      }
-}
-
 void PScores::set_null_model (const Sequence_database& seq_db, const Alphabet_group& null_emit, const Boolean_group& null_extend)
 {
   const int A = null_emit.group_size;
@@ -52,32 +37,6 @@ void PScores::set_null_model (const Sequence_database& seq_db, const Alphabet_gr
     (*this)[null_emit[a]] = Prob2Score (null_emit_prob[a]);
   (*this)[null_extend.n] = Prob2Score (1. - null_extend_prob);
   (*this)[null_extend.y] = Prob2Score (null_extend_prob);
-}
-
-void PScores::write (ostream& out) const
-{
-  out << groups() << "\n";
-  for (int g = 0; g < groups(); ++g)
-    {
-      out << group_size(g);
-      for (int p = 0; p < group_size(g); ++p)
-	out << " " << group[g][p];
-      out << "\n";
-    }
-}
-
-void PScores::read (istream& in)
-{
-  int i;
-  in >> i;
-  if (i != groups()) THROWEXPR ("PScores: read " << i << " groups, expected " << groups());
-  for (int g = 0; g < groups(); ++g)
-    {
-      in >> i;
-      if (i != group_size(g)) THROWEXPR ("PScores: read size " << i << " for group " << g << ", expected " << group_size(g));
-      for (int p = 0; p < group_size(g); ++p)
-	in >> group[g][p];
-    }
 }
 
 PCounts::PCounts() { }
@@ -125,105 +84,6 @@ void PCounts::show (ostream&o) const
 	id.show (o, &group_suffix);
 	o << ' ' << wait[g] << "\n";
       }
-}
-
-void PCounts::optimise_group (int group_idx, PScores& var_scores) const
-{
-  assert_same_dimensions (var_scores);
-  const int sz = group_size (group_idx);
-  if (sz > 1)
-    {
-      double norm = 0.;
-      for (int p = 0; p < sz; ++p)
-	norm += group[group_idx][p];
-      if (norm > 0.)
-	for (int p = 0; p < sz; ++p)
-	  var_scores.group[group_idx][p] = Prob2Score (group[group_idx][p] / norm);
-      else
-	CLOGERR << "Warning: insufficient data to optimize probability variable group #" << group_idx << "\n";
-    }
-  else
-    if (wait[group_idx] > 0.)
-      var_scores.group[group_idx][0] = Prob2Score (group[group_idx][0] / wait[group_idx]);
-    else
-      CLOGERR << "Warning: insufficient data to optimize rate variable #" << group_idx << "\n";
-}
-
-void PCounts::optimise (PScores& scores) const
-{
-  assert_same_dimensions (scores);
-  for (int group = 0; group < groups(); ++group)
-    optimise_group (group, scores);
-}
-
-void PCounts::optimise (PScores& scores, const set<int>& mutable_groups) const
-{
-  for_const_contents (set<int>, mutable_groups, g)
-    optimise_group (*g, scores);
-}
-
-void PCounts::randomize (PScores& scores, const set<int>& pgroups_to_randomize)
-{
-  for_const_contents (set<int>, pgroups_to_randomize, g)
-    {
-      const int sz = (*g < (int) group.size()) ? scores.group_size(*g) : 0;
-      if (sz == 1)
-	{
-	  const bool uniform_prior = *g >= (int) group.size() || group[*g].size() != 1 || (group[*g][0] < TINY || wait[*g] < TINY);
-	  scores.group[*g][0] = Prob2FScore (Rnd::sample_gamma (uniform_prior ? 1. : wait[*g],
-								uniform_prior ? 1. : group[*g][0]));
-	}
-      else
-	{
-	  bool uniform_prior = true;
-	  if (*g < (int) group.size() && (int) group[*g].size() == sz)
-	    for_const_contents (vector<double>, group[*g], pv)
-	      if (*pv > TINY) { uniform_prior = false; break; }
-
-	  scores.group[*g] = Prob2FScoreVec (Rnd::sample_dirichlet (uniform_prior ? vector<double> (scores.group[*g].size(), 1.) : group[*g]));
-	}
-    }
-}
-
-Loge PCounts::log_prior (const PScores& scores, const set<int>& pgroups_to_include)
-{
-  Loge lp = 0.;
-  for_const_contents (set<int>, pgroups_to_include, g)
-    {
-      const int sz = (*g < (int) group.size()) ? scores.group_size(*g) : 0;
-      if (sz == 1)
-	{
-	  const bool uniform_prior = *g >= (int) group.size() || group[*g].size() != 1 || (group[*g][0] < TINY || wait[*g] < TINY);
-	  const double alpha = uniform_prior ? 1. : wait[*g];
-	  const double beta = uniform_prior ? 1. : group[*g][0];
-	  const FScore x_sc = ((PScores&)scores).group[*g][0];  // cast away const
-	  const Prob x = FScore2Prob (x_sc);
-	  const Loge log_x = FScore2Nats (x_sc);
-	  NatsPMulAcc (lp, alpha * Math_fn::math_log(beta) - Math_fn::log_gamma(alpha) + (alpha - 1.) * log_x - beta * x);
-	}
-      else
-	{
-	  bool uniform_prior = true;
-	  if (*g < (int) group.size() && (int) group[*g].size() == sz)
-	    for_const_contents (vector<double>, group[*g], pv)
-	      if (*pv > TINY) { uniform_prior = false; break; }
-
-	  const vector<Prob> a = uniform_prior ? vector<double> (scores.group[*g].size(), 1.) : group[*g];
-	  const vector<Prob> x = FScore2ProbVecNorm (scores.group[*g]);
-	  NatsPMulAcc (lp, Math_fn::log_dirichlet (x, a));
-	}
-    }
-  return lp;
-}
-
-PCounts& PCounts::operator+= (const PCounts& counts)
-{
-  assert_same_dimensions (counts);
-  PVar pv;
-  for (pv.group_idx = 0; pv.group_idx < groups(); ++pv.group_idx)
-    for (pv.var_idx = 0; pv.var_idx < group_size(pv.group_idx); ++pv.var_idx)
-      (*this) [pv] += counts [pv];
-  return *this;
 }
 
 void PCounts_like::clear()
@@ -279,21 +139,6 @@ Alphabet_group PScores::new_alphabet_group (const Alphabet& a, int word_len, con
   vector<sstring> suffix (pg.group_size);
   for (int w = 0; w < pg.group_size; ++w)
     suffix[w] = pg.index2word (w);
-  group_suffix[pg.group_idx] = suffix;
-  return pg;
-}
-
-Alphabet_group PScores::new_alphabet_group (const vector<sstring>& alphabet_tokens, int word_len, const char* name, bool bigend)
-{
-  Alphabet_group pg = new_alphabet_group (alphabet_tokens.size(), word_len, name, bigend);
-  vector<sstring> suffix (pg.group_size);
-  for (int w = 0; w < pg.group_size; ++w)
-    {
-      const vector<int> intvec = pg.index2intvec (w);
-      for (int i = 0; i < (int) intvec.size(); ++i)
-	suffix[w] << alphabet_tokens[intvec[i]] << ' ';
-      suffix[w].chomp (' ');
-    }
   group_suffix[pg.group_idx] = suffix;
   return pg;
 }

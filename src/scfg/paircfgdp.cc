@@ -181,24 +181,6 @@ void Pair_CFG_DP_sparse_allocator::alloc()
   bytes_allocated += bytes_wanted;
 }
 
-Pair_CFG_DP_dense_allocator::Pair_CFG_DP_dense_allocator (const Named_profile& npx,
-							  const Named_profile& npy,
-							  const Fold_envelope& xenv,
-							  const Fold_envelope& yenv,
-							  const Pair_envelope& pair_env,
-							  const Pair_CFG_scores& cfg)
-  : Pair_CFG_DP_allocator_base (npx, npy, xenv, yenv, pair_env, cfg)
-{ }
-
-void Pair_CFG_DP_dense_allocator::alloc()
-{
-  const int sz = states * xsubseqs * ysubseqs;
-  const unsigned int bytes_wanted = sz * sizeof(Score);
-  CTAG(4,ALLOC) << "Trying to allocate approx " << bytes_wanted << " bytes\n";
-  _cell.resize (sz, -InfinityScore);
-  bytes_allocated = bytes_wanted;
-}
-
 Pair_CFG_DP_matrix::Pair_CFG_DP_matrix (const Named_profile& npx,
 					const Named_profile& npy,
 					const Fold_envelope& xenv,
@@ -829,14 +811,6 @@ Pair_CFG_parse_tree Pair_inside_cell_sorter::parse_tree() const
   return inside.cfg.parse (lp);
 }
 
-Pair_CFG_alignment Pair_inside_cell_sorter::alignment() const
-{
-  const Pair_CFG_parse_tree parse = parse_tree();
-  Pair_CFG_alignment align = parse.alignment (inside.cfg.state_type, inside.npx, inside.npy);
-  align.score = inside.cfg.path_score (parse, inside.xdsq, inside.ydsq);
-  return align;
-}
-
 Pair_outside_matrix::Pair_outside_matrix (const Pair_inside_matrix& inside, bool fill_now) :
   Pair_CFG_DP_matrix (inside.npx, inside.npy, inside.xenv, inside.yenv, inside.cfg, inside.pair_env, inside.local),
   inside (inside),
@@ -1019,20 +993,6 @@ Pair_inside_outside_matrix::Pair_inside_outside_matrix (const Named_profile& npx
 							const Fold_envelope& xenv,
 							const Fold_envelope& yenv,
 							const Pair_CFG_scores& cfg,
-							bool local,
-							bool fill_now) :
-  inside (npx, npy, xenv, yenv, cfg, local, fill_now),
-  outside (inside, fill_now),
-  count (outside.count),
-  xmetacount (outside.xmetacount),
-  ymetacount (outside.ymetacount)
-{ }
-
-Pair_inside_outside_matrix::Pair_inside_outside_matrix (const Named_profile& npx,
-							const Named_profile& npy,
-							const Fold_envelope& xenv,
-							const Fold_envelope& yenv,
-							const Pair_CFG_scores& cfg,
 							const Pair_envelope& pair_env,
 							bool local,
 							bool fill_now) :
@@ -1061,7 +1021,6 @@ void Pair_inside_outside_matrix::show (ostream& o) const
   o << "Counts:\n";
   count.show(o);
 }
-
 
 Pair_CYK_matrix::Pair_CYK_matrix (const Named_profile& npx,
 				  const Named_profile& npy,

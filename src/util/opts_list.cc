@@ -128,16 +128,6 @@ bool Opts_list::display_version (Opts_list* ol)
   return 1;
 }
 
-void Opts_list::set_expect_flag (Expect_flag& flag, const char* value_str)
-{
-  sstring value (value_str);
-  value.to_lower();
-  if (value == sstring("yes") || value == sstring("y")) flag = YES;
-  else if (value == sstring("no") || value == sstring("n")) flag = NO;
-  else if (value == sstring("auto") || value == sstring("a")) flag = AUTO;
-  else THROW Syntax_exception (*this, "expected 'yes', 'no' or 'auto'");
-}
-
 Opts_list::Opts_list (int argc, char** argv)
   : argc(argc),
     argv(argv),

@@ -122,15 +122,6 @@ struct Subseq : Subseq_coords, Fold_char_enum, Connection_enum, Stream_saver
 
   // Subseq_pointer and Subseq_index_pointer (vector<> iterators)
 
-  // Subseq_pointer is an iterator through the fold envelope's "subseq" vector
-  typedef vector<Subseq>::const_iterator Subseq_pointer;
-
-  // Subseq_index_pointer is an iterator through the fold envelope's by_len[N] and by_start[N] vectors
-  typedef vector<int>::const_iterator Subseq_index_pointer;
-
-  // Subseq_index_rev_pointer is a reverse iterator through the fold envelope's by_len[N] and by_start[N] vectors
-  typedef vector<int>::const_reverse_iterator Subseq_index_rev_pointer;
-
   // Fold_envelope base class.
   // A "fold envelope" explicitly lists an iteration over subsequences in a context-free grammar.
   // As such, it takes O(L^3) memory for the full CFG iteration, but less if constrained,
@@ -162,10 +153,6 @@ struct Subseq : Subseq_coords, Fold_char_enum, Connection_enum, Stream_saver
     // Note this is not a valid inside->outside ordering.
     // by_start.size() = L+1, where L is the sequence length.
     vector<vector<int> > by_start;
-
-    // accessors
-    inline Subseq_pointer by_end_begin (int end) const;
-    inline Subseq_pointer by_end_end (int end) const;
 
     // Subseq pseudovec initialiser
     void init_pseudovecs();
@@ -203,22 +190,10 @@ struct Subseq : Subseq_coords, Fold_char_enum, Connection_enum, Stream_saver
   inline int out_r() const { return out[CONN_R]; }
   inline int out_lr() const { return out[CONN_LR]; }
 
-  // test methods
-  bool test_coords() const;
-  bool test_flags() const;
-  bool test_in_l (const Subseq& l_subseq) const;
-  bool test_in_r (const Subseq& r_subseq) const;
-  bool test_in_lr (const Subseq& lr_subseq) const;
-  bool test_in_b (const Subseq& l_subseq, const Subseq& r_subseq) const;
-  bool test_fold_string (const sstring& fold_string) const;  // tests in[] validity & ">" vs "<" balancing
-
   // display methods
   sstring terse_desc (int index, const Biosequence& seq, bool show_out = 0) const;
   sstring terser_desc() const;
 };
-
-// pull out the Subseq_pointer typedef
-typedef Subseq::Subseq_pointer Subseq_pointer;
 
 // A Local_fold_string is a fold_string with sequence length & startpos
 struct Local_fold_string
@@ -270,7 +245,6 @@ public:
   // Accessors.
   inline int seqlen() const;
   inline int subseqs() const;
-  int bifurcations() const;
   int find_subseq_idx (int start, int len) const;  // returns -1 if not found
   int first_start_subseq() const;  // returns index of first Subseq with start_flag==TRUE
 
@@ -283,13 +257,7 @@ public:
   //             initialise_local_fold_string_neighbourhood() sets flags itself
 
   // First, envelope_string serialisation, together with the to_envelope_string() method.
-  sstring to_envelope_string() const;
   void initialise_from_envelope_string (const sstring& str);
-
-  // initialise_local() makes a local version of an existing global envelope,
-  // limiting the maximum subseq length & the minimum length for local start transitions into the envelope.
-  // Set max_subseq_len to -1 to unlimit Subseq length (i.e. copy the whole envelope).
-  void initialise_local (const Fold_envelope& global, int max_subseq_len, int min_start_len = 0);
 
   // initialise_local_fold_string_neighbourhood() is used to extend an existing structure.
   // Part of the sequence is constrained to fit a specified fold string.
@@ -311,10 +279,6 @@ public:
   // Only L-emit transitions, and no bifurcations, are added.
   void initialise_3prime (int seqlen);  // 3' envelope (L-emitting regular grammar == HMM)
   
-  // initialise_5prime() emulates a "backwards" (R-emitting) HMM.
-  // Only R-emit transitions, and no bifurcations, are added.
-  void initialise_5prime (int seqlen);  // 5' envelope (R-emitting regular grammar)
-
   // initialise_full() gives the most permissive envelope.
   // All Subseqs, emissions & bifurcations are added.
   void initialise_full (int seqlen, int min_loop_len = 0);  // full envelope
@@ -329,17 +293,9 @@ public:
   // Call the connect_all() method to add extra basepairs & bifurcations.
   void initialise_from_fold_string (const sstring& fold_string, int max_subseq_len = -1);
 
-  // The following methods initialise from a set of subsequences, adding all emissions & bifurcations.
-  // First, a Subseq_coords_set.
-  void initialise_from_subseq_coords (int seqlen, const Subseq_coords_set& subseq_coords, int min_loop_len = 0);
-
   // Next, a Subseq_coords_set *with* another envelope that is used to constrain the connection flags
   // (this is used by stemloc for multiple sequence alignment, to avoid adding new connections when extending alignments)
   void initialise_from_subseq_coords_with_cflag_mask (const Subseq_coords_set& subseq_coords, const Fold_envelope& cflag_mask_env, int min_loop_len = 0);
-
-  // Now, a list of GFF features.
-  void initialise_from_gff_list (const GFF_list& gff_list, const sstring& seqname, int min_loop_len = 0);
-  void to_gff (GFF_list& gff_list, const sstring& seqname) const;
 
   // The following methods can be called post_build, to allow local start transitions into the envelope.
   // By default, make_global() is called by many of the initialise_*() methods, so the outermost subseq is connected.
@@ -353,13 +309,7 @@ public:
   // The following method fully connects an envelope.
   void connect_all (int min_loop_len = 0);
 
-  // The following method removes empty bifurcations from an envelope.
-  void remove_empty_bifurcations();
-
   // The following methods can be used to test envelope correctness in various ways.
-  bool test_consistent() const;  // painfully slow (uses bifurcation pseudovecs inefficiently)
-  bool test_fold_string (const sstring& fold_string) const;
-  bool test_grounded() const;  // tests that every subseq has a path to an empty subseq
   bool test_bifs() const;  // tests consistency of bifurcation co-ordinates
 
   // accessor to check if an envelope is global
@@ -368,12 +318,6 @@ public:
   // Output methods.
   // First a simple string dump, & stream wrapper object.
   void dump (ostream& o) const;
-  struct Dump
-  {
-    const Fold_envelope& env;
-    Dump (const Fold_envelope& env) : env (env) { }
-    friend ostream& operator<< (ostream& o, const Dump& d) { d.env.dump (o); return o; }
-  };
 
   // Now, beautiful ANSI color dotplots.
   static void render_dotplot_from_counts (ostream& out, const Subseq_coords_count& count, const Biosequence& seq,
@@ -408,9 +352,6 @@ protected:
   // connect_subseq() calls all flagged connect_*() methods, plus connect_b()
   void connect_subseq (int subseq_idx, Connection_flag conn = CFLAG_L_R_LR);
 
-  // Methods to *disconnect* a subsequence.
-  void disconnect_b (int outside, int inside_l, int inside_r);
-
   // Method to quickly calculate the index of a sequence in the full envelope
   static int full_subseq_idx (int start, int len) { return len + (start + len) * (start + len + 1) / 2; }
 
@@ -425,14 +366,7 @@ struct Fold_envelope_database : map<sstring,Fold_envelope>
   // shorthand methods
   void load (const char* filename);
   void load (istream& ins);
-  void save (ostream& outs) const;
-  // GFF methods
-  void from_gff (const GFF_list& gff_list);
-  void to_gff (GFF_list& gff_list) const;
-  void from_gff (const char* gff_filename);
-  void to_gff (const char* gff_filename) const;
 };
-
 
 // inline method defs
 
@@ -462,11 +396,5 @@ int Fold_envelope::seqlen() const
 
 int Fold_envelope::subseqs() const
 { return subseq.size(); }
-
-Subseq::Subseq_pointer Subseq::Fold_envelope_base::by_end_begin (int end) const
-{ return subseq.begin() + first_with_end[end]; }
-
-Subseq::Subseq_pointer Subseq::Fold_envelope_base::by_end_end (int end) const
-{ return subseq.begin() + first_after_end[end]; }
 
 #endif /* FOLDENV_INCLUDED */

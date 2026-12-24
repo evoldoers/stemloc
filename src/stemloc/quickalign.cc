@@ -149,18 +149,3 @@ set<int> Quick_align::non_pad_states() const
   states.insert (GapY);
   return states;
 }
-
-Dirichlet_prior Quick_align::default_prior() const
-{
-  const double k = .1;  // pseudocount for all Laplace priors
-  // create the prior, assign idiotically simple pseudocounts to all PGroup's
-  // (not quite Laplace, because k<1; but close)
-  Dirichlet_prior prior (*pscore);
-  prior.assign (mat_pg, Laplace_prior (mat_pg, k));
-  prior.assign (ins_pg, Laplace_prior (ins_pg, k));
-  prior.assign (gap_pg, Laplace_prior (gap_pg, k));
-  prior.assign (gapx_pg, Laplace_prior (gapx_pg, k));
-  for_const_contents (vector<Alphabet_group>, pair_nuc, pn)
-    prior.assign (*pn, Laplace_prior (*pn, k));
-  return prior;
-}

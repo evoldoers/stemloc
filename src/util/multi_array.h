@@ -19,10 +19,6 @@ class multi_array
   typedef Counter counter_type;
   typedef T& reference;
   typedef const T& const_reference;
-  typedef T* pointer;
-
-  typedef ptrdiff_t difference_type;
-  typedef size_t size_type;
 
   typedef typename vector<value_type>::iterator iterator;
 
@@ -33,14 +29,8 @@ class multi_array
   counter_type        _begin;
   counter_type        _end;
 
-  static difference_type _calculate_volume (const key_type& x)
-    { key_type z (x.size()); return counter_type (x,z,x) - counter_type (z,z,x); }
-
  public:
   
-  const key_type& dim() const { return (const key_type&) _dimensions; }
-  int rank() const { return _dimensions.size(); }
-
   reference operator[](const key_type& k) { return _data[counter_type (k, _begin, _end) - _begin]; }
   const_reference operator[](const key_type& k) const { return _data[counter_type (k, _begin, _end) - _begin]; }
 
@@ -62,9 +52,6 @@ class multi_array
   iterator begin() { return _data.begin(); }
   iterator end() { return _data.end(); }
 
-  counter_type counter_begin() const { return _begin; }
-  counter_type counter_end() const { return _end; }
-
   // swap method
   multi_array<T>& swap (multi_array<T>& m)
   {
@@ -80,26 +67,6 @@ class multi_array
 
   multi_array (const multi_array& m) :
     _dimensions(m._dimensions), _data(m._data), _begin(m._begin), _end(m._end) {}
-  
-  multi_array (const key_type& dimensions, const value_type& t) :
-    _dimensions(dimensions), _data(_calculate_volume(dimensions), t),
-    _begin(counter_type::create_begin(dimensions)), _end(counter_type::create_end(dimensions))
-    {}
-  
-  multi_array (const key_type& dimensions) :
-    _dimensions(dimensions), _data(_calculate_volume(dimensions)),
-    _begin(counter_type::create_begin(dimensions)), _end(counter_type::create_end(dimensions))
-    {}
-  
-  multi_array (int rank, int length, const value_type& t) :
-    _dimensions(vector<int>(rank, length)), _data(_calculate_volume(key_type(rank, length)), t),
-    _begin(counter_type::create_begin(vector<int>(rank, length))), _end(counter_type::create_end(vector<int>(rank, length)))
-    {}
-  
-  multi_array (int rank, int length) :
-    _dimensions(vector<int>(rank, length)), _data(_calculate_volume(key_type(rank, length))),
-    _begin(counter_type::create_begin(vector<int>(rank, length))), _end(counter_type::create_end(vector<int>(rank, length)))
-    {}
   
 };
 

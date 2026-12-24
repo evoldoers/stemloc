@@ -48,63 +48,6 @@ class Sequence {
   // Constructor.  Reads the sequence from a FileBuffer.
   /////////////////////////////////////////////////////////////////
 
-  Sequence (FileBuffer &infile, bool stripGaps = false) : isValid (false), header ("~"), data (NULL), length(0), sequenceLabel (0), inputLabel (0) {
-
-    // read until the first non-blank line
-    while (!infile.eof()){
-      infile.GetLine (header);
-      if (header.length() != 0) break;
-    }
-
-    // check to make sure that it is a correct header line
-    if (header[0] == '>'){
-
-      // if so, remove the leading ">"
-      header = header.substr (1);
-
-      // remove any leading or trailing white space in the header comment
-      while (header.length() > 0 && isspace (header[0])) header = header.substr (1);
-      while (header.length() > 0 && isspace (header[header.length() - 1])) header = header.substr(0, header.length() - 1);
-
-      // get ready to read the data[] array; note that data[0] is always '@'
-      char ch;
-      data = new SafeVector<char>; assert (data);
-      data->push_back ('@');
-
-      // get a character from the file
-      while (infile.Get(ch)){
-
-        // if we've reached a new comment line, put the character back and stop
-        if (ch == '>'){ infile.UnGet(); break; }
-
-        // skip whitespace
-        if (isspace (ch)) continue;
-
-        // substitute gap character
-        if (ch == '.') ch = '-';
-	if (stripGaps && ch == '-') continue;
-
-        // check for known characters
-        if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch == '*' || ch == '-')){
-          cerr << "ERROR: Unknown character encountered: " << ch << endl;
-          exit (1);
-        }
-
-        // everything's ok so far, so just store this character.
-        data->push_back(ch);
-        ++length;
-      }
-
-      // sequence must contain data in order to be valid
-      isValid = length > 0;
-      if (!isValid){
-        delete data;
-        data = NULL;
-      }
-    }
-  }
-
-  
   /////////////////////////////////////////////////////////////////
   // Sequence::Sequence()
   //
@@ -188,22 +131,11 @@ class Sequence {
   // Sets the sequence label to i.
   /////////////////////////////////////////////////////////////////
 
-  void SetLabel (int i){
-    assert (isValid);
-    sequenceLabel = i;
-    inputLabel = i;
-  }
-
   /////////////////////////////////////////////////////////////////
   // Sequence::SetSortLabel()
   //
   // Sets the sequence sorting label to i.
   /////////////////////////////////////////////////////////////////
-
-  void SetSortLabel (int i){
-    assert (isValid);
-    sequenceLabel = i;
-  }
 
   /////////////////////////////////////////////////////////////////
   // Sequence::GetLabel()
@@ -258,46 +190,11 @@ class Sequence {
   // ">S###" is printed where ### represents the sequence label.
   /////////////////////////////////////////////////////////////////
 
-  void WriteMFA (ostream &outfile, int numColumns, bool useIndex = false) const {
-    assert (isValid);
-    assert (data);
-    assert (!outfile.fail());
-
-    // print out heading
-    if (useIndex)
-      outfile << ">S" << GetLabel() << endl;
-    else
-      outfile << ">" << header << endl;
-
-    // print out character data
-    int ct = 1;
-    for (; ct <= length; ct++){
-      outfile << (*data)[ct];
-      if (ct % numColumns == 0) outfile << endl;
-    }
-    if ((ct-1) % numColumns != 0) outfile << endl;
-  }
-
   /////////////////////////////////////////////////////////////////
   // Sequence::Clone()
   //
   // Returns a new deep copy of the seqeuence.
   /////////////////////////////////////////////////////////////////
-
-  Sequence *Clone () const {
-    Sequence *ret = new Sequence();
-    assert (ret);
-
-    ret->isValid = isValid;
-    ret->header = header;
-    ret->data = new SafeVector<char>; assert (ret->data);
-    *(ret->data) = *data;
-    ret->length = length;
-    ret->sequenceLabel = sequenceLabel;
-    ret->inputLabel = inputLabel;
-
-    return ret;
-  }
 
   /////////////////////////////////////////////////////////////////
   // Sequence::GetRange()
@@ -305,27 +202,6 @@ class Sequence {
   // Returns a new sequence object consisting of a range of
   // characters from the current seuquence.
   /////////////////////////////////////////////////////////////////
-
-  Sequence *GetRange (int start, int end) const {
-    Sequence *ret = new Sequence();
-    assert (ret);
-
-    assert (start >= 1 && start <= length);
-    assert (end >= 1 && end <= length);
-    assert (start <= end);
-
-    ret->isValid = isValid;
-    ret->header = header;
-    ret->data = new SafeVector<char>; assert (ret->data);
-    ret->data->push_back ('@');
-    for (int i = start; i <= end; i++)
-      ret->data->push_back ((*data)[i]);
-    ret->length = end - start + 1;
-    ret->sequenceLabel = sequenceLabel;
-    ret->inputLabel = inputLabel;
-
-    return ret;
-  }
 
   /////////////////////////////////////////////////////////////////
   // Sequence::AddGaps()
@@ -341,45 +217,11 @@ class Sequence {
   //                    (XXXBBYYYBBYYXX)
   /////////////////////////////////////////////////////////////////
 
-  Sequence *AddGaps (SafeVector<char> *alignment, char id){
-    Sequence *ret = new Sequence();
-    assert (ret);
-
-    ret->isValid = isValid;
-    ret->header = header;
-    ret->data = new SafeVector<char>; assert (ret->data);
-    ret->length = (int) alignment->size();
-    ret->sequenceLabel = sequenceLabel;
-    ret->inputLabel = inputLabel;
-    ret->data->push_back ('@');
-
-    SafeVector<char>::iterator dataIter = data->begin() + 1;
-    for (SafeVector<char>::iterator iter = alignment->begin(); iter != alignment->end(); ++iter){
-      if (*iter == 'B' || *iter == id){
-        ret->data->push_back (*dataIter);
-        ++dataIter;
-      }
-      else
-        ret->data->push_back ('-');
-    }
-
-    return ret;
-  }
-
   /////////////////////////////////////////////////////////////////
   // Sequence::GetString()
   //
   // Returns the sequence as a string with gaps removed.
   /////////////////////////////////////////////////////////////////
-
-  string GetString (){
-    string s = "";
-    for (int i = 1; i <= length; i++){
-      if ((*data)[i] != '-') s += (*data)[i];
-    }
-    return s;
-  }
-
 
   /////////////////////////////////////////////////////////////////
   // Sequence::GetMapping()
@@ -389,29 +231,12 @@ class Sequence {
   // "ATGCC---GT--CA", the method returns {1,2,3,4,5,9,10,13,14}.
   /////////////////////////////////////////////////////////////////
 
-  SafeVector<int> *GetMapping () const {
-    SafeVector<int> *ret = new SafeVector<int>(1, 0);
-    for (int i = 1; i <= length; i++){
-      if ((*data)[i] != '-') ret->push_back (i);
-    }
-    return ret;
-  }
-
   /////////////////////////////////////////////////////////////////
   // Sequence::Highlight()
   //
   // Changes all positions with score >= cutoff to upper case and
   // all positions with score < cutoff to lower case.
   /////////////////////////////////////////////////////////////////
-
-  void Highlight (const SafeVector<float> &scores, const float cutoff){
-    for (int i = 1; i <= length; i++){
-      if (scores[i-1] >= cutoff)
-        (*data)[i] = toupper ((*data)[i]);
-      else
-        (*data)[i] = tolower ((*data)[i]);
-    }
-  }
 };
 
 #endif

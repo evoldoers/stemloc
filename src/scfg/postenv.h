@@ -3,25 +3,12 @@
 
 #include "scfg/paircfgdp.h"
 
-// structure to hold a subset of states from a Pair CFG
-struct Pair_CFG_state_set
-{
-  // data
-  const Pair_CFG_state_typing& typing;
-  set<int> states;
-  // constructor
-  Pair_CFG_state_set (const Pair_CFG_state_typing& typing);
-  // build methods
-  void initialise_full();
-};
-
 // sampled single-sequence fold envelope
 struct Sampled_fold_envelope : public Fold_envelope
 {
   // constructor
   Sampled_fold_envelope();
   // builders
-  void initialise_CYK (const Pair_CYK_matrix& cyk, int min_loop_len = 0);
   Subseq_coords_count initialise_sampled (const Pair_inside_matrix& imx, int n_samples, int min_loop_len = 0);
   Subseq_coords_count initialise_best (const Pair_CYK_KYC_matrix& cyk_kyc, int n_best, int min_loop_len = 0);
 };

@@ -151,16 +151,6 @@ public:
   // accessors
   inline Score& cell (int state, int xsubseq_idx, int ysubseq_idx);
   inline const Score& cell (int state, int xsubseq_idx, int ysubseq_idx) const;
-  inline Score read_cell (int state, int xsubseq_idx, int ysubseq_idx) const;
-  // constructor
-  Pair_CFG_DP_dense_allocator (const Named_profile& npx,
-			       const Named_profile& npy,
-			       const Fold_envelope& xenv,
-			       const Fold_envelope& yenv,
-			       const Pair_envelope& pair_env,
-			       const Pair_CFG_scores& cfg);
-  // builder
-  void alloc();
 };
 
 // DP matrix class
@@ -192,12 +182,6 @@ public:
 		      const Pair_CFG_scores& cfg,
 		      const Pair_envelope& pair_env,
 		      bool local = FALSE);
-
-  // iterators
-  inline Inside_subseq_iterator in_subseq_begin() const;
-  inline Inside_subseq_iterator in_subseq_end() const;
-  inline Outside_subseq_iterator out_subseq_begin() const;
-  inline Outside_subseq_iterator out_subseq_end() const;
 
   // helpers
   inline bool local_start_allowed (const Subseq& xsubseq, const Subseq& ysubseq) const;  // checks local & out_flags
@@ -284,7 +268,6 @@ struct Pair_inside_cell_sorter
   // various amplified traceback methods
   Pair_CFG_local_path traceback_with_coords() const;  // calls Pair_inside_matrix::traceback_from()
   Pair_CFG_parse_tree parse_tree() const;  // calls traceback_with_coords()
-  Pair_CFG_alignment alignment() const;  // calls parse_tree()
 };
 
 // In the Outside matrix, cell(STATE,XSUBSEQ,YSUBSEQ) is the score for all parse sub-trees ending in STATE,
@@ -314,14 +297,6 @@ struct Pair_inside_outside_matrix
   const Pair_CFG_counts&  count;
   const vector<Metaprob>& xmetacount;
   const vector<Metaprob>& ymetacount;
-  // constructors
-  Pair_inside_outside_matrix (const Named_profile& npx,
-			      const Named_profile& npy,
-			      const Fold_envelope& xenv,
-			      const Fold_envelope& yenv,
-			      const Pair_CFG_scores& cfg,
-			      bool local = FALSE,
-			      bool fill_now = TRUE);
 
   Pair_inside_outside_matrix (const Named_profile& npx,
 			      const Named_profile& npy,
@@ -495,27 +470,10 @@ inline Score& Pair_CFG_DP_dense_allocator::cell (int state, int xsubseq_idx, int
 inline const Score& Pair_CFG_DP_dense_allocator::cell (int state, int xsubseq_idx, int ysubseq_idx) const
 { return _cell [state + states * (xsubseq_idx + ysubseq_idx * xsubseqs)]; }
 
-inline Score Pair_CFG_DP_dense_allocator::read_cell (int state, int xsubseq_idx, int ysubseq_idx) const
-{ return _cell [state + states * (xsubseq_idx + ysubseq_idx * xsubseqs)]; }
-
 // Pair_CFG_DP_matrix::Cell_coords constructor
 Pair_CFG_DP_matrix::Cell_coords::Cell_coords (int s, int x, int y)
   : state (s), xsubseq (x), ysubseq (y)
 { }
-
-// Pair_CFG_DP_matrix methods
-// iterators
-inline Inside_subseq_iterator Pair_CFG_DP_matrix::in_subseq_begin() const
-{ Inside_subseq_iterator iter (xenv, yenv, pair_env, 0, -1); return ++iter; }
-
-inline Inside_subseq_iterator Pair_CFG_DP_matrix::in_subseq_end() const
-{ return Inside_subseq_iterator (xenv, yenv, pair_env, xsubseqs, 0); }
-
-inline Outside_subseq_iterator Pair_CFG_DP_matrix::out_subseq_begin() const
-{ Outside_subseq_iterator iter (xenv, yenv, pair_env, xsubseqs, 0); return ++iter; }
-
-inline Outside_subseq_iterator Pair_CFG_DP_matrix::out_subseq_end() const
-{ return Outside_subseq_iterator (xenv, yenv, pair_env, 0, -1); }
 
 // method to check if co-ords are in the pair envelope
 inline bool Pair_CFG_DP_matrix::local_start_allowed (const Subseq& xsubseq, const Subseq& ysubseq) const

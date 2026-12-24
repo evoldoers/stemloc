@@ -67,8 +67,6 @@ public:
   sstring (const char* x) : string_with_streambuf(x), ostream(&sbuf) {}
   sstring (const char* x, size_type n) : string_with_streambuf(x,n), ostream(&sbuf) {}
 
-  void read_entire_file (const char* filename);
-
   iterator end() { return ((basic_string<char>*) this) -> end(); }
   const_iterator end() const { return ((const basic_string<char>*) this) -> end(); }
 
@@ -102,8 +100,6 @@ public:
   double to_double() const;
 
   // strict versions of to_int() and to_double(), that do checking
-  int to_int_strict (const char* err_prefix = "Not an integer constant") const;
-  int to_nonneg_int_strict (const char* err_prefix = "Not a non-negative integer constant") const;
   double to_double_strict (const char* err_prefix = "Not a numeric constant") const;
   double to_nonneg_double_strict (const char* err_prefix = "Not a non-negative numeric constant") const;
 
@@ -113,11 +109,6 @@ public:
 // char_string converts non-printable chars into octal
 class char_string : public sstring
 {
-private:
-  void add_char (char c);
-public:
-  char_string (char c);     
-  char_string (const char* s);
 };
 
 #endif

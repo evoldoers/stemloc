@@ -10,7 +10,6 @@
 struct Multigroup : vector<PGroup>
 {
   Multigroup() : vector<PGroup>() { }
-  Multigroup (PGroup g) : vector<PGroup>() { push_back(g); }
   Multigroup (const vector<PGroup>& v) : vector<PGroup> (v) { }
 
   Multigroup& operator*= (PGroup g)     { push_back(g); return *this; }
@@ -69,21 +68,7 @@ struct Dirichlet_mixture
 // The pseudocount for PVar V in a PGroup of size G (with 0<=V<G) is k*pow(krange,V/(G-1))
 struct Laplace_prior : Dirichlet_mixture
 {
-  Laplace_prior (const Multigroup& multigroup, double k = 1., double krange = 1.);
   Laplace_prior (const PGroup& pgroup, double k = 1., double krange = 1.);
-};
-
-// Alphabet prior, for a Multigroup consisting of a single Alphabet_group
-struct Alphabet_prior : Dirichlet_mixture
-{
-  const Alphabet& alphabet;
-  Alphabet_prior (const Alphabet& alphabet, int components);
-};
-
-// Kimmen Sjolander's 9-component protein priors
-struct Sjolander_prior : Alphabet_prior
-{
-  Sjolander_prior (const Alphabet& alphabet = Protein_alphabet);
 };
 
 struct Dirichlet_assignment
@@ -101,7 +86,6 @@ struct Dirichlet_assignment
   // constructors
 
   Dirichlet_assignment() : mixture(0,0), pgroups() { }
-  Dirichlet_assignment (const Dirichlet_mixture& mixture);
   Dirichlet_assignment (const Dirichlet_mixture& mixture, const vector<PGroup>& pgroups);
   Dirichlet_assignment (const Dirichlet_assignment& a) : mixture (a.mixture), pgroups (a.pgroups) { }
   
@@ -144,8 +128,6 @@ struct Dirichlet_prior
   void assign_Laplace (const PGroup& pgroup, const double laplace_pseudocount = 1., const double pseudocount_range_ratio = 1.);
   void assign_Laplace (PScores& pscores, const double laplace_pseudocount = 1., const double pseudocount_range_ratio = 1.);  // calls assign_Laplace for each PGroup
   void assign_Laplace (PScores& pscores, set<int>& mutable_pgroups, const double laplace_pseudocount = 1., const double pseudocount_range_ratio = 1.);  // calls assign_Laplace for each PGroup in mutable_pgroups
-
-  void add (const Dirichlet_prior& prior);
 
   // application
   void optimise (const PCounts& pcounts);

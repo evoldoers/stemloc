@@ -24,8 +24,6 @@ struct PVar
   bool operator< (const PVar& pv) const
   { return group_idx < pv.group_idx ? 1 : (group_idx == pv.group_idx ? (var_idx < pv.var_idx) : 0); }
 
-  bool is_null() const { return group_idx < 0; }
-
   // show method maps:
   //   group_idx --> 'a', 'b', 'c' ... 'aa', 'ab' etc
   //   var_idx --> '[0]', '[1]' etc
@@ -57,8 +55,6 @@ struct PGroup
 
   bool operator< (const PGroup& pg) const
   { return group_idx < pg.group_idx ? 1 : (group_idx == pg.group_idx ? (group_size < pg.group_size) : 0); }
-
-  bool is_null() const { return group_idx < 0; }
 };
 
 // Boolean_group is a subclass of PGroup for groups of size 2
@@ -115,7 +111,6 @@ struct Alphabet_group : PGroup
   { }
 
   // alphabet accessors
-  bool has_alphabet() const { return _alphabet != 0; }
   const Alphabet& alphabet() const { return *_alphabet; }
 
   // operator[int] accessor, so that operator[char] doesn't override superclass method (why the f**k does this happen? goddamn C++)
@@ -247,13 +242,6 @@ public:
   // accessors
   int groups() const { return group.size(); }
   int group_size (int group_idx) const { return group[group_idx].size(); }
-  int total_pvars() const
-  {
-    int tot = 0;
-    for (int g = 0; g < groups(); ++g)
-      tot += group_size (g);
-    return tot;
-  }
 
   void delete_group (int group_idx)
   {
@@ -309,14 +297,6 @@ public:
       if (group[g].size() != s.group[g].size()) return 0;
     return 1;
   }
-
-  // dimension equality assertion
-  template<class S>
-  void     assert_same_dimensions (const PVar_container<S>& s) const
-  {
-    if (!same_dimensions(s))
-      THROW Standard_exception ("Attempt to use parameter spaces of mismatched size");
-  }
 };
 
 // PScope is a virtual class for allocating PGroups & finding dimensions of a PGroup space
@@ -339,7 +319,6 @@ struct PScope
   virtual Alphabet_group new_alphabet_group (const Alphabet& a, const char* name = 0, bool bigend = true) = 0;
   virtual Alphabet_group new_alphabet_group (const Alphabet& a, int word_len, const char* name = 0, bool bigend = true) = 0;
   virtual Alphabet_group new_alphabet_group (int alphabet_size, int word_len, const char* name = 0, bool bigend = true) = 0;
-  virtual Alphabet_group new_alphabet_group (const vector<sstring>& alphabet_tokens, int word_len, const char* name = 0, bool bigend = true) = 0;
 
   // virtual destructor
   virtual ~PScope() { }
@@ -365,18 +344,12 @@ public:
   Alphabet_group new_alphabet_group (const Alphabet& a, const char* name = 0, bool bigend = true);
   Alphabet_group new_alphabet_group (const Alphabet& a, int word_len, const char* name = 0, bool bigend = true);
   Alphabet_group new_alphabet_group (int alphabet_size, int word_len, const char* name = 0, bool bigend = true);
-  Alphabet_group new_alphabet_group (const vector<sstring>& alphabet_tokens, int word_len, const char* name = 0, bool bigend = true);
 
   // helper methods
-  void normalise();
   void set_null_model (const Sequence_database& seq_db, const Alphabet_group& null_emit, const Boolean_group& null_extend);
 
   // debugging output method
   void show (ostream&o) const { PVar_container<FScore>::show(o,"scores"); }
-  
-  // crude I/O
-  void write (ostream& out) const;
-  void read (istream& in);  // dies if dimensions don't match input
 };
 
 // PCounts class
@@ -398,26 +371,10 @@ public:
   void restructure (const PScores& var_scores);
   virtual void clear();
 
-  // helpers
-  void optimise_group (int group_idx, PScores& scores) const;    // uses these counts to optimise scores for the specified parameter group
-  void optimise (PScores& scores, const set<int>& mutable_groups) const;    // uses these counts to optimise scores for the specified set of parameter groups
-  void optimise (PScores& scores) const;    // uses these counts to optimise scores for all parameter groups
-
-  void randomize (PScores& scores, const set<int>& pgroups_to_randomize);
-  Loge log_prior (const PScores& scores, const set<int>& pgroups_to_include);
-
-  PCounts& operator+= (const PCounts& counts);
-
   // output
   void show (ostream&o) const;
 
 private:
-  // private builders
-  void new_group (unsigned int size, const char* name, const char* suffix)
-  {
-    _new_group_index (size, 0., name, suffix);
-    wait.push_back (0.);
-  }
 
   void new_group (unsigned int size, const char* name, const vector<sstring>& suffix)
   {
@@ -431,7 +388,6 @@ class PCounts_like : public PCounts
 {
 public:
   Loge log_likelihood;
-  PCounts_like (const PScores& var_scores) : PCounts (var_scores), log_likelihood (0.0) { }
   void clear();
 };
 

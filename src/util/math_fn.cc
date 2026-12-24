@@ -1,25 +1,5 @@
 #include "util/math_fn.h"
 
-double Math_fn::normal_density(double x, double mean, double sigma)
-{
-  return pow( ( 2*Pi *  pow(sigma, 2)), .5)*  exp( -pow(( x - mean),2) / 2*pow(sigma, 2));
-}
-
-double Math_fn::gamma_density(double x, double location, double shape)
-{
-  return pow(x,shape-1) * exp(-x/location) / ( pow(location, shape) * exp(log_gamma(shape)));
-}
-double Math_fn::beta_density(double x, double a, double b)
-{
-  return pow(x,(a-1)) * pow((1-x),(b-1)) / beta(a,b); 
-}
-
-double Math_fn::beta(double a, double b)
-{
-  return exp(log_gamma(a)) * exp(log_gamma(b)) / ( exp(log_gamma(a+b))); 
-}
-
-
 // Much of this code is shamelessly ripped off from HMMER
 
 /* Function: log_gamma()
@@ -71,19 +51,12 @@ double Math_fn::log_gamma(double x)
   return (double) value;
 }
 
-
 /* Function: factorial()
  * 
  * Purpose:  Calculate the factorial of an integer
  *           
  * Return:   x!
  */          
-unsigned int Math_fn::factorial (unsigned int x)
-{
-  unsigned int f = 1;
-  while (x > 0) f *= x--;
-  return f;
-}
 
 /* Function: log_factorial()
  * 
@@ -91,12 +64,6 @@ unsigned int Math_fn::factorial (unsigned int x)
  *           
  * Return:   log (x!)
  */          
-double Math_fn::log_factorial (unsigned int x)
-{
-  double logf = 0;
-  while (x > 1) logf += log ((double) (x--));
-  return logf;
-}
 
 /* Function: nCk()
  * 
@@ -104,11 +71,6 @@ double Math_fn::log_factorial (unsigned int x)
  *           
  * Return:   n!/(k!(n-k)!)
  */          
-unsigned int Math_fn::nCk (unsigned int n, unsigned int k)
-{
-  if (k > n) return 0;
-  return factorial(n) / (factorial(k) * factorial(n-k));
-}
 
 /* Function: log_dirichlet()
  * 
@@ -118,24 +80,6 @@ unsigned int Math_fn::nCk (unsigned int n, unsigned int k)
  *           
  * Return:   log P(p | alpha)
  */          
-double Math_fn::log_dirichlet (const vector<double>& p, const vector<double>& alpha)
-{
-  double sum;		        /* for log_gamma(|alpha|) in Z  */
-  double logp;			/* RETURN: log P(p|alpha)       */
-  int x;
-
-  sum = logp = 0.0;
-  for (x = 0; x < (int) p.size(); x++)
-    if (p[x] > 0.0)		/* any param that is == 0.0 doesn't exist */
-      {
-	logp += (alpha[x]-1.0) * log(p[x]);
-	logp -= log_gamma(alpha[x]);
-	sum  += alpha[x];
-      }
-  logp += log_gamma (sum);
-  return logp;
-}
-
 
 /* Function: log_dirichlet_normaliser()
  * 
@@ -161,8 +105,3 @@ double Math_fn::log_dirichlet_normaliser (const vector<double>& alpha)
 }
 
 // p_extend(len) calculates a loop probability from a waiting time
-
-double Math_fn::p_extend (double mean_extend_len)
-{
-  return 1.0 - 1.0 / (1.0 + mean_extend_len);
-}

@@ -7,20 +7,6 @@ Stockholm::Stockholm (int rows, int cols) : Alignment()
   reset (rows, cols);
 }
 
-Stockholm* Stockholm::deep_copy (const Stockholm& stock, Sequence_database& seqdb)
-{
-  Stockholm* new_stock = new Stockholm (stock);
-  for (unsigned int r = 0; r < stock.np.size(); ++r)
-    if (stock.np[r]) {
-      Named_profile np (*stock.np[r]);
-      seqdb.push_back (np);
-      new_stock->np[r] = &seqdb.back();
-      if (new_stock->prof.size() >= r)
-	new_stock->prof[r] = &seqdb.back().prof_sc;
-    }
-  return new_stock;
-}
-
 void Stockholm::reset (int rows, int cols)
 {
   Alignment::reset (rows, cols);
@@ -354,29 +340,6 @@ void Stockholm::write_Stockholm_body (ostream& out, const Output_mask& out_mask,
   restore_flags (out);
 }
 
-sstring Stockholm::get_row_as_string (int row)
-{
-  sstring s;
-  if (path.count_steps_in_row (row))
-    {
-      int pos = 0;
-      for (int col = 0; col < columns(); ++col)
-	{
-	  const char c =
-	    path (row, col)
-	    ? (np[row]
-	       ? np[row]->seq[pos++]  // pos gets incremented here
-	       : Default_alignment_wildcard_char)
-	    : gap_char();
-	  s << c;
-	}
-    }
-  else
-    for (int col = 0; col < columns(); ++col)
-      s << gap_char();
-  return s;
-}
-
 void Stockholm::write_Stockholm_header (ostream& out)
 {
     out << Stockholm_header;
@@ -393,15 +356,6 @@ void Stockholm::set_np (int row, const Named_profile& row_np)
   prof[row] = &row_np.prof_sc;
   row_name[row] = row_np.name;
   update_row_index();
-}
-
-void Stockholm::discard_wild_sequences (const Alphabet& alphabet)
-{
-  const vector<const Score_profile*> old_prof (prof);
-  Alignment::discard_wild_sequences (alphabet);
-  for (int r = 0; r < rows(); ++r)
-    if (old_prof[r] && !prof[r])
-      np[r] = NULL;
 }
 
 int Stockholm::add_row()
@@ -430,15 +384,6 @@ sstring Stockholm::get_gf_annot (const sstring& tag) const
   return s;
 }
 
-sstring Stockholm::get_gc_annot (const sstring& tag) const
-{
-  sstring s;
-  const Annotation::const_iterator gc_iter = gc_annot.find (tag);
-  if (gc_iter != gc_annot.end())
-    s = gc_iter->second;
-  return s;
-}
-
 sstring Stockholm::get_gr_annot (const sstring& seqname, const sstring& tag) const
 {
   sstring s;
@@ -452,58 +397,10 @@ sstring Stockholm::get_gr_annot (const sstring& seqname, const sstring& tag) con
   return s;
 }
 
-sstring Stockholm::get_gs_annot (const sstring& seqname, const sstring& tag) const
-{
-  sstring s;
-  const Row_annotation::const_iterator gs_iter = gs_annot.find (seqname);
-  if (gs_iter != gs_annot.end())
-    {
-      const Annotation::const_iterator row_iter = gs_iter->second.find (tag);
-      if (row_iter != gs_iter->second.end())
-	s = row_iter->second;
-    }
-  return s;
-}
-
-void Stockholm::clear_annot()
-{
-  clear_gf_annot();
-  gc_annot.clear();
-  gs_annot.clear();
-  gr_annot.clear();
-}
-
-void Stockholm::clear_gf_annot()
-{
-  gf_annot.clear();
-  gf_index.clear();
-}
-
-void Stockholm::clear_gf_annot (const sstring& tag)
-{
-  vector<Tag_value> new_gf_annot;
-  Tag_index_map new_gf_index;
-  for (int old_idx = 0; old_idx < (int) gf_annot.size(); ++old_idx)
-    if (gf_annot[old_idx].first != tag)
-      {
-	new_gf_index[gf_annot[old_idx].first].insert (new_gf_annot.size());
-	new_gf_annot.push_back (gf_annot[old_idx]);
-      }
-  swap (gf_annot, new_gf_annot);
-  swap (gf_index, new_gf_index);
-}
-
 void Stockholm::add_gf_annot (const sstring& tag, const sstring& val)
 {
   gf_annot.push_back (Tag_value (tag, val));
   gf_index[tag].insert ((int) gf_annot.size() - 1);
-}
-
-void Stockholm::add_multiline_gf_annot (const sstring& tag, const sstring& multiline_val)
-{
-  const vector<sstring> vals = multiline_val.split("\n");
-  for_const_contents (vector<sstring>, vals, val)
-    add_gf_annot (tag, *val);
 }
 
 void Stockholm::set_gc_annot (const sstring& tag, const sstring& val)
@@ -511,60 +408,9 @@ void Stockholm::set_gc_annot (const sstring& tag, const sstring& val)
   gc_annot[tag] = val;
 }
 
-void Stockholm::set_gs_annot (const sstring& seqname, const sstring& tag, const sstring& val)
-{
-  gs_annot[seqname][tag] = val;
-}
-
 void Stockholm::set_gr_annot (const sstring& seqname, const sstring& tag, const sstring& val)
 {
   gr_annot[seqname][tag] = val;
-}
-
-void Stockholm::erase_empty_columns()
-{
-  assert_flush();
-
-  int ncol = 0;
-  for (int col = 0; col < columns(); col++)
-    if (!path.column_is_empty (col))
-      {
-	if (ncol != col)
-	  {
-	    for (int row = 0; row < rows(); row++)
-	      path.row(row)[ncol] = path.row(row)[col];
-	    for_contents (Annotation, gc_annot, gc)
-	      gc->second[ncol] = gc->second[col];
-	    for_contents (Row_annotation, gr_annot, gr)
-	      for_contents (Annotation, gr->second, gr_row)
-	      gr_row->second[ncol] = gr_row->second[col];
-	  }
-	++ncol;
-      }
-
-  const int cols_to_erase = columns() - ncol;
-  path.erase_columns (ncol, cols_to_erase);
-  for_contents (Annotation, gc_annot, gc)
-    gc->second.erase (ncol, cols_to_erase);
-  for_contents (Row_annotation, gr_annot, gr)
-    for_contents (Annotation, gr->second, gr_row)
-    gr_row->second.erase (ncol, cols_to_erase);
-}
-
-void Stockholm::assert_flush() const
-{
-  const int cols = columns();
-  for (int row = 0; row < rows(); row++)
-    if ((int) path.row(row).size() != cols)
-      THROWEXPR ("Row #" << row << " has " << (int) path.row(row).size() << " columns; expected " << cols);
-  for_const_contents (Annotation, gc_annot, gc)
-    if ((int) gc->second.size() != cols)
-      THROWEXPR ("Annotation '" << gc->first << "' has " << (int) gc->second.size() << " columns; expected " << cols);
-  for_const_contents (Row_annotation, gr_annot, gr)
-    for_const_contents (Annotation, gr->second, gr_row)
-    if ((int) gr_row->second.size() != cols)
-      THROWEXPR ("Annotation '" << gr_row->first << "' for sequence '" << gr->first
-		 << "' has " << (int) gr_row->second.size() << " columns; expected " << cols);
 }
 
 double Stockholm::get_alignment_weight() const
@@ -770,40 +616,6 @@ void Stockholm::make_consensus_fold()
   gc_annot[StockholmConsensus (Stockholm_secondary_structure_tag)] = cons;
 }
 
-void Stockholm::add_gff (const GFF& gff)
-{
-  const sstring gff_tag (Stockholm_GFF_tag);
-  sstring gff_val;
-  gff_val << gff;
-  gff_val.chomp();
-  add_gf_annot (gff_tag, gff_val);
-}
-
-void Stockholm::add_gff (const GFF_list& gff_list)
-{
-  for_const_contents (GFF_list, gff_list, gff)
-    add_gff (*gff);
-}
-
-sstring Stockholm::get_ID() const
-{
-  return get_gf_annot (sstring (Stockholm_identifier_tag));
-}
-
-sstring Stockholm::get_AC() const
-{
-  return get_gf_annot (sstring (Stockholm_accession_tag));
-}
-
-sstring Stockholm::get_name() const
-{
-  sstring name;
-  name = get_ID();
-  if (!name.size())
-    name = get_AC();
-  return name;
-}
-
 Stockade::Stockade (int rows, int cols)
   : align (rows, cols)
 {
@@ -817,19 +629,6 @@ Stockade::Stockade (const Stockade& s)
   : align(), np()
 {
   *this = s;
-}
-
-Stockade::Stockade (const Stockholm& s)
-  : align (s)
-{
-  Named_profile tmp_np;
-  np = vector<Named_profile> (s.rows(), tmp_np);
-  for (int i = 0; i < s.rows(); ++i)
-    {
-      np[i] = Named_profile (*s.np[i]);
-      align.np[i] = &np[i];
-      align.prof[i] = s.prof[i] ? &np[i].prof_sc : NULL;
-    }
 }
 
 Stockade& Stockade::operator= (const Stockade& s)
@@ -875,12 +674,6 @@ void Stockholm_database::read (istream& in, Sequence_database& seq_db, int max_l
     }
   update_index();
   CTAG(5,STOCKHOLM) << "Read " << n_align << " alignments\n";
-}
-
-void Stockholm_database::write (ostream& out) const
-{
-  for_const_contents (list<Stockholm>, align, a)
-    a->write_Stockholm (out);
 }
 
 bool Stockholm_database::read_Stockholm_or_FASTA (istream& in, Sequence_database& seq_db)
@@ -943,17 +736,4 @@ void Stockholm_database::propagate_consensus_folds (bool override_row_folds)
 {
   for_contents (list<Stockholm>, align, stock)
     stock->propagate_consensus_fold (override_row_folds);
-}
-
-void Stockholm_database::add (const Stockholm& stock)
-{
-  align.push_back (stock);
-  update_index();
-}
-
-void Stockholm_database::add (const Stockholm_database& stock_db)
-{
-  for_const_contents (list<Stockholm>, stock_db.align, stock)
-    align.push_back (*stock);
-  update_index();
 }

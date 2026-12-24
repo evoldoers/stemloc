@@ -84,20 +84,8 @@ sstring& sstring::getline (istream& is, size_type max_size)
 }
 
 Regexp int_regexp ("^\\-?[0-9]+$");
-int sstring::to_int_strict (const char* err_prefix) const
-{
-  if (!int_regexp.Match (c_str()))
-    THROWEXPR (err_prefix << ": " << *this);
-  return to_int();
-}
 
 Regexp nonneg_int_regexp ("^[0-9]+$");
-int sstring::to_nonneg_int_strict (const char* err_prefix) const
-{
-  if (!nonneg_int_regexp.Match (c_str()))
-    THROWEXPR (err_prefix << ": " << *this);
-  return to_int();
-}
 
 Regexp double_regexp ("^\\-?([0-9]*\\.)?[0-9]+([eE][\\+\\-]?[0-9]+)?$");
 Regexp rational_regexp ("^(\\-?[0-9]+)/([0-9]+)$");
@@ -130,35 +118,4 @@ sstring sstring::substr (int start, int len) const
   const int real_end = minmax (start + len, real_start, (int) size());
   sstring sub (begin() + real_start, begin() + real_end);
   return sub;
-}
-
-char_string::char_string (char c) : sstring()
-{
-  add_char(c);
-}
-
-
-char_string::char_string (const char* s) : sstring()
-{
-  reserve (strlen (s));
-  for (; *s != '\0'; ++s) add_char(*s);
-}
-
-void char_string::add_char (char c)
-{
-  if (isprint(c))
-    *this << c;
-  else
-    {
-      char cstr[12];
-      sprintf (cstr, "\\%.3o", c);
-      *this << cstr;
-    }
-}
-
-void sstring::read_entire_file (const char* filename)
-{
-  ifstream sstring_stream (filename);
-  if (!sstring_stream) THROWEXPR ("File '" << filename << "' not found");
-  std::copy (istream_iterator<char> (sstring_stream), istream_iterator<char>(), back_inserter (*this));
 }

@@ -165,7 +165,6 @@ enum {
 // Using two bytes for the "next" pointer is vast overkill for most things,
 // but allows patterns to get big without disasters.
 
-
 enum
 {
 	REGERR_SENTINEL_VALUE = 0,
@@ -233,8 +232,6 @@ protected:
 public:
 	CRegErrorHandler() { }
 	CRegErrorHandler( const CRegErrorHandler & reh ) : m_szError( reh.m_szError ) {}
-
-	const sstring & GetErrorString() const;
 };
 
 void CRegErrorHandler::regerror( const char* s ) const
@@ -246,11 +243,6 @@ void CRegErrorHandler::regerror( const char* s ) const
 void CRegErrorHandler::regerror( int id ) const
 {
 	regerror( FindErr( id ) );
-}
-
-const sstring & CRegErrorHandler::GetErrorString() const
-{
-	return m_szError;
 }
 
 void CRegErrorHandler::ClearErrorString() const
@@ -328,9 +320,6 @@ public:
 	
 	bool regcomp( const char* exp );
 	bool regexec( char* str );
-	bool Status() const { return status; }
-
-	sstring GetReplaceString( const char* sReplaceExp ) const;
 
 	regexp_internal * getCopy();
 
@@ -556,7 +545,6 @@ regexp_internal::~regexp_internal()
 {
 	delete [] program;
 }
-
 
 // regcomp - compile a regular expression into internal code
 //
@@ -1530,33 +1518,12 @@ bool Regexp::Match( const char * s )
 	return ret;
 }
 
-sstring Regexp::GetReplaceString( char* source ) const
-{
-	ClearErrorString();
-	if ( rc )
-		return rc->GetReplaceString( source );
-	else
-		m_szError = CRegErrorHandler::FindErr( REGERR_NO_REGEXP );
-	return "";
-}
-
 int Regexp::SubStrings() const
 {
 	ClearErrorString();
 	int ret = -1;
 	if ( rc )
 		ret = rc->numSubs;
-	else
-		m_szError = CRegErrorHandler::FindErr( REGERR_NO_REGEXP );
-	return ret;
-}
-
-int Regexp::SubStart( unsigned int i ) const
-{
-	ClearErrorString();
-	int ret = -1;
-	if ( rc )
-		ret = rc->startp[safeIndex(i)] - str;
 	else
 		m_szError = CRegErrorHandler::FindErr( REGERR_NO_REGEXP );
 	return ret;
@@ -1574,11 +1541,6 @@ int Regexp::SubLength( unsigned int i ) const
 	else
 		m_szError = CRegErrorHandler::FindErr( REGERR_NO_REGEXP );
 	return ret;
-}
-
-bool Regexp::CompiledOK() const
-{
-	return rc ? rc->Status() : false;
 }
 
 #ifdef _RE_DEBUG
@@ -1639,106 +1601,9 @@ void regexp_internal::ignoreCase( const char * in, char * out )
 	*out = 0;
 }
 
-// GetReplaceString	- Converts a replace expression to a string
-//					- perform substitutions after a regexp match
-// Returns			- The resultant string
-sstring regexp_internal::GetReplaceString( const char* sReplaceExp ) const
-{
-	sstring szEmpty;
-
-	char *src = (char *)sReplaceExp;
-	char *buf = 0;
-	char c;
-	int no;
-	size_t len;
-
-	if( sReplaceExp == NULL )
-	{
-		regerror( REGERR_NULL_TO_REGSUB  );
-		return szEmpty;
-	}
-	if ( *program != MAGIC)
-	{
-		regerror( REGERR_DAMAGED_REGEXP_REGSUB );
-		return szEmpty;
-	}
-
-	// First compute the length of the string
-	int replacelen = 0;
-	while ((c = *src++) != '\0') 
-	{
-		if (c == '&')
-			no = 0;
-		else if (c == '\\' && isdigit(*src))
-			no = *src++ - '0';
-		else
-			no = -1;
-
-		if (no < 0) 
-		{	
-			// Ordinary character. 
-			if (c == '\\' && (*src == '\\' || *src == '&'))
-				c = *src++;
-			replacelen++;
-		} 
-		else if (startp[no] != NULL && endp[no] != NULL &&
-					endp[no] > startp[no]) 
-		{
-			// Get tagged expression
-			len = endp[no] - startp[no];
-			replacelen += len;
-		}
-	}
-
-	sstring szReplace (replacelen, '\0');
-
-	// Now we can create the string
-	src = (char *)sReplaceExp;
-	while ((c = *src++) != '\0') 
-	{
-		if (c == '&')
-			no = 0;
-		else if (c == '\\' && isdigit(*src))
-			no = *src++ - '0';
-		else
-			no = -1;
-
-		if (no < 0) 
-		{	
-			// Ordinary character. 
-			if (c == '\\' && (*src == '\\' || *src == '&'))
-				c = *src++;
-			szReplace.push_back(c);
-		} 
-		else if (startp[no] != NULL && endp[no] != NULL &&
-					endp[no] > startp[no]) 
-		{
-			// Get tagged expression
-			len = endp[no] - startp[no];
-			strncpy(buf, startp[no], len);
-			buf += len;
-			if (len != 0 && *(buf-1) == '\0')
-			{	/* strncpy hit NUL. */
-				regerror( REGERR_DAMAGED_MATCH_STRING );
-				return szEmpty;
-			}
-		}
-	}
-
-	return szReplace;
-}
-
-sstring Regexp::GetErrorString() const
-{
-	// make sure that if status == 0 that we have an error string
-	assert( ( ! CompiledOK() ) ? ( rc ? rc->GetErrorString() : m_szError).size() != 0 : 1 );
-	return rc ? rc->GetErrorString() : m_szError ;
-}
-
 void Regexp::ClearErrorString() const
 {
 	if ( rc )
 		rc->ClearErrorString();
 	m_szError.clear();
 }
-

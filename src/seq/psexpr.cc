@@ -18,155 +18,10 @@ int PFunc_builder::SymIndex::operator() (const sstring& key, const SExpr& contai
   return iter->second;
 }
 
-void PFunc_builder::alphabet2stream (ostream& out, const Alphabet& alph)
-{
-  // print alphabet
-  out << ";; Alphabet " << alph.name << "\n;;\n";
-  out << '(' << PK_ALPHABET << '\n';
-  out << " (" << PK_NAME << ' ' << SExpr_atom(alph.name) << ")\n";
-  out << " (" << PK_ALPHABET_TOKEN << " (";
-  for (int i = 0; i < alph.size(); ++i)
-    {
-      if (i > 0)
-	out << ' ';
-      out << alph.int2token (i);
-    }
-  out << "))\n";
-  if (alph.has_complement())
-    {
-      out << " (" << PK_ALPHABET_COMPLEMENT << " (";
-      for (int i = 0; i < alph.size(); ++i)
-	{
-	  if (i > 0)
-	    out << ' ';
-	  out << alph.int2token (alph.complement (i));
-	}
-      out << "))\n";
-    }
-  const sstring deg (alph.degenerate_chars());
-  const char wildcard_char = alph.score2char (alph.flat_score_map (0));
-  for (int i = 0; i < (int) deg.size(); ++i)
-    if (deg[i] != wildcard_char)
-      {
-	// assume all degenerate possibilities are equiprobable
-	out << " (" << PK_ALPHABET_EXTEND << " (" << PK_TO << ' ' << deg[i] << ')';
-	const Symbol_weight_map& swm = alph.char2weight (deg[i]);
-	for_const_contents (Symbol_weight_map, swm, sw)
-	  out << " (" << PK_FROM << ' ' << alph.int2token (sw->first) << ')';
-	out << ")\n";
-      }
-  if (deg.size())
-    out << " (" << PK_ALPHABET_WILDCARD << ' ' << wildcard_char << ")\n";
-  out << ")  ;; end alphabet " << alph.name << "\n\n";
-}
-
-
-void PFunc_builder::init_alphabet (Alphabet& alph, SExpr& sexpr, bool allow_multi_char_tokens)
-{
-  sstring name, token;
-
-  if (sexpr.find (PK_NAME))
-    name = sexpr (PK_NAME).get_atom();
-
-  SExpr& token_sexpr = sexpr (PK_ALPHABET_TOKEN);
-  if (allow_multi_char_tokens) {
-    const vector<sstring> toks = token_sexpr.atoms_to_strings();
-
-    alph.reset (name.c_str(), toks.size());
-    alph.init_tokens (toks);
-
-  } else {
-    token = token_list_to_string (token_sexpr);
-    for_const_contents (sstring, token, c)
-      if (Alignment::is_gap_char(*c))
-	CLOGERR << "Warning: alphabet character '" << *c << "' is also a gap character and will be treated as a gap!\n";
-
-    alph.reset (name.c_str(), token.size());
-    alph.init_chars (token.c_str(), "");
-  }
-
-  if (sexpr.find (PK_ALPHABET_COMPLEMENT))
-    {
-      if (allow_multi_char_tokens)
-	THROWEXPR ("You cannot use complemented alphabets with multi-character tokens");
-
-      const vector<sstring> dummy_class_label (1, sstring());
-      const sstring comp = token_list_to_string (sexpr (PK_ALPHABET_COMPLEMENT), alph, dummy_class_label);
-
-      alph.reset (name.c_str(), token.size());
-      alph.init_chars (token.c_str(), comp.c_str());
-    }
-
-  typedef map<char,sstring> DegCharMap;
-  sstring deg;
-  DegCharMap deg2char;
-
-  bool got_wildcard = false;
-  char wildcard = '*';
-  if (sexpr.find (PK_ALPHABET_WILDCARD))
-    {
-      if (allow_multi_char_tokens)
-	THROWEXPR ("You cannot use wildcarded alphabets with multi-character tokens");
-
-      const sstring& tok = sexpr(PK_ALPHABET_WILDCARD).get_atom();
-      assert_valid_token (tok, sexpr);
-      deg.push_back (tok[0]);
-      wildcard = tok[0];
-    }
-
-  vector<SExpr*> extend_sexpr = sexpr.find_all (PK_ALPHABET_EXTEND, 1);
-  if (allow_multi_char_tokens && extend_sexpr.size() > 0)
-    THROWEXPR ("You cannot use degenerate alphabets with multi-character tokens");
-  for_const_contents (vector<SExpr*>, extend_sexpr, ex)
-    {
-      const sstring& to_char = (**ex) (PK_TO).get_atom();
-      assert_valid_token (to_char, sexpr);
-
-      vector<SExpr*> from_sexpr = (**ex).find_all (PK_FROM, 1);
-      sstring from_chars;
-      for_const_contents (vector<SExpr*>, from_sexpr, f)
-	{
-	  const sstring& from_char = (**f).value().get_atom();
-	  assert_valid_token (from_char, alph, sexpr);
-	  from_chars.push_back (from_char[0]);
-	}
-
-      deg.push_back (to_char[0]);
-      deg2char[to_char[0]] = from_chars;
-    }
-  if (deg.size())
-    {
-      alph.init_degen_chars (deg.c_str());
-      if (got_wildcard)
-	alph.set_wildcard (wildcard);
-      for_const_contents (DegCharMap, deg2char, dc)
-	alph.set_degen_char (dc->first, dc->second.c_str());
-      alph.init_degen_complement();
-    }
-}
-
-int PFunc_builder::get_state_class (const sstring& atom, const vector<sstring>& class_alph)
-{
-  int c;
-  for (c = 0; c < (int) class_alph.size(); ++c)
-    if (class_alph[c] == atom)
-      break;
-  if (c == (int) class_alph.size())
-    THROWEXPR ("Label '" << atom << "' is not a valid state class (options are " << class_alph << ")");
-  return c;
-}
-
 void PFunc_builder::assert_valid_token (const sstring& atom, const SExpr& sexpr)
 {
   if (atom.size() != 1)
     THROWEXPR ("In (" << sexpr << "):\nBad alphabet token '" << atom << "' (alphabet tokens must be single characters)");
-}
-
-void PFunc_builder::assert_valid_token (const sstring& atom, const Alphabet& alph, const SExpr& sexpr)
-{
-  assert_valid_token (atom, sexpr);
-  if (!alph.contains_strict (atom[0]))
-    THROWEXPR ("In (" << sexpr << "):\nAlphabet '" << alph.name << "' does not contain token '" << atom << "'");
 }
 
 sstring PFunc_builder::token_list_to_string (SExpr& token_list, int offset)
@@ -175,79 +30,6 @@ sstring PFunc_builder::token_list_to_string (SExpr& token_list, int offset)
   for_const_contents (vector<sstring>, toks, tok)
     assert_valid_token (*tok, token_list);
   return sstring::join (toks, "");
-}
-
-sstring PFunc_builder::token_list_to_string (SExpr& token_list, const Alphabet& alph, const vector<sstring>& class_alph, int offset)
-{
-  vector<sstring> toks = token_list.atoms_to_strings (offset);
-  sstring s, state_class;
-  if (class_alph.size() > 1)
-    {
-      state_class = toks.back();
-      toks.pop_back();
-      get_state_class (state_class, class_alph);  // assert state class is valid
-    }
-  for_const_contents (vector<sstring>, toks, tok)
-    {
-      assert_valid_token (*tok, alph, token_list);
-      s << SExpr_atom(*tok);
-    }
-  s << SExpr_atom(state_class);
-  return s;
-}
-
-void PFunc_builder::pscores2stream (ostream& out, const PScores& pscores, const PCounts* pcounts, bool use_bitscores)
-{
-  set<int> mutable_pgroups;
-  for (int g = 0; g < pscores.groups(); ++g)
-    mutable_pgroups.insert (g);
-
-  pscores2stream (out, pscores, mutable_pgroups, pcounts, use_bitscores);
-}
-
-void PFunc_builder::pscores2stream (ostream& out, const PScores& pscores, const set<int>& mutable_pgroups, const PCounts* pcounts, bool use_bitscores)
-{
-  vector<vector<int> > pgroup_subset (4);
-  for (int g = 0; g < pscores.groups(); ++g)
-    {
-      const int is_mutable = mutable_pgroups.find (g) == mutable_pgroups.end() ? 0 : 1;
-      const int is_rate = pscores.group_size(g) > 1 ? 0 : 1;
-      const int subset_index = is_mutable + 2*is_rate;
-      pgroup_subset[subset_index].push_back (g);
-    }
-  for (int is_mutable = 0; is_mutable < 2; ++is_mutable)
-    for (int is_rate = 0; is_rate < 2; ++is_rate)
-      {
-	const int subset_index = is_mutable + 2*is_rate;
-	if (pgroup_subset[subset_index].size())
-	  {
-	    out << '\n';
-	    const char* tag = is_rate
-	      ? (is_mutable ? PK_RATE : PK_CONST_RATE)
-	      : (is_mutable ? PK_PGROUP : PK_CONST_PGROUP);
-	    pscores2stream (out, pscores, tag, pgroup_subset[subset_index], " ", pcounts, use_bitscores);
-	  }
-      }
-}
-
-sstring PFunc_builder::score_sexpr (Score sc, bool use_bitscores)
-{
-  sstring s;
-  if (use_bitscores)
-    {
-      if (sc <= -InfinityScore)
-	s << PK_INFINITE;
-      else if (sc == 0)
-	s << 0;
-      else
-	{
-	  s.precision(3);
-	  s << fixed << -Score2Bits (sc);
-	}
-    }
-  else
-    s << Score2Prob (sc);
-  return s;
 }
 
 sstring PFunc_builder::score_sexpr (FScore sc, bool use_bitscores)
@@ -309,60 +91,6 @@ void PFunc_builder::pscores2stream (ostream& out, const PScores& pscores, const 
     }
 }
 
-sstring PFunc_builder::mutable_pscores2string (const PScores& pscores, const set<int>& mutable_pgroups)
-{
-  sstring out;
-  for_const_contents (set<int>, mutable_pgroups, g)
-    {
-      out << '(';
-      const int sz = pscores.group_size(*g);
-      if (sz == 1)
-	out << SExpr_atom(pscores.group_suffix[*g][0]) << ' ' << score_sexpr (pscores[PVar(*g,0)], false);
-      else
-	for (int v = 0; v < sz; ++v)
-	  out << '(' << SExpr_atom(pscores.group_suffix[*g][v]) << ' ' << score_sexpr (pscores[PVar(*g,v)], false) << ')';
-      out << ')';
-    }
-  return out;
-}
-
-void PFunc_builder::pcounts2stream (ostream& out, const PCounts& pcounts, const char* tag, const PCounts* baseline_pcounts,
-				   bool interpret_single_element_pgroups_as_rate_variables, bool print_zero_counts)
-{
-  out << " (" << SExpr_atom(tag) << "\n";
-  for (int g = 0; g < pcounts.groups(); ++g)
-    {
-      const int sz = pcounts.group_size(g);
-      if (sz == 1 && interpret_single_element_pgroups_as_rate_variables)
-	{
-	  double pcount = pcounts[PVar(g,0)];
-	  double ptime = pcounts.wait[g];
-	  if (baseline_pcounts)
-	    {
-	      pcount -= (*baseline_pcounts)[PVar(g,0)];
-	      ptime -= baseline_pcounts->wait[g];
-	    }
-	  if (pcount > 0. || ptime > 0.)
-	    out << "  (" << SExpr_atom(pcounts.group_suffix[g][0])
-		<< ' ' << pcount
-		<< ' ' << ptime
-		<< ")\n";
-	}
-      else
-	for (int v = 0; v < sz; ++v)
-	  {
-	    double pcount = pcounts[PVar(g,v)];
-	    if (baseline_pcounts)
-	      pcount -= (*baseline_pcounts)[PVar(g,v)];
-	    if (pcount > 0. || print_zero_counts)
-	      out << "  (" << SExpr_atom(pcounts.group_suffix[g][v])
-		  << ' ' << pcount
-		  << ")\n";
-	  }
-    }
-  out << "  )  ;; end " << tag << "\n";
-}
-
 void PFunc_builder::pfunc2stream (ostream& out, const PScores& pscores, const PFunc& pfunc)
 {
   pfunc.show (out, &pscores.group_suffix, true);
@@ -377,15 +105,6 @@ void PFunc_builder::init_pgroups (PScores& pscores, SymPVar& sym2pvar, SExpr& gr
       for_const_contents (vector<SExpr*>, all_child_sexpr, c_sexpr)
 	init_pgroup (pscores, sym2pvar, **c_sexpr, mutable_pgroups, force_rate, disallow_rate, use_bitscores);
     }
-}
-
-void PFunc_builder::init_pgroups_and_rates (PScores& pscores, SymPVar& sym2pvar, SExpr& sexpr, set<int>* mutable_pgroups, bool use_bitscores)
-{
-  // now the new style (pgroup, rate, const-pgroup, const-rate)
-  init_pgroups (pscores, sym2pvar, sexpr, PK_PGROUP, mutable_pgroups, false, true, use_bitscores);
-  init_pgroups (pscores, sym2pvar, sexpr, PK_RATE, mutable_pgroups, true, false, use_bitscores);
-  init_pgroups (pscores, sym2pvar, sexpr, PK_CONST_PGROUP, (set<int>*) 0, false, true, use_bitscores);
-  init_pgroups (pscores, sym2pvar, sexpr, PK_CONST_RATE, (set<int>*) 0, true, false, use_bitscores);
 }
 
 PGroup PFunc_builder::init_pgroup (PScores& pscores, SymPVar& sym2pvar, SExpr& pgroup_sexpr, set<int>* mutable_pgroups, bool force_rate, bool disallow_rate, bool use_bitscores)
@@ -545,21 +264,4 @@ PFunc PFunc_builder::init_pfunc (const SymPVar& sym2pvar, SExpr& pfunc_sexpr, in
     }
 
   return f;
-}
-
-
-void PFunc_builder::print_count (ostream& out, double count)
-{
-  // commented out due to clutter...
-#if 0
-  out << " (" << PK_COUNT << ' ' << count << ')';
-#endif
-}
-
-void PFunc_builder::print_time (ostream& out, double t)
-{
-  // commented out due to clutter...
-#if 0
-  out << " (" << PK_TIME << ' ' << t << ')';
-#endif
 }

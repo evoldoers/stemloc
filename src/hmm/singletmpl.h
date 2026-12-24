@@ -43,9 +43,6 @@ public:
   // accessors
   const Alphabet& alphabet() const { if (_alphabet==0) THROWEXPR("Alphabet undefined"); return *_alphabet; }
   inline int states() const { return state_type.size(); }   // excludes start & end states
-
-  // reset method
-  void reset_state_type() { state_type = vector<State_type> (states(), (State_type) Emit); }
 };
 
 // A template class for a transition matrix, a single-HMM state typing and a set of emit profiles
@@ -146,10 +143,6 @@ public:
   // debugging output method
   void show (ostream& o) const;
 
-  // read/write methods
-  void write (ostream& out) const;
-  void read (istream& in);
-
 protected:
 
   // dimensional comparison
@@ -162,13 +155,6 @@ protected:
 	if (emit[i].size() != s.emit[i].size()) return 0;
       return 1;
     }
-
-  template<class S>
-  void assert_same_dimensions (const Single_HMM<S>& s) const
-  {
-    if (!same_dimensions(s)) THROW Standard_exception ("Single HMM size mismatch");
-  }
-
 };
 
 template<class T>
@@ -181,52 +167,12 @@ struct Single_meta_HMM : Single_HMM<T>
 
   // helpers
 
-  bool uses_metascores() const { for_const_contents (vector<vector<int> >, metascore_idx, m) if (m->size()) return 1; return 0; }
-  void assert_no_metascores() const { if (uses_metascores()) THROW Standard_exception ("Can't handle metascores"); }
-  int  max_metascore_idx() const
-  {
-    int max_i = -1;
-    for_const_contents (vector<vector<int> >, metascore_idx, i)
-      if (i->size())
-	{
-	  const int state_max = *(max_element (i->begin(), i->end()));
-	  if (state_max > max_i) max_i = state_max;
-	}
-    return max_i;
-  }
-
-  // reset method
-  void reset_meta() { metascore_idx = vector<vector<int> > (this->states(), vector<int>()); }
-
   // constructors
 
   Single_meta_HMM() :
     Single_HMM<T>()
   { }
-  
-  Single_meta_HMM (int states, const Alphabet& alphabet) :
-    Single_HMM<T> (states, alphabet),
-    metascore_idx (states, vector<int>())
-  { }
-  
-  Single_meta_HMM (int states, const Alphabet& alphabet, T t) :
-    Single_HMM<T> (states, alphabet, t),
-    metascore_idx (states, vector<int>())
-  { }
-
-  template<class S>
-  Single_meta_HMM (const Single_meta_HMM<S>& hmm) :
-    Single_HMM<T> (hmm),
-    metascore_idx (hmm.metascore_idx)
-  { }
-
-  template<class S>
-  Single_meta_HMM (const Single_meta_HMM<S>& hmm, T t) :
-    Single_HMM<T> (hmm),
-    metascore_idx (hmm.metascore_idx)
-  { }
 };
-
 
 // Single_HMM_scores contains transition and emission scores
 // It is used as a template by other Single_HMM classes for dimensions, topology etc
@@ -241,43 +187,12 @@ struct Single_HMM_scores : Single_meta_HMM<Score>
 {
   // constructor
   Single_HMM_scores();
-  Single_HMM_scores (int states, const Alphabet& alphabet);
 
   // templated copy constructor
-
-  template<class S>
-  Single_HMM_scores (const Single_meta_HMM<S>& hmm) :
-    Single_meta_HMM<Score> (hmm, -InfinityScore)
-  { }
 
   // assignment
   Single_HMM_scores& operator= (const Single_HMM_scores& s);
 
-  // emit methods
-  vector<int> sample_state_path() const;  // wrapper for Transition_methods
-  void sample_sequence (const vector<int>& state_path, Digitized_biosequence& dsq) const;       // sample sequence conditional on state path
-
-  vector<int> consensus_state_path() const;  // wrapper for Transition_methods
-  void consensus_sequence (const vector<int>& state_path, Digitized_biosequence& dsq) const;
-  void make_profile (const vector<int>& state_path, Score_profile& prof_sc) const;
-
-  // sparseness methods
-  vector<int>           null_states_unsorted() const;   // null states
-  vector<int>           null_states() const;            // null states, sorted topologically (croaks on null cycles)
-  vector<int>           emit_states() const;            // non-null states
-  vector<vector<int> >  incoming_states() const;        // for each state, find all the states that have transitions into it
-  vector<vector<int> >  selected_outgoing_states (const vector<int>& selection) const;   // for each state, find all the states in (selection) that it has transitions into, keeping the order specified by (selection)
-
-  // path score calculation
-  Score path_transition_score (const vector<int>& state_path) const;  // wrapper for Transition_methods
-  Score path_emit_score (const vector<int>& state_path, const Meta_profile& np) const;  // uses prof_sc's
-  Score path_score (const vector<int>& state_path, const Meta_profile& np) const;  // uses prof_sc's
-  Score path_emit_score_dsq (const vector<int>& state_path, const Named_profile& np) const;  // uses dsq's
-  Score path_score_dsq (const vector<int>& state_path, const Named_profile& np) const;  // uses dsq's
-
-  // misc methods
-  void scale_all_scores (double beta);     // multiplies all scores by beta (useful for simulated annealing)
-  
   const char* element_descriptor() const { return "scores"; }
   int  element_width() const { return 10; }
   void show_element (const Score& element, ostream& o) const { ShowScore (element, o); }
@@ -288,8 +203,6 @@ struct Single_HMM_scores : Single_meta_HMM<Score>
 struct Single_HMM_derivatives : Single_HMM<double>
 {
   sstring wrt;  // derivative is "with respect to" (wrt) the parameter described in this string
-  Single_HMM_derivatives (int states, const Alphabet& alphabet);
-  Single_HMM_derivatives (int states, const char* x, const Alphabet& alphabet);   // x is a string describing the parameter w.r.t. which the derivatives are taken
   const char* element_descriptor() const { return wrt.c_str(); }
   int  element_width() const { return 10; }
   void show_element (const double& element, ostream& o) const { o << element; }
@@ -300,21 +213,6 @@ struct Single_HMM_derivatives : Single_HMM<double>
 //
 struct Single_HMM_mask : Single_HMM<int>
 {
-  Single_HMM_mask (const Single_HMM_scores& hmm, bool init_flag = 1);
-  void set_incoming_transitions (int state);   // NB sets start transition
-  void clear_incoming_transitions (int state); // NB clears start transition
-  void set_outgoing_transitions (int state);   // NB sets end transition
-  void clear_outgoing_transitions (int state); // NB clears end transition
-  void set_emit (int state);
-  void clear_emit (int state);
-  void set_all_start();
-  void clear_all_start();
-  void set_all_end();
-  void clear_all_end();
-  void set_all_transitions();    // NB calls set_all_start() & set_all_end()
-  void clear_all_transitions();  // NB calls clear_all_start() & clear_all_end()
-  void set_all_emit();
-  void clear_all_emit();
 
   const char* element_descriptor() const { return "update flags"; }
   int  element_width() const { return 10; }
@@ -329,27 +227,10 @@ struct Single_HMM_counts : Single_HMM<Prob>
 {
   Loge   log_likelihood;    //  log(P)
 
-  Single_HMM_counts (const Single_HMM_scores& hmm);   // constructor copies an existing HMM topology
-  
-  void   add_counts (const Single_HMM_counts& counts);
-  void   subtract_counts (const Single_HMM_counts& counts);
-  void   update_HMM_scores (Single_HMM_scores& hmm, const Single_HMM_mask& mask, bool sample = 0, double kT = 1) const;    // if sample==TRUE, probabilities are Dirichlet with pseudocounts scaled by 1/kT
-  
-  double dloglike_dx (const Single_HMM_scores& hmm, const Single_HMM_derivatives& deriv) const;         // deriv structure contains derivatives dT/dX of transition & emission probabilities w.r.t. X
-
   const char* element_descriptor() const { return "counts"; }
   int  element_width() const { return 10; }
   void show_element (const Prob& element, ostream& o) const { o << element; }
-
-  // there are two versions of add_counts_from_state_path(), with & without metacounts
-  void   add_counts_from_state_path (const Single_HMM_scores& hmm, const Named_profile& np, const vector<int>& state_path);
-  void   add_counts_from_state_path (const Single_HMM_scores& hmm, const Named_profile& np, const vector<int>& state_path, vector<Metaprob>& metacounts);
-
-  // overload read/write methods to include log_likelihood
-  void write (ostream& out) const;
-  void read (istream& in);
 };
-
 
 // template method code
 
@@ -392,54 +273,6 @@ void Single_HMM<T>::show (ostream& o) const
     }
   this->restore_flags (o);
   o.precision (old_prec);
-}
-
-template <class T>
-void Single_HMM<T>::write (ostream& out) const
-{
-  out << states() << " " << alphabet().size() << "\n";
-  for (int s = 0; s < states(); ++s)
-    out << this->start[s] << " ";
-  out << "\n";
-  for (int s = 0; s < states(); ++s)
-    out << this->end[s] << " ";
-  out << "\n";
-  for (int s = 0; s < states(); ++s)
-    {
-      for (int d = 0; d < states(); ++d)
-	out << this->transition(s,d) << " ";
-      out << "\n";
-    }
-  for (int s = 0; s < states(); ++s)
-    {
-      for (int sym = 0; sym < alphabet().size(); ++sym)
-	out << emit[s][sym] << " ";
-      out << "\n";
-    }
-}
-
-template <class T>
-void Single_HMM<T>::read (istream& in)
-{
-  int in_states;
-  int in_alph_sz;
-  in >> in_states >> in_alph_sz;
-  if (in_states != states() || in_alph_sz != alphabet().size())
-    THROWEXPR ("Size mismatch while reading HMM");
-  for (int s = 0; s < states(); ++s)
-    in >> this->start[s];
-  for (int s = 0; s < states(); ++s)
-    in >> this->end[s];
-  for (int s = 0; s < states(); ++s)
-    {
-      for (int d = 0; d < states(); ++d)
-	in >> this->transition(s,d);
-    }
-  for (int s = 0; s < states(); ++s)
-    {
-      for (int sym = 0; sym < alphabet().size(); ++sym)
-	in >> emit[s][sym];
-    }
 }
 
 #endif

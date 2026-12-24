@@ -28,10 +28,6 @@ class istream_get_iterator
   }
 
  public:
-  typedef input_iterator_tag             iterator_category;
-  typedef char                           value_type;
-  typedef ptrdiff_t                      difference_type;
-  typedef const char*                    pointer;
   typedef const char&                    reference;
 
   istream_get_iterator() : _M_stream(&cin), _M_end_marker(false) {}
@@ -39,22 +35,12 @@ class istream_get_iterator
   istream_get_iterator(istream& __s) : _M_stream(&__s) { _M_read(); }
   reference operator*() const { return _M_value; }
 #ifndef __SGI_STL_NO_ARROW_OPERATOR
-  pointer operator->() const { return &(operator*()); }
 #endif /* __SGI_STL_NO_ARROW_OPERATOR */
-  istream_get_iterator& operator++() { 
-    _M_read(); 
-    return *this;
-  }
   istream_get_iterator operator++(int)  {
     istream_get_iterator __tmp = *this;
     _M_read();
     return __tmp;
   }
-
 };
 
-
-
-
 #endif
-

@@ -4,10 +4,6 @@ Pair_CFG_trainer::Pair_CFG_trainer (const Stockholm_database& stock, Pair_PCFG& 
   : stock(stock), cfg(cfg), pscore(pscore), prior(prior), local(local)
 { }
 
-Pair_CFG_trainer::Pair_CFG_trainer (const Stockholm_database& stock, Trainable_PCFG& cfg, bool local)
-  : stock(stock), cfg(cfg), pscore(cfg.pscore), prior(cfg.default_prior()), local(local)
-{ }
-
 void Pair_CFG_trainer::train_pairwise (double min_inc, int max_rounds, int forgive)
 {
   // print initial log message

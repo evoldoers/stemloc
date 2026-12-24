@@ -45,9 +45,6 @@ public:
 
   // builder method for initialising single-stranded regions
   void init_unpaired (int start, int match, int ins, int del, int end, State_type xemit, State_type yemit);
-
-  // method to generate prior
-  Dirichlet_prior default_prior() const;
 };
 
 #endif /* SUPERPAIR_INCLUDED */

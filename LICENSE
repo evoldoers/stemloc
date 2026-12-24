@@ -16,10 +16,6 @@ shares its libraries with xrate (https://github.com/evoldoers/xrate).
 Parts by other authors are distributed under their own terms, which take
 precedence for those parts:
 
-  - third_party/newmat/: the Newmat matrix library, by R. B. Davies, who
-    places no restrictions on its use.
-  - third_party/randlib/: randlib, from the RANLIB library, under its
-    original terms.
   - src/util/Regexp.*: based on Henry Spencer's regular-expression library,
     under the terms in the notice at the top of src/util/Regexp.cc.
   - src/amap/FileBuffer.h, MultiSequence.h, MultiSequenceDag.h,

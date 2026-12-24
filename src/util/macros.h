@@ -43,7 +43,6 @@ using namespace std;
 
 #define template_for_const_reverse_contents(ContainerType, Container, Iterator) for ( typename ContainerType ::const_reverse_iterator Iterator = ( Container ).rbegin(), DART_END_ITER ## Iterator = ( Container ).rend(); !(Iterator == DART_END_ITER ## Iterator); ++ Iterator )
 
-
 // (2) nontemplate iterator macros, using typedefs without "typename"
 #define for_contents(ContainerType, Container, Iterator) for ( ContainerType ::iterator Iterator = ( Container ).begin(), DART_END_ITER ## Iterator = ( Container ).end(); !(Iterator == DART_END_ITER ## Iterator); ++ Iterator )
 
@@ -66,7 +65,6 @@ using namespace std;
 // Directory separator
 #define DIR_SEP_CHAR '/'
 
-
 // Stream tricks -- rarely if ever used
 struct Eat_white_type
 {
@@ -79,8 +77,6 @@ struct Eat_white_type
 };
 
 #define EAT_WHITE Eat_white_type()
-
-struct Flush_type { friend ostream& operator<< (ostream& o, Flush_type) { return flush(o); } };
 
 #define FLUSH Flush_type()
 

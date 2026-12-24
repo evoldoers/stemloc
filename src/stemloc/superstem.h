@@ -32,9 +32,6 @@ public:
 
   // constructor
   Super_stem (PScores& pscore);
-
-  // method to generate prior
-  Dirichlet_prior default_prior() const;
 };
 
 #endif /* SUPERSTEM_INCLUDED */

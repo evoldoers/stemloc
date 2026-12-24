@@ -43,9 +43,6 @@ public:
 
   // method to return set of non-pad states
   set<int> non_pad_states() const;
-
-  // method to generate prior
-  Dirichlet_prior default_prior() const;
 };
 
 #endif /* QUICKALIGN_INCLUDED */

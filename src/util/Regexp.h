@@ -24,13 +24,7 @@ public:
 	int SubStrings() const;
 	
 	const sstring operator[]( unsigned int i ) const;
-	int SubStart( unsigned int i ) const;
 	int SubLength( unsigned int i ) const;
-
-	sstring GetReplaceString( char* source ) const;
-
-	sstring GetErrorString() const;
-	bool CompiledOK() const;
 
 #if defined( _RE_DEBUG )
 	void Dump();
@@ -42,8 +36,6 @@ private:
 
 	void ClearErrorString() const;
 	int safeIndex( unsigned int i ) const;
-
 };
 
 #endif
-

@@ -21,7 +21,6 @@ struct Stemloc
   // typedefs
   typedef Alignment_path::Row_pair      Row_pair;
   typedef Alignment_path::Decomposition Decomposition;
-  typedef map<sstring, set<sstring> >   Pairwise_schedule;
 
   // helper struct for conservative multiple alignment (yuck)
   struct Multi_match
@@ -181,7 +180,6 @@ struct Stemloc
   bool attempt_init_from_fold_string (Fold_envelope& env, const Named_profile& np);
   void sample_folds (Fold_envelope& env, const Named_profile& np, int nfold);  // on entry, env = banding envelope
   void init_align_env (Pair_envelope& pair_env, const Named_profile& npx, const Named_profile& npy, const Fold_envelope& xenv, const Fold_envelope& yenv, sstring& best_param_set, int nalign);
-  void check_name_unique (const sstring& seqname);  // flushes alignment & fold caches if not
   void remove_seeds (const set<sstring>& aligned_seqname);  // removes the named sequences from seed_db and unaligned_seqname
 
   // run method

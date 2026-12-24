@@ -36,10 +36,6 @@ struct Opts_list {
   // typedef for "option handlers" (callback member functions)
   typedef bool (*Option_handler) (Opts_list*);  // returns TRUE if parsed OK, FALSE if error
 
-  // type of option taking values "yes", "no" and "auto" (used in one piece of code dating from 1999, AFAIK...)
-  enum Expect_flag { YES, NO, AUTO };
-  void set_expect_flag (Expect_flag& flag, const char* value_str);
-
   // member variables
 
   // "current" argc and argv - these are used as pointers and are changed by the option parse code

@@ -34,20 +34,7 @@ class Format_exception : public Dart_exception
   void setup_info (istream& in);
 
  public:
-  Format_exception (istream& in);
   Format_exception (istream& in, const char* prefix);
-  Format_exception (istream& in, const sstring& prefix);
-  const char* details() const;
-};
-
-class String_exception : public Dart_exception
-{
- protected:
-  sstring msg;
-
- public:
-  String_exception (const char* m, const char* arg) : Dart_exception(), msg(m) { msg.append(arg).append("\n"); }
-  String_exception (const char* m, const sstring& arg) : Dart_exception(), msg(m) { msg.append(arg).append("\n"); }
   const char* details() const;
 };
 

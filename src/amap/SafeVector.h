@@ -42,15 +42,10 @@ class SafeVector : public std::vector<TYPE>{
   }
 
 #endif
-
 };
 
 // some commonly used vector types
 typedef SafeVector<int> VI;
-typedef SafeVector<VI> VVI;
-typedef SafeVector<VVI> VVVI;
 typedef SafeVector<float> VF;
-typedef SafeVector<VF> VVF;
-typedef SafeVector<VVF> VVVF;
 
 #endif

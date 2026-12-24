@@ -57,17 +57,6 @@ int Log_streambuf::overflow (int c)
   return 0;
 }
 
-void Log_streambuf::save_logfile_state()
-{
-  saved_logfile_state.push (Log_streambuf_vars (*this));
-}
-
-void Log_streambuf::restore_logfile_state()
-{
-  ((Log_streambuf_vars&) *this) = saved_logfile_state.top();
-  saved_logfile_state.pop();
-}
-
 void Log_streambuf::print_long_XML_tag()
 {
   prepare_date_and_time();
@@ -240,25 +229,6 @@ bool Log_stream::Log_directive::process (int level, const char* src_file, int sr
   return 0;
 }
 
-void Log_stream::add_new_directive (const char* dir)
-{
-  sstring d (dir);
-  directives.push_back (Log_directive (d));
-}
-
-void Log_stream::save_logfile_state()
-{
-  saved_logfile_state.push (Log_stream_vars (*this));
-  log_streambuf.save_logfile_state();
-}
-
-void Log_stream::restore_logfile_state()
-{
-  ((Log_stream_vars&) *this) = saved_logfile_state.top();
-  saved_logfile_state.pop();
-  log_streambuf.restore_logfile_state();
-}
-
 Log_stream::Log_stream (Log_streambuf& log_streambuf, int log_level) :
   ostream (&log_streambuf),
   log_streambuf (log_streambuf)
@@ -278,7 +248,6 @@ Log_stream::~Log_stream()
   clog_streambuf.close_logfile();
   delete[] file_tag_buf;
 }
-
 
 bool Log_stream::clog_to_file (Opts_list* ol)
 {

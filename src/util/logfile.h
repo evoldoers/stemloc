@@ -91,9 +91,6 @@ class Log_streambuf : public streambuf, public Log_streambuf_vars
   
  public:
 
-  void save_logfile_state();
-  void restore_logfile_state();
-
   inline void new_file_tag (const char* s)
     {
       // print a newline
@@ -176,11 +173,6 @@ class Log_stream : public ostream, public Log_stream_vars
   
   list<Log_directive> directives;
 
-  void add_new_directive (const char* dir);       // can be called from the debugger
-
-  void save_logfile_state();
-  void restore_logfile_state();
-  
   void log_to_stderr_only() { log_to_stderr_mask = 1; log_to_file_mask = 0; }
   void log_to_file_only() { log_to_stderr_mask = 0; log_to_file_mask = 1; }
   void log_everywhere() { log_to_stderr_mask = log_to_file_mask = 1; }

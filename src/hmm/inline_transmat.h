@@ -4,110 +4,6 @@
 // templated method code for "transmat.h"
 
 template <class T, class T_matrix>
-void Transition_matrix<T,T_matrix>::print_dotfile (ostream& out) const
-{
-  out << "digraph " << dotfile_graph_name() << " {\n";
-  print_dotfile_nodes (out);
-  print_dotfile_edges (out);
-  out << "}\n";
-}
-
-template <class T, class T_matrix>
-void Transition_matrix<T,T_matrix>::print_dotfile_nodes (ostream& out) const
-{
-  out << " node [shape=plaintext]\n";
-  print_dotfile_node (out, Start);
-  print_dotfile_node (out, End);
-  for (int s = 0; s < tm_states(); ++s)
-    print_dotfile_node (out, s);
-}
-
-template <class T, class T_matrix>
-void Transition_matrix<T,T_matrix>::print_dotfile_edges (ostream& out) const
-{
-  for (int src = Start; src < tm_states(); ++src)
-    for (int dest = End; dest < tm_states(); ++dest)
-      if (dest != Start)
-	if (is_non_null (transition (src, dest)))
-	  print_dotfile_edge (out, src, dest);
-}
-
-template <class T, class T_matrix>
-sstring Transition_matrix<T,T_matrix>::dotfile_graph_name() const
-{
-  return sstring ("transmat");
-}
-
-template <class T, class T_matrix>
-sstring Transition_matrix<T,T_matrix>::dotfile_node_id (int state) const
-{
-  sstring s;
-  if (state == Start)
-    s << Grammar_start_state_name;
-  else if (state == End)
-    s << Grammar_end_state_name;
-  else
-    s << state + 1;
-  return s;
-}
-
-template <class T, class T_matrix>
-sstring Transition_matrix<T,T_matrix>::dotfile_node_label (int state) const
-{
-  return dotfile_node_id(state);
-}
-
-template <class T, class T_matrix>
-sstring Transition_matrix<T,T_matrix>::dotfile_edge_weight (int src, int dest) const
-{
-  sstring s;
-  show_element (transition (src, dest), s);
-  return s;
-}
-
-template <class T, class T_matrix>
-void Transition_matrix<T,T_matrix>::print_dotfile_node (ostream& out, int state) const
-{
-  out << " " << dotfile_node_id(state) << " [";
-  typedef map<sstring,sstring> AttrMap;
-  AttrMap attr = dotfile_node_attrs(state);
-  int n = 0;
-  for_const_contents (AttrMap, attr, a)
-    out << (n++ ? "," : "") << a->first << '=' << a->second;
-  out << "];\n";
-}
-
-template <class T, class T_matrix>
-map<sstring,sstring> Transition_matrix<T,T_matrix>::dotfile_node_attrs (int state) const
-{
-  map<sstring,sstring> attr;
-  attr[sstring("label")] = dotfile_node_label(state);
-  return attr;
-}
-
-template <class T, class T_matrix>
-void Transition_matrix<T,T_matrix>::print_dotfile_edge (ostream& out, int src, int dest) const
-{
-  out << " " << dotfile_node_id(src) << " -> " << dotfile_node_id(dest) << " [";
-  typedef map<sstring,sstring> AttrMap;
-  AttrMap attr = dotfile_edge_attrs(src,dest);
-  int n = 0;
-  for_const_contents (AttrMap, attr, a)
-    out << (n++ ? "," : "") << a->first << '=' << a->second;
-  out << "];\n";
-}
-
-template <class T, class T_matrix>
-map<sstring,sstring> Transition_matrix<T,T_matrix>::dotfile_edge_attrs (int src, int dest) const
-{
-  map<sstring,sstring> attr;
-  sstring ew;
-  ew << '"' << dotfile_edge_weight(src,dest) << '"';
-  attr[sstring("label")] = ew;
-  return attr;
-}
-
-template <class T, class T_matrix>
 void Transition_matrix<T,T_matrix>::show_transitions (ostream& o) const
 {
   int old_prec = o.precision(3);
@@ -140,17 +36,6 @@ void Transition_matrix<T,T_matrix>::show_transitions (ostream& o) const
     }
   restore_flags (o);
   o.precision (old_prec);
-}
-
-template <class TScoreMatrix>
-vector<vector<int> > Transition_methods::incoming_states (const TScoreMatrix& ts)
-{
-  vector<vector<int> > result (ts.tm_states(), vector<int>());
-  for (int j = 0; j < ts.tm_states(); ++j)
-    for (int i = 0; i < ts.tm_states(); ++i)
-      if (ts.transition(i,j) > -InfinityScore)
-	result[j].push_back(i);
-  return result;
 }
 
 template <class TScoreMatrix>

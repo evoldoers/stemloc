@@ -131,27 +131,3 @@ Super_stem::Super_stem (PScores& pscore)
   factor_in_null_model (null_emit);
   factor_in_null_extend (null_extend);
 }
-
-Dirichlet_prior Super_stem::default_prior() const
-{
-  const double k = .1;  // pseudocount for all Laplace priors
-  // create the prior, assign idiotically simple pseudocounts to all PGroup's
-  // (not quite Laplace, because k<1; but close)
-  Dirichlet_prior prior (pscore);
-  prior.assign_Laplace (start_in_stem, k);
-  prior.assign_Laplace (loop_extend, k);
-  prior.assign_Laplace (bulge_extend, k);
-  prior.assign_Laplace (stem_extend, k);
-  prior.assign_Laplace (multi_extend, k);
-  prior.assign_Laplace (multi_bulge_open, k);
-  prior.assign_Laplace (post_stem, k);
-  prior.assign_Laplace (nuc, k);
-  prior.assign_Laplace (opening_dinuc, k);
-  for_const_contents (vector<Alphabet_group>, stacked_dinuc, pn)
-    prior.assign_Laplace (*pn, k);
-  // null model
-  prior.assign_Laplace (null_emit, k);
-  prior.assign_Laplace (null_extend, k);
-  // return the prior
-  return prior;
-}

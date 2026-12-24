@@ -39,8 +39,6 @@ struct Gramset
 // class to build an RNA Pair SCFG (Pair_PCFG), or a Gramset, from an S-expression (SExpr)
 struct PCFG_builder : Pair_CFG_state_type_enum, Grammar_state_enum, PFunc_builder
 {
-  // SExprIter
-  typedef SExpr::SExprIter SExprIter;
 
   // method to read the null_emit and null_extend PGroup's
   static void init_null_pgroups (SExpr& model_sexpr, PScores& pscores, SymPVar& sym2pvar, Alphabet_group& null_emit, Boolean_group& null_extend, bool want_HMM = false);
@@ -72,6 +70,5 @@ struct PCFG_builder : Pair_CFG_state_type_enum, Grammar_state_enum, PFunc_builde
 
   // finally, test! (loading, saving & training)
 };
-
 
 #endif /* CFG_SEXPR_INCLUDED */

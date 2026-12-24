@@ -48,9 +48,6 @@ public:
   // method to test if this func is obviously zero (NB not the same as null!)
   bool is_zero() const;
 
-  // method to test if this func is obviously one
-  bool is_one() const;
-
   // method to return all dependent variables
   set<PVar> vars() const;
 
@@ -85,15 +82,10 @@ public:
   PFunc& operator= (Prob r)   { return *this = PFunc(r); }
   PFunc& operator= (PVar r)   { return *this = PFunc(r); }
 
-  PFunc& operator+= (Prob r)  { return *this = PFunc (ADD, *this, PFunc(r)); }
-  PFunc& operator+= (PVar r)  { return *this = PFunc (ADD, *this, PFunc(r)); }
   PFunc& operator+= (PFunc r) { return *this = PFunc (ADD, *this, PFunc(r)); }
 
-  PFunc& operator*= (Prob r)  { return *this = PFunc (MUL, *this, PFunc(r)); }
   PFunc& operator*= (PVar r)  { return *this = PFunc (MUL, *this, PFunc(r)); }
-  PFunc& operator*= (PFunc r) { return *this = PFunc (MUL, *this, PFunc(r)); }
 
-  PFunc& operator/= (Prob r)  { return *this = PFunc (DIV, *this, PFunc(r)); }
   PFunc& operator/= (PVar r)  { return *this = PFunc (DIV, *this, PFunc(r)); }
   PFunc& operator/= (PFunc r) { return *this = PFunc (DIV, *this, PFunc(r)); }
   
@@ -157,12 +149,5 @@ PFunc operator/ (PFunc l, PVar r);
 PFunc operator/ (PFunc l, PFunc r);
 
 // Kronecker delta class for PFuncs
-
-class Kronecker_func : public vector<PFunc>
-{
-public:
-  Kronecker_func (int size, int val) : vector<PFunc> (size, PFunc(0.0)) { (*this)[val] = PFunc(1.0); }
-};
-
 
 #endif

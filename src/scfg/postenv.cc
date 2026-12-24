@@ -1,38 +1,8 @@
 #include "scfg/postenv.h"
 
-// Pair_CFG_state_set
-Pair_CFG_state_set::Pair_CFG_state_set (const Pair_CFG_state_typing& typing) : typing(typing)
-{ }
-
-void Pair_CFG_state_set::initialise_full()
-{
-  states.clear();
-  for (int s = 0; s < typing.states(); ++s) states.insert (s);
-}
-
 // Sampled_fold_envelope
 Sampled_fold_envelope::Sampled_fold_envelope() : Fold_envelope(0)
 { }
-
-void Sampled_fold_envelope::initialise_CYK (const Pair_CYK_matrix& cyk, int min_loop_len)
-{
-  CTAG(5,POSTENV POSTENV_FOLD) << "Finding best RNA secondary structure for fold envelope\n";
-
-  // do the traceback
-  const Pair_CFG_parse_tree parse_tree = cyk.parse_tree();
-
-  // count the subseqs
-  Pair_CFG_parse_stats stats (cyk);
-  stats.count_subseqs (parse_tree);
-
-  // convert into single-sequence counts
-  Subseq_coords_set scs;
-  for_const_contents (Pair_CFG_parse_stats::Subseq_index_pair_count, stats.pair_count, sipc)
-    scs.insert (cyk.xenv.subseq[sipc->first.first]);
-
-  // make the envelope
-  initialise_from_subseq_coords_with_cflag_mask (scs, cyk.xenv, min_loop_len);
-}
 
 Subseq_coords_count Sampled_fold_envelope::initialise_sampled (const Pair_inside_matrix& imx, int n_samples, int min_loop_len)
 {

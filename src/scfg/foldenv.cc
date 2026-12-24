@@ -52,63 +52,6 @@ bool Subseq::operator== (const Subseq& subseq) const
     && by_len_index == subseq.by_len_index;
 }
 
-bool Subseq::test_coords() const
-{
-  return start >= 0 && len >= 0;
-}
-
-bool Subseq::test_flags() const
-{
-  const int in_test = (in_l() < 0 ? 0 : CFLAG_L) | (in_r() < 0 ? 0 : CFLAG_R) | (in_lr() < 0 ? 0 : CFLAG_LR);
-  const int out_test = (out_l() < 0 ? 0 : CFLAG_L) | (out_r() < 0 ? 0 : CFLAG_R) | (out_lr() < 0 ? 0 : CFLAG_LR);
-  return in_test == (in_flags & CFLAG_L_R_LR) && out_test == (out_flags & CFLAG_L_R_LR);
-}
-
-bool Subseq::test_in_l (const Subseq& l_subseq) const
-{
-  return start == l_subseq.start - 1 && end() == l_subseq.end();
-}
-
-bool Subseq::test_in_r (const Subseq& r_subseq) const
-{
-  return start == r_subseq.start && end() == r_subseq.end() + 1;
-}
-
-bool Subseq::test_in_lr (const Subseq& lr_subseq) const
-{
-  return start == lr_subseq.start - 1 && end() == lr_subseq.end() + 1;
-}
-
-bool Subseq::test_in_b (const Subseq& l_subseq, const Subseq& r_subseq) const
-{
-  return start == l_subseq.start && end() == r_subseq.end() && l_subseq.end() == r_subseq.start;
-}
-
-bool Subseq::test_fold_string (const sstring& fold_string) const
-{
-  if (start > (int) fold_string.size() || end() > (int) fold_string.size()) return 0;
-  if (len > 0)
-    {
-      const char lchar = fold_string[start];
-      const char rchar = fold_string[end() - 1];
-      if (in_l() >= 0 && (is_lchar(lchar) || is_rchar(lchar))) return 0;
-      if (in_r() >= 0 && (is_lchar(rchar) || is_rchar(rchar))) return 0;
-      if (in_lr() >= 0 && (!is_lchar(lchar) || !is_rchar(rchar))) return 0;
-      int nest_lev = 0;
-      for (int i = start; i < end(); ++i)
-	{
-	  const char c = fold_string[i];
-	  if (is_lchar(c))
-	    ++nest_lev;
-	  else if (is_rchar(c))
-	    if (--nest_lev < 0)
-	      THROWEXPR ("Too many " << (char) FOLD_RCHAR << "'s in fold string '" << fold_string << "' (subseq start " << start << ", length " << len << ")");
-	}
-      if (nest_lev > 0) THROWEXPR ("Too many " << (char) FOLD_LCHAR << "'s in fold string '" << fold_string << "' (subseq start " << start << ", length " << len << ")");
-    }
-  return 1;
-}
-
 sstring Subseq::terse_desc (int index, const Biosequence& seq, bool show_out) const
 {
   sstring td;
@@ -254,13 +197,6 @@ Fold_envelope::Fold_envelope (int seqlen)
 Fold_envelope::Fold_envelope (const Fold_envelope& env)
 {
   *this = env;
-}
-
-int Fold_envelope::bifurcations() const
-{
-  int bifurcs = 0;
-  for (int i = 0; i < (int) subseq.size(); ++i) bifurcs += subseq[i].bif_in.size();
-  return bifurcs;
 }
 
 void Fold_envelope::initialise_from_fold_string (const sstring& fold_string, int max_subseq_len)
@@ -595,26 +531,6 @@ void Fold_envelope::initialise_full (int seqlen, int min_loop_len)
   init_pseudovecs();
 }
 
-void Fold_envelope::initialise_5prime (int seqlen)
-{
-  CTAG(6,FOLDENV) << "Initialising 5' fold envelope (reverse HMM) for " << seqlen << "-base sequence\n";
-
-  resize (seqlen);
-  for (int end = 0; end <= seqlen; ++end)
-    {
-      const int start = 0;
-      const int len = end - start;
-      const int new_subseq_idx = new_subseq (start, len);
-      if (new_subseq_idx != end)
-	THROWEXPR ("5' subseq index miscalculation");
-      
-      if (len > 0)
-	connect_r (new_subseq_idx, new_subseq_idx - 1);
-    }
-  make_global();
-  init_pseudovecs();
-}
-
 void Fold_envelope::initialise_3prime (int seqlen)
 {
   CTAG(6,FOLDENV) << "Initialising 3' fold envelope (HMM) for " << seqlen << "-base sequence\n";
@@ -672,27 +588,6 @@ void Fold_envelope::initialise_3prime_banded (int seqlen, int max_subseq_len, in
   init_pseudovecs();
 }
 
-void Fold_envelope::initialise_local (const Fold_envelope& global, int max_subseq_len, int min_start_len)
-{
-  if (max_subseq_len < 0)
-    CTAG(6,FOLDENV) << "Copying fold envelope for " << global.seqlen() << "-base sequence\n";
-  else
-    CTAG(6,FOLDENV) << "Making local version of global fold envelope for " << global.seqlen() << "-base sequence, max subseq len " << max_subseq_len << "\n";
-
-  resize (global.seqlen());
-  for (int i = 0; i < global.subseqs(); ++i)
-    {
-      const Subseq& ss = global.subseq[i];
-      if (ss.len <= max_subseq_len || max_subseq_len < 0)
-	{
-	  const int n = new_subseq (ss.start, ss.len);
-	  connect_subseq (n, (Connection_flag) ss.in_flags);
-	}
-    }
-  make_local (min_start_len);
-  init_pseudovecs();
-}
-
 void Fold_envelope::make_local (int min_start_len)
 {
   CTAG(2,FOLDENV FOLDENV_START) << "Making fold envelope local, min start length " << min_start_len << ", seqlen " << seqlen() << ", subseqs " << subseq.size() << "\n";
@@ -733,23 +628,6 @@ bool Fold_envelope::is_global() const
   if (subseq.back().len != seqlen())
     return FALSE;
   return subseq.back().start_flag;
-}
-
-void Fold_envelope::initialise_from_subseq_coords (int xlen, const Subseq_coords_set& subseq_coords, int min_loop_len)
-{
-  CTAG(6,FOLDENV) << "Initialising fold envelope for " << xlen << "-base sequence from subsequence co-ordinate set\n";
-
-  resize (xlen);
-  for_const_contents (Subseq_coords_set, subseq_coords, subseq)
-    {
-      const int n = new_subseq (subseq->start, subseq->len);
-      connect_subseq (n, cflag_mask (subseq->len, min_loop_len));
-    }
-  if (subseq_coords.size())
-    make_global();
-  else
-    CTAG(6,FOLDENV) << "Empty subsequence co-ordinate set; creating null fold envelope\n";
-  init_pseudovecs();
 }
 
 void Fold_envelope::initialise_from_subseq_coords_with_cflag_mask (const Subseq_coords_set& subseq_coords, const Fold_envelope& cflag_mask_env, int min_loop_len)
@@ -858,218 +736,6 @@ void Fold_envelope::connect_b (int outside, int inside_l, int inside_r)
   lsub.bif_out_r.push_back (Subseq::Bifurc_out_r (outside, inside_r));
   rsub.bif_out_l.push_back (Subseq::Bifurc_out_l (outside, inside_l));
 #endif /* DART_USE_BIFURCATION_PSEUDOVECTORS */
-}
-
-void Fold_envelope::disconnect_b (int outside, int inside_l, int inside_r)
-{
-#ifdef DART_USE_BIFURCATION_PSEUDOVECTORS
-  THROWEXPR ("disconnect_b unimplemented for bifurcation pseudovectors");
-#else /* DART_USE_BIFURCATION_PSEUDOVECTORS */
-  Subseq& outsub = subseq[outside];
-  Subseq& lsub = subseq[inside_l];
-  Subseq& rsub = subseq[inside_r];
-
-  for (int b = 0; b < (int) outsub.bif_in.size(); ++b)
-    if (outsub.bif_in[b].l == inside_l && outsub.bif_in[b].r == inside_r)
-      {
-	outsub.bif_in.erase (outsub.bif_in.begin() + b);
-	break;
-      }
-
-  for (int b = 0; b < (int) lsub.bif_out_r.size(); ++b)
-    if (lsub.bif_out_r[b].out == outside && lsub.bif_out_r[b].r == inside_r)
-      {
-	lsub.bif_out_r.erase (lsub.bif_out_r.begin() + b);
-	break;
-      }
-
-  for (int b = 0; b < (int) rsub.bif_out_l.size(); ++b)
-    if (rsub.bif_out_l[b].out == outside && rsub.bif_out_l[b].l == inside_l)
-      {
-	rsub.bif_out_l.erase (rsub.bif_out_l.begin() + b);
-	break;
-      }
-
-#endif /* DART_USE_BIFURCATION_PSEUDOVECTORS */
-}
-
-bool Fold_envelope::test_consistent() const
-{
-  // return affirmatively if envelope is null
-
-  if (subseq.size() == 0)
-    {
-      if (by_start.size() || by_len.size()) return 0;
-      return 1;
-    }
-
-  // test subseq vector
-
-  for (int i = 0; i < (int) subseq.size(); ++i)
-    {
-      const Subseq& ss = subseq[i];
-      if (!ss.test_coords()) return 0;
-      if (!ss.test_flags()) return 0;
-
-      // for each connection, test (1) reciprocity (2) co-ordinates
-
-      if (ss.in_l() >= 0)
-	{
-	  const Subseq& ssl = subseq [ss.in_l()];
-	  if (ssl.out_l() != i) return 0;
-	  if (!ss.test_in_l (ssl)) return 0;
-	}
-
-      if (ss.in_r() >= 0)
-	{
-	  const Subseq& ssr = subseq [ss.in_r()];
-	  if (ssr.out_r() != i) return 0;
-	  if (!ss.test_in_r (ssr)) return 0;
-	}
-
-      if (ss.in_lr() >= 0)
-	{
-	  const Subseq& sslr = subseq [ss.in_lr()];
-	  if (sslr.out_lr() != i) return 0;
-	  if (!ss.test_in_lr (sslr)) return 0;
-	}
-
-      for (int j = 0; j < (int) ss.bif_in.size(); ++j)
-	{
-	  const int l_idx = ss.bif_in[j].l;
-	  const int r_idx = ss.bif_in[j].r;
-	  const Subseq& ssl = subseq [l_idx];
-	  const Subseq& ssr = subseq [r_idx];
-	  bool found_recip_l = 0;
-	  for (int k = 0; k < (int) ssr.bif_out_l.size(); ++k)
-	    if (ssr.bif_out_l[k].out == i)
-	      {
-		if (ssr.bif_out_l[k].l == l_idx)
-		  {
-		    if (found_recip_l) return 0;
-		    found_recip_l = 1;
-		  }
-		else return 0;
-	      }
-	  if (!found_recip_l) return 0;
-	  bool found_recip_r = 0;
-	  for (int k = 0; k < (int) ssl.bif_out_r.size(); ++k)
-	    if (ssl.bif_out_r[k].out == i)
-	      {
-		if (ssl.bif_out_r[k].r == r_idx)
-		  {
-		    if (found_recip_r) return 0;
-		    found_recip_r = 1;
-		  }
-		else return 0;
-	      }
-	  if (!found_recip_r) return 0;
-	  if (!ss.test_in_b (ssl, ssr)) return 0;
-	}
-
-      if (ss.out_l() >= 0)
-	{
-	  const Subseq& ssl = subseq [ss.out_l()];
-	  if (ssl.in_l() != i) return 0;
-	  if (!ssl.test_in_l (ss)) return 0;
-	}
-
-      if (ss.out_r() >= 0)
-	{
-	  const Subseq& ssr = subseq [ss.out_r()];
-	  if (ssr.in_r() != i) return 0;
-	  if (!ssr.test_in_r (ss)) return 0;
-	}
-
-      if (ss.out_lr() >= 0)
-	{
-	  const Subseq& sslr = subseq [ss.out_lr()];
-	  if (sslr.in_lr() != i) return 0;
-	  if (!sslr.test_in_lr (ss)) return 0;
-	}
-
-      for (int j = 0; j < (int) ss.bif_out_l.size(); ++j)
-	{
-	  const int l_idx = ss.bif_out_l[j].l;
-	  const int out_idx = ss.bif_out_l[j].out;
-	  const Subseq& ssl = subseq [l_idx];
-	  const Subseq& ssout = subseq [out_idx];
-	  bool found_reciprocal = 0;
-	  for (int k = 0; k < (int) ssout.bif_in.size(); ++k)
-	    if (ssout.bif_in[k].r == i)
-	      {
-		if (ssout.bif_in[k].l == l_idx) found_reciprocal = 1;
-		else return 0;
-	      }
-	  if (!found_reciprocal) return 0;
-	  if (!ssout.test_in_b (ssl, ss)) return 0;
-	}
-
-      for (int j = 0; j < (int) ss.bif_out_r.size(); ++j)
-	{
-	  const int r_idx = ss.bif_out_r[j].r;
-	  const int out_idx = ss.bif_out_r[j].out;
-	  const Subseq& ssr = subseq [r_idx];
-	  const Subseq& ssout = subseq [out_idx];
-	  bool found_reciprocal = 0;
-	  for (int k = 0; k < (int) ssout.bif_in.size(); ++k)
-	    if (ssout.bif_in[k].l == i)
-	      {
-		if (ssout.bif_in[k].r == r_idx) found_reciprocal = 1;
-		else return 0;
-	      }
-	  if (!found_reciprocal) return 0;
-	  if (!ssout.test_in_b (ss, ssr)) return 0;
-	}
-
-      // test sort order
-
-      if (i > 0)
-	{
-	  const Subseq& ssprev = subseq[i - 1];
-	  if (ss.end() < ssprev.end() || (ss.end() == ssprev.end() && ss.start > ssprev.start)) return 0;
-	}
-    }
-
-  if (subseq.front().start != 0 || subseq.back().start != 0) return 0;
-  
-  // test by_start & by_len vectors
-
-  const int seqlen = subseq.back().len;
-  if ((int) by_start.size() != seqlen + 1 || (int) by_len.size() != seqlen + 1) return 0;
-  int by_start_count = 0;
-  int by_len_count = 0;
-  for (int i = 0; i <= seqlen; ++i)
-    {
-      for (int j = 0; j < (int) by_start[i].size(); ++j)
-	if (subseq[by_start[i][j]].start != i || (j > 0 && subseq[by_start[i][j]].len <= subseq[by_start[i][j-1]].len) || subseq[by_start[i][j]].by_start_index != j)
-	  return 0;
-      for (int j = 0; j < (int) by_len[i].size(); ++j)
-	if (subseq[by_len[i][j]].len != i || (j > 0 && subseq[by_len[i][j]].start <= subseq[by_len[i][j-1]].start) || subseq[by_len[i][j]].by_len_index != j)
-	  return 0;
-      by_start_count += by_start[i].size();
-      by_len_count += by_len[i].size();
-    }
-  if (by_start_count != (int) subseq.size() || by_len_count != (int) subseq.size()) return 0;
-
-  // all done
-
-  return 1;
-}
-
-bool Fold_envelope::test_fold_string (const sstring& fold_string) const
-{
-  if (subseq.back().len != (int) fold_string.size()) return 0;
-  for (int i = 0; i < (int) subseq.size(); ++i)
-    if (!subseq[i].test_fold_string (fold_string))
-      return 0;
-  return 1;
-}
-
-bool Fold_envelope::test_grounded() const
-{
-  THROWEXPR ("Unimplemented");
-  return 0;
 }
 
 bool Fold_envelope::test_bifs() const
@@ -1206,16 +872,6 @@ void Fold_envelope::connect_all (int min_loop_len)
     connect_subseq (subseq_idx, cflag_mask (subseq[subseq_idx].len, min_loop_len));
 }
 
-void Fold_envelope::remove_empty_bifurcations()
-{
-  for (int subseq_idx = 0; subseq_idx < (int) subseq.size(); ++subseq_idx)
-    {
-      const Subseq& s = subseq[subseq_idx];
-      disconnect_b (subseq_idx, by_len[0][s.start], subseq_idx);
-      disconnect_b (subseq_idx, subseq_idx, by_len[0][s.end()]);
-    }
-}
-
 Fold_envelope& Fold_envelope::operator= (const Fold_envelope& env)
 {
   subseq = env.subseq;
@@ -1246,18 +902,6 @@ bool Fold_envelope::operator!= (const Fold_envelope& env) const
   return !(*this == env);
 }
 
-sstring Fold_envelope::to_envelope_string() const
-{
-  sstring s;
-  s << by_start.size();
-  for_const_contents (vector<Subseq>, subseq, ss)
-    {
-      const int munged_flags = ss->in_flags | (ss->start_flag ? CFLAG_TOTAL : 0);
-      s << ' ' << ss->start << (char) (munged_flags + CONN_BASE_CHAR) << ss->len;
-    }
-  return s;
-}
-
 Regexp foldenv_re ("([0123456789]+)([@ABCDEFGHIJKLMNO])([0123456789]+)");
 void Fold_envelope::initialise_from_envelope_string (const sstring& str)
 {
@@ -1280,47 +924,6 @@ void Fold_envelope::initialise_from_envelope_string (const sstring& str)
 	  subseq[n].start_flag = munged_flags & CFLAG_TOTAL;
 	}
     }
-}
-
-typedef map<int,set<int> > StartByLen;
-void Fold_envelope::initialise_from_gff_list (const GFF_list& gff_list, const sstring& seqname, int min_loop_len)
-{
-  // StartByLen structure avoids duplicates
-  StartByLen bylen;
-  for_const_contents (GFF_list, gff_list, gff)
-    if (gff->seqname == seqname)
-      {
-	const int start = gff->start - 1;
-	const int len = gff->end + 1 - gff->start;
-	bylen[len].insert (start);
-	if (len == 1)
-	  bylen[0].insert (start);
-      }
-  // build the fold envelope
-  clear();
-  for_const_contents (StartByLen, bylen, len_startset)
-    {
-      const int len = (*len_startset).first;
-      for_const_contents (set<int>, (*len_startset).second, start)
-	{
-	  const int n = new_subseq (*start, len);
-	  connect_subseq (n, cflag_mask (len, min_loop_len));
-	}
-    }
-  make_global();
-}
-
-void Fold_envelope::to_gff (GFF_list& gff_list, const sstring& seqname) const
-{
-  GFF gff; 
-  gff.seqname = seqname;
-  for_const_contents (vector<Subseq>, subseq, s)
-    if (s->len > 0)
-      {
-	gff.start = s->start + 1;
-	gff.end = s->start + s->len;
-	gff_list.push_back (gff);
-      }
 }
 
 void Fold_envelope::render_dotplot_from_counts (ostream& out, const Subseq_coords_count& count, const Biosequence& seq, int max_level, bool use_ansi_color, const Subseq_coords_annot* annot)
@@ -1447,26 +1050,6 @@ void Fold_envelope::render_annotated_dotplot (ostream& out, const Biosequence& s
   out << "\n";
 }
 
-typedef map<sstring,GFF_list> GFF_index;
-void Fold_envelope_database::from_gff (const GFF_list& gff_list)
-{
-  GFF_index by_seqname;
-  for_const_contents (GFF_list, gff_list, gff)
-    by_seqname[gff->seqname].push_back (*gff);
-  for_const_contents (GFF_index, by_seqname, seqname_gfflist)
-    {
-      Fold_envelope fold_env;
-      fold_env.initialise_from_gff_list (seqname_gfflist->second, seqname_gfflist->first);
-      (*this)[seqname_gfflist->first] = fold_env;
-    }
-}
-
-void Fold_envelope_database::to_gff (GFF_list& gff_list) const
-{
-  for_const_contents (Fold_envelope_database, *this, seqname_foldenv)
-    seqname_foldenv->second.to_gff (gff_list, seqname_foldenv->first);
-}
-
 void Fold_envelope_database::load (const char* filename)
 {
   ifstream in_file (filename);
@@ -1485,24 +1068,4 @@ void Fold_envelope_database::load (istream& ins)
       (*this) [f[0]] = Fold_envelope();
       (*this) [f[0]] . initialise_from_envelope_string (f[1]);
     }
-}
-
-void Fold_envelope_database::save (ostream& outs) const
-{
-  for_const_contents (Fold_envelope_database, *this, name_env)
-    outs << name_env->first << ' ' << name_env->second.to_envelope_string() << '\n';
-}
-
-void Fold_envelope_database::from_gff (const char* gff_filename)
-{
-  GFF_list gff_list;
-  gff_list.load (gff_filename);
-  from_gff (gff_list);
-}
-
-void Fold_envelope_database::to_gff (const char* gff_filename) const
-{
-  GFF_list gff_list;
-  to_gff (gff_list);
-  gff_list.save (gff_filename);
 }

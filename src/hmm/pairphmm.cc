@@ -16,22 +16,6 @@ Pair_PHMM::Pair_PHMM (int states, const Alphabet& alphabet, const vector<vector<
   group_suffix (&group_suffix)
 { }
 
-void Pair_PHMM::set_pscope (const PScope& ps)
-{
-  pscope = &ps;
-}
-
-void Pair_PHMM::set_group_suffix (const vector<vector<sstring> >& g_suffix)
-{
-  group_suffix = &g_suffix;
-}
-
-Pair_HMM_scores Pair_PHMM::eval_hmm_scores_gs (const PScores& var_scores) const
-{
-  ((Pair_PHMM*) this) -> set_group_suffix (var_scores.group_suffix);
-  return eval_hmm_scores (var_scores);
-}
-
 Pair_HMM_scores Pair_PHMM::eval_hmm_scores (const PScores& var_scores) const
 {
   if (CTAGGING(1,HMM_PSCORES))
@@ -123,28 +107,4 @@ void Pair_PHMM::inc_var_counts (PCounts& var_counts,
       end[src].inc_var_counts (var_counts, var_scores, hmm_counts.end[src] * model_count);
     }
   start_to_end().inc_var_counts (var_counts, var_scores, hmm_counts.start_to_end() * model_count);
-}
-
-void Pair_PHMM::factor_in_null_model (const Alphabet_group& null_emit)
-{
-  if (alphabet == 0) THROWEXPR ("Null alphabet in Pair_PHMM");
-  const int A = alphabet->size();
-  for (int s = 0; s < states(); ++s)
-    {
-      const State_type t = state_type[s];
-      if (t == Null) continue;
-      const int A_xl = t & EmitX ? A : 1;
-      const int A_yl = t & EmitY ? A : 1;
-      for (int xl = 0; xl < A_xl; ++xl)
-	for (int yl = 0; yl < A_yl; ++yl)
-	  {
-	    PFunc& e =
-	      t == EmitX ? single_emit[s][xl] :
-	      (t == EmitY ? single_emit[s][yl] :
-	       pair_emit[s](xl,yl));
-	    
-	    if (t & EmitX) e /= null_emit[xl];
-	    if (t & EmitY) e /= null_emit[yl];
-	  }
-    }
 }
