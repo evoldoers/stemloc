@@ -398,8 +398,11 @@ interactive Java viewer.
 probability that each residue of X is aligned to each residue of Y, to the
 file `PREFIX-X-Y`. `-pff PREFIX` writes, for each sequence X, the posterior
 probability that each pair of its residues forms a basepair, to the file
-`PREFIX-X`. The probabilities sum over the structures and alignments in
-the envelopes.
+`PREFIX-X`. A `/` in a sequence name becomes `_` in the file name. The
+probabilities sum over the structures and alignments in the envelopes.
+A sequence's basepair probabilities depend on the sequence it is compared
+with; with more than two sequences, `PREFIX-X` holds those from the last
+pair that X is in.
 
 ```
 $ bin/stemloc -q examples/nanos-tiny.rna -paf align -pff fold

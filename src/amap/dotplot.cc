@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "dotplot.h"
 
 Dotplot::Dotplot (const Biosequence& x, const Biosequence& y)
@@ -26,17 +27,24 @@ void Dotplot::write_dotplot (const sstring& filename) const
 }
 
 
+sstring Dotplot::filename_part (const sstring& seqname)
+{
+  sstring part (seqname);
+  replace (part.begin(), part.end(), '/', '_');
+  return part;
+}
+
 void Dotplot::write_dotplot (const sstring& prefix, const sstring& seqname) const
 {
   sstring filename;
-  filename << prefix << '-' << seqname;
+  filename << prefix << '-' << filename_part (seqname);
   write_dotplot (filename);
 }
 
 void Dotplot::write_dotplot (const sstring& prefix, const sstring& xseqname, const sstring& yseqname) const
 {
   sstring filename;
-  filename << prefix << '-' << xseqname << '-' << yseqname;
-  write_dotplot(filename);
+  filename << prefix << '-' << filename_part (xseqname) << '-' << filename_part (yseqname);
+  write_dotplot (filename);
 }
 

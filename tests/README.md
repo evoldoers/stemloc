@@ -38,7 +38,8 @@ the same expected files.
 - progressive multiple alignment, liberal and conservative (`-p`,
   `--noshow-intermediates`, `-utr`, `-con`), and sequence annealing
   (`-ama`, `-cr`, `-gf`, `-ewt`, `-gui`);
-- the posterior probability matrices (`-paf`, `-pff`);
+- the posterior probability matrices (`-paf`, `-pff`), including for
+  sequence names that contain `/`;
 - the version string (`-v`);
 - saving and loading the grammar set (`-sg`, `-lg`), and training each of
   its three grammars (`-tf`, `-ta`, `-tc`).

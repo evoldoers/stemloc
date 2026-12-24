@@ -39,6 +39,7 @@ trna3-annealing-gui      $EXAMPLES/tRNA.rna -fast -ama -gui
 
 # Posterior probability matrices
 nanos-posteriors         $EXAMPLES/nanos-tiny.rna -paf align -pff fold
+trna3-posteriors         $EXAMPLES/tRNA.rna -fast -p -paf align -pff fold
 
 # Version
 version                  -v

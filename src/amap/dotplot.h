@@ -21,19 +21,20 @@ struct Dotplot : array2d<Prob> {
 
   /// output methods
   /*
-   * For e.g. alignment dotplots, output is formatted as:
-   * <cruft>
+   * Output is formatted as:
    * .   x1   x2   x3
    * y1  .2   .2   .2
    * y2  .2   .2   .2
    */
   void write_dotplot (const sstring& filename) const;
 
-  /// (For writing fold dotplots.)
+  /// Fold dotplots go to PREFIX-SEQNAME, alignment dotplots to PREFIX-XSEQNAME-YSEQNAME.
+  /// A '/' in a sequence name becomes '_' in the filename.
   void write_dotplot (const sstring& prefix, const sstring& seqname) const;
-
-  /// (For writing alignment dotplots.)
   void write_dotplot (const sstring& prefix, const sstring& xseqname, const sstring& yseqname) const;
+
+  /// seqname with each '/' replaced by '_'
+  static sstring filename_part (const sstring& seqname);
 
 };
 
