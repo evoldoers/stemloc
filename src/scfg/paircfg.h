@@ -9,9 +9,6 @@
 // No messing around here: #define alphabet stuff for speed
 #define CFG_alphabet_size 4
 #define CFG_alphabet      RNA_alphabet
-// related params
-#define CFG_alphabet_mask (CFG_alphabet_size - 1)  /* assumes alphabet size is power of 2 */
-#define CFG_lex_size      (CFG_alphabet_size * CFG_alphabet_size * CFG_alphabet_size * CFG_alphabet_size)
 
 // default names
 #define CFG_default_name         "Pair_SCFG"
@@ -329,8 +326,6 @@ public:
   vector<int> nonemit_states() const;  // sorted topologically; throws exception if null cycle detected
   vector<vector<int> > selected_outgoing_states (const vector<int>& selection) const;
   vector<vector<int> > selected_incoming_states (const vector<int>& selection) const;
-
-  // End of null state & bifurcation elimination method prototypes
 
   // display methods
   const char* element_descriptor() const { return "scores"; }

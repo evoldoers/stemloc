@@ -28,16 +28,12 @@ typedef double Log2;    // a Log2 is a log-probability in base 2
 #define InfinityProb  ((Prob) 1e+300)
 #define ZeroProb      ((Prob) 1e-300)
 
-#define ScoreOfProb1  ((Score) 0)
-#define ScoreOfProb0  (-InfinityScore)
-
 // private global constant macros
 // DartScore2BitsRatio is assumed to be a power of 10 by string display routines
 
 #define DartScore2BitsRatio   1000
 #define Log10DartScore2BitsRatio 3
 #define DartScorePSumLookup   20000
-#define DartScorePSumOverflow 40000
 #define DartScore2ProbLookup  20000
 #define DartScore2ProbTiny    9.5367431640625e-07  /* = Nats2Prob (Score2Nats (-DartScore2ProbLookup)) */
 #define DartScore2NatsRatio   (DartScore2BitsRatio / Loge2)
@@ -49,56 +45,31 @@ typedef double Log2;    // a Log2 is a log-probability in base 2
 #define Prob2Score(P) Score_fns::prob2score(P)
 #define Score2Prob(S) Score_fns::score2prob(S)
 
-#define Nats2Score(N) Score_fns::loglike2score(N)
 #define Score2Nats(S) Score_fns::score2loglike(S)
 
 #define Score2Bits(S) Score_fns::score2bits(S)
 #define Bits2Score(B) Score_fns::bits2score(B)
 
-#define Score2FScore(S) Score_fns::score2fscore(S)
 #define FScore2Score(F) Score_fns::fscore2score(F)
 
 #define Prob2FScore(P) Score_fns::prob2fscore(P)
 #define FScore2Prob(S) Score_fns::fscore2prob(S)
 
-#define Nats2FScore(N) Score_fns::loglike2fscore(N)
-#define FScore2Nats(S) Score_fns::fscore2loglike(S)
-
 #define FScore2Bits(S) Score_fns::fscore2bits(S)
 #define Bits2FScore(B) Score_fns::bits2fscore(B)
 
 #define Nats2Bits(N)  Score_fns::loglike2bits(N)
-#define Bits2Nats(B)  Score_fns::bits2loglike(B)
 
 #define Prob2Nats(P)  Score_fns::prob2loglike(P)
 #define Nats2Prob(N)  Score_fns::loglike2prob(N)
 
-#define Bits2Prob(B)  Score_fns::bits2prob(B)
-#define Prob2Bits(P)  Score_fns::prob2bits(P)
-
 // slightly more exotic conversion macros
 
-#define ScaleScore(SC,BETA) Score_fns::scale_score(SC,BETA)
-
-#define Prob2ScoreVec(PV)       Score_fns::prob2score_vector(PV)
 #define Score2ProbVecNorm(SV)   Score_fns::score2prob_vector_normalised(SV)
-#define Score2ProbVecUnnorm(SV) Score_fns::score2prob_vector_unnormalised(SV)
 
 #define Prob2FScoreVec(PV)       Score_fns::prob2fscore_vector(PV)
-#define FScore2ProbVecNorm(SV)   Score_fns::fscore2prob_vector_normalised(SV)
-#define FScore2ProbVecUnnorm(SV) Score_fns::fscore2prob_vector_unnormalised(SV)
-
-#define Prob2ScoreArray2d(PA) Score_fns::prob2score_array2d(PA)
-#define Score2ProbArray2d(SA) Score_fns::score2prob_array2d(SA)
-
-#define Prob2NatsArray2d(PA) Score_fns::prob2loglike_array2d(PA)
-#define Nats2ProbArray2d(NA) Score_fns::loglike2prob_array2d(NA)
-
-#define Score2Boltzmann(S,KT)     Score_fns::score2boltzmann(S,KT)
-#define Score2BoltzmannVec(SV,KT) Score_fns::score2boltzmann_vector(SV,KT)
 
 #define NormalisePr(PVEC) Score_fns::normalise_pr(PVEC)
-#define NormaliseSc(SVEC) Score_fns::normalise_sc(SVEC)
 
 // probability-space arithmetic macros
 
@@ -107,35 +78,15 @@ typedef double Log2;    // a Log2 is a log-probability in base 2
 #define ScorePMulAcc(A,B) Score_fns::score_pr_product_accum(A,B)
 
 #define ScorePSum(A,B)    Score_fns::score_pr_sum(A,B)
-#define ScorePSum3(A,B,C) Score_fns::score_pr_sum(A,B,C)
 #define ScorePSumAcc(A,B) Score_fns::score_pr_sum_accum(A,B)
-#define ScorePSumSet(SET) Score_fns::score_pr_sum(SET)
 
-#define ScorePDiff(A,B)   Score_fns::score_pr_diff_slow(A,B)
-
-#define NatsPMul(A,B)     Score_fns::loge_pr_product(A,B)
-#define NatsPMul3(A,B,C)  Score_fns::loge_pr_product(A,B,C)
 #define NatsPMulAcc(A,B)  Score_fns::loge_pr_product_accum(A,B)
 
-#define NatsPSum(A,B)     Score_fns::loge_pr_sum(A,B)
-#define NatsPSum3(A,B,C)  Score_fns::loge_pr_sum(A,B,C)
 #define NatsPSumAcc(A,B)  Score_fns::loge_pr_sum_accum(A,B)
-#define NatsPSumSet(SET)  Score_fns::loge_pr_sum(SET)
-
-#define NatsPSumSlow(A,B)    Score_fns::loge_pr_sum_slow(A,B)
-#define NatsPSumAccSlow(A,B) Score_fns::loge_pr_sum_accum_slow(A,B)
-#define NatsPSumSetSlow(SET) Score_fns::loge_pr_sum_slow(SET)
-
-#define NatsPDiff(A,B)    Score_fns::loge_pr_diff_slow(A,B)
 
 // score display macro; prints "Infinity" or "OVERFLOW" where appropriate
 
 #define ShowScore(SC,OUT) Score_fns::show_score(SC,OUT)
-
-// score<->log2 string conversion macros
-
-#define Score2BitsString(SC) Score_fns::score2bits_string(SC)
-#define Bits2ScoreString(SC) Score_fns::bits2score_string(SC)
 
 class Score_fns
 {

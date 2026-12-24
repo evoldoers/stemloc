@@ -6,10 +6,6 @@
 // import Grammar_state_enum
 typedef Grammar_state_enum HMM_state_enum;
 
-// default names
-#define Single_HMM_default_name         "Singlet_HMM"
-#define Single_HMM_default_state_prefix "Singlet_HMM_state_"
-
 // State type enumeration for single HMMs.
 // Each state in a single HMM can have one of two types: emit or null.
 // This base class carries a list of state types,

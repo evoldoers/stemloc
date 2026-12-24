@@ -28,9 +28,6 @@ struct Math_fn
 
 template<class N> inline N minmax (N n, N min_bound, N max_bound) { return n < min_bound ? min_bound : (n > max_bound ? max_bound : n); }
 
-#define Pi 3.141592654
-#define PI Pi
-
 // Reverse Schwartzian transform sort functor
 // Sorts by decreasing value
 template<class N>

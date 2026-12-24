@@ -753,16 +753,3 @@ void Pair_CFG_alignment::show (ostream& o) const
 
   restore_flags (o);
 }
-
-// Elimination of null bifurcations (transformation A->B) and null state paths (transformation B->C).
-
-// returns null Inside probabilities, P(empty_sequence|state), indexed by state (excluding Start & End)
-// currently computes these probabilities via a simple iterative lower-bound, heuristically set at 100*N*log(N) iterations, where N is the number of null states
-#define EMPTY_PROBS_HEURISTIC 100
-
-#define CFG_NULBIF_SUFFIX ".nulbif"
-
-// B->C: eliminates all null states, factoring paths through null states into direct transitions between emit/bifurcation states
-// (null states that are bifurcation targets are preserved, but are left inaccessible except through those bifurcations)
-// method call on b_cfg returns c_cfg
-#define CFG_ELIM_SUFFIX ".elim"

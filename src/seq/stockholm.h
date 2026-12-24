@@ -14,7 +14,6 @@
 #define Stockholm_alignment_separator               "//"
 
 #define Stockholm_header Stockholm_pound_space Stockholm_format_identifier " " Stockholm_version_identifier "\n"
-#define Stockholm_footer Stockholm_alignment_separator "\n"
 
 #define Stockholm_file_annotation                   "#=GF"
 #define Stockholm_column_annotation                 "#=GC"
@@ -27,23 +26,10 @@
 // #=GR and #=GC tags
 #define Stockholm_primary_sequence_tag              "PS"
 #define Stockholm_secondary_structure_tag           "SS"
-#define Stockholm_surface_accessibility_tag         "SA"
-#define Stockholm_transmembrane_tag                 "TM"
-#define Stockholm_posterior_probability_tag         "PP"
-#define Stockholm_ligand_binding_tag                "LI"
-#define Stockholm_active_site_tag                   "AS"
-#define Stockholm_intron_tag                        "IN"
 
 // #=GF tags
-#define Stockholm_comment_tag                       "CC"
-#define Stockholm_identifier_tag                    "ID"
-#define Stockholm_accession_tag                     "AC"
-#define Stockholm_New_Hampshire_tag                 "NH"
 #define Stockholm_bit_score_tag                     "SC"
 #define Stockholm_Dart_alignment_weight_tag         "WT"
-
-#define Stockholm_GFF_tag                           "GFF"
-#define Stockholm_WIG_tag                           "WIG"
 
 // other stuff
 #define Default_alignment_wildcard_char             '*'

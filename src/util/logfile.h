@@ -22,7 +22,6 @@
 #define ERROR_TAG         "ERROR"
 
 #define CLOGSTREAM             clog_stream
-#define CLOGSTREAMBUF          clog_streambuf
 #define CLOG_FILE_LINE         file_tag(__FILE__,__LINE__,"")
 #define CLOG_FILE_LINE_TAGS(T) file_tag(__FILE__,__LINE__,"" #T "")
 
@@ -32,7 +31,6 @@
 #define CLOG(n)          CLOGREQUEST(n,0).CLOG_FILE_LINE
 #define CTAG(n,TAGS)     CTAGREQUEST(n,TAGS,0).CLOG_FILE_LINE_TAGS(TAGS)
 #define CLOGERR          CLOGREQUEST(ERROR_LOG_LEVEL,0).CLOG_FILE_LINE_TAGS(ERROR_TAG)
-#define CLOGOUT          CLOGREQUEST(ERROR_LOG_LEVEL,1).CLOG_FILE_LINE
 #define CL               CLOGSTREAM
 #define CLOGGING(n)      (CLOGREQUEST(n,0).logging() ? CLOGSTREAM.CLOG_FILE_LINE.logging() : 0)
 #define CTAGGING(n,TAGS) (CTAGREQUEST(n,TAGS,0).logging() ? CLOGSTREAM.CLOG_FILE_LINE_TAGS(TAGS).logging() : 0)
@@ -46,7 +44,6 @@
 #define THROW              CLOG(7) << "Exception thrown\n", throw
 #define THROWSTR           "", THROW Standard_exception (ERRSTR.c_str())
 #define THROWEXPR(EXPR)    { ERRSTR.clear(); ERRSTR << EXPR; THROW Standard_exception (ERRSTR.c_str()); }
-#define THROWIFTRUE(EXPR)  { if (EXPR) { ERRSTR.clear(); ERRSTR << #EXPR; THROW Standard_exception (ERRSTR.c_str()); } }
 #define THROWASSERT(EXPR)  { if (!(EXPR)) { ERRSTR.clear(); ERRSTR << "Failed assertion '" << #EXPR << "'"; THROW Standard_exception (ERRSTR.c_str()); } }
 
 // Logfile system variables

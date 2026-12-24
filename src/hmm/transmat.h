@@ -4,10 +4,9 @@
 #include "seq/pfunc.h"
 //#include "protpal/algebras.h"
 
-// Start, End and Undef string constants
+// Start and End state names
 #define Grammar_start_state_name "Start"
 #define Grammar_end_state_name   "End"
-#define Grammar_undef_state_name "Undef"
 
 // Grammar state enumeration. A trivial class purely for inheriting from
 struct Grammar_state_enum
