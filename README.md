@@ -203,6 +203,3 @@ expected output when a change to it is intended.
 stemloc is available under the GNU General Public License, version 2, or
 the Apache License, version 2.0, at your option. Some files are by other
 authors and carry their own terms; [`LICENSE`](LICENSE) lists them.
-
-stemloc comes from the [DART](https://github.com/ihh/dart) toolkit, whose
-libraries it shares with [xrate](https://github.com/evoldoers/xrate).
