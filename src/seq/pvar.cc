@@ -38,8 +38,6 @@ void PScores::set_null_model (const Sequence_database& seq_db, const Alphabet_gr
   (*this)[null_extend.y] = Prob2Score (null_extend_prob);
 }
 
-PCounts::PCounts() { }
-
 PCounts::PCounts (const PScores& var_scores)
 {
   restructure (var_scores);

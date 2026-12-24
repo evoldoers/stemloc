@@ -3,7 +3,6 @@
 
 #include "scfg/paircfg.h"
 #include "scfg/foldenv.h"
-#include "scfg/subseqiter.h"
 #include "util/strsaver.h"
 
 /// A class for figuring out the accessible DP matrix cells for a given subseq pair, given the fold envelope.
@@ -114,7 +113,6 @@ private:
 public:
   // accessors
   inline Score& cell (int state, int xsubseq_idx, int ysubseq_idx);  // does no bounds-checking, returns a reference
-  inline const Score& cell (int state, int xsubseq_idx, int ysubseq_idx) const;  // does bounds-checking, returns a reference
   inline Score read_cell (int state, int xsubseq_idx, int ysubseq_idx) const;  // does bounds-checking, doesn't return a reference
   // constructor
   Pair_CFG_DP_sparse_allocator (const Named_profile& npx,
@@ -280,8 +278,6 @@ struct Pair_inside_outside_matrix
 			      const Pair_envelope& pair_env,
 			      bool local = FALSE,
 			      bool fill_now = TRUE);
-  // display
-  void show (ostream& o) const;
 
   // Posterior score calculation methods.
   // These give the posterior probability that a parse tree contains a subtree rooted in state DEST,
@@ -415,16 +411,6 @@ inline Score& Pair_CFG_DP_sparse_allocator::cell (int state, int xsubseq_idx, in
   const Subseq& ysubseq = yenv_begin[ysubseq_idx];
   const By_start_indices& ind = by_start_indices (xsubseq.start, ysubseq.start);
   return _cell [ind.offset + xsubseq.by_start_index + ind.xsize * (state + states * ysubseq.by_start_index)];
-}
-
-inline const Score& Pair_CFG_DP_sparse_allocator::cell (int state, int xsubseq_idx, int ysubseq_idx) const
-{
-  const Subseq& xsubseq = xenv_begin[xsubseq_idx];
-  const Subseq& ysubseq = yenv_begin[ysubseq_idx];
-  const By_start_indices& ind = by_start_indices (xsubseq.start, ysubseq.start);
-  const int xs = ind.xsize;
-  if (xs == 0) return _dummy_inf_score;
-  return _cell [ind.offset + xsubseq.by_start_index + xs * (state + states * ysubseq.by_start_index)];
 }
 
 inline Score Pair_CFG_DP_sparse_allocator::read_cell (int state, int xsubseq_idx, int ysubseq_idx) const

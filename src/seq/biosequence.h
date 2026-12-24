@@ -51,7 +51,6 @@ class Weight_profile : public vector <Symbol_weight_map>
 //
 typedef pair <int, Score>                 Symbol_score;
 typedef map <int, Score>                  Symbol_score_map;
-typedef Symbol_score_map::const_iterator  Symbol_score_iterator;
 
 class Score_profile : public vector <Symbol_score_map>
 {
@@ -147,12 +146,6 @@ class Alphabet
 
   // basic query/conversion methods
 
-  inline bool contains_strict (char c) const  // forbids degenerate chars
-  {
-    const int i = char2int_table[c];
-    return i >= 0 && i < alphabet_size;
-  }
-
   inline int char2int_strict (char c) const  // randomises degenerate/unknown chars
   {
     int i = char2int_table[c];
@@ -222,7 +215,6 @@ class Alphabet
   int weight2int (const Symbol_weight_map& w) const;
 
   inline const Symbol_score_map& int2score (int i) const { return i >= 0 ? nondegen_score[i] : degen_score[-i-1]; }
-  inline const Symbol_score_map& char2score (char c) const { return int2score (char2int_deg (c)); }
 
   int score2int (const Symbol_score_map& s) const;
   char score2char (const Symbol_score_map& s) const;

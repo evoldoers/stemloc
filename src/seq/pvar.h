@@ -40,7 +40,6 @@ struct PGroup
   int group_size;
 
   PGroup () : group_idx(-1), group_size(-1) { }
-  PGroup (int g_idx) : group_idx(g_idx), group_size(-1) { }
   PGroup (int g_idx, int g_sz) : group_idx(g_idx), group_size(g_sz) { }
 
   PVar operator[] (int var_idx) const
@@ -49,9 +48,6 @@ struct PGroup
       THROW Standard_exception ("PVar index out of range");
     return PVar (group_idx, var_idx);
   }
-
-  bool operator== (const PGroup& pg) const
-  { return group_idx == pg.group_idx && group_size == pg.group_size; }
 
   bool operator< (const PGroup& pg) const
   { return group_idx < pg.group_idx ? 1 : (group_idx == pg.group_idx ? (group_size < pg.group_size) : 0); }
@@ -110,44 +106,14 @@ struct Alphabet_group : PGroup
       big_endian (bigend)
   { }
 
-  // alphabet accessors
-  const Alphabet& alphabet() const { return *_alphabet; }
-
   // operator[int] accessor, so that operator[char] doesn't override superclass method (why the f**k does this happen? goddamn C++)
   PVar operator[] (int var_idx) const
   {
     return PGroup::operator[] (var_idx);
   }
 
-  // operator[char] accessor for words of length 1
-  PVar operator[] (char var_char) const
-  {
-    if (var_char >= 0 && var_char < group_size) return PGroup::operator[] (var_char);  // doubles up as operator[](int)
-    if (word_len != 1) THROWEXPR ("Tried to use a [char] accessor on a multi-char Alphabet PGroup");
-    if (!_alphabet->contains_strict (var_char))
-      THROWEXPR ("Tried to get unknown PVar '" << var_char << "' from Alphabet PGroup");
-    return PGroup::operator[] (_alphabet->char2int_strict (var_char));
-  }
-  // operator[char*] accessor for words of any length
-  PVar operator[] (const char* var_str) const { return PGroup::operator[] (word2index (var_str)); }
-  // operator[vector<int>] accessor for words that have already been tokenized (allows us to access even without an Alphabet object)
-  PVar operator[] (const vector<int>& intvec) const { return PGroup::operator[] (intvec2index (intvec)); }
-
   // helper functions to convert words <-> PVar indices / integer vectors
   // ordering is little-endian (i.e. first char has multiplier 1)
-  int word2index (const char* var_str) const { return intvec2index (word2intvec (var_str)); }
-  vector<int> word2intvec (const char* var_str) const
-  {
-    if ((int) strlen(var_str) != word_len)
-      THROWEXPR ("Tried to get PVar '" << var_str << "' from wordlength-" << word_len << " Alphabet PGroup");
-    vector<int> word (word_len);
-    for (int i = 0; i < word_len; ++i)
-      if (!_alphabet->contains_strict (var_str[i]))
-	THROWEXPR ("PVar '" << var_str << "' contains unknown chars")
-	  else
-	    word[i] = _alphabet->char2int_strict (var_str[i]);
-    return word;
-  }
   int intvec2index (const vector<int>& int_word) const
   {
     int var_idx = 0;
@@ -273,30 +239,12 @@ public:
     THROWEXPR ("PVar '" << suffix << "' not found");
   }
 
-  const T& operator[] (const sstring& suffix) const
-  {
-    for (int g = 0; g < groups(); ++g)
-      for (int v = 0; v < (int) group[g].size(); ++v)
-	if (group_suffix[g][v] == suffix)
-	  return group[g][v];
-    THROWEXPR ("PVar '" << suffix << "' not found");
-  }
-
   vector<T>&       operator[] (const PGroup& pg) { return group[pg.group_idx]; }
   const vector<T>& operator[] (const PGroup& pg) const { return group[pg.group_idx]; }
 
   // display method
   void     show (ostream& o, const char* entries_descriptor = "entries") const;
 
-  // dimension equality comparison
-  template<class S>
-  bool     same_dimensions (const PVar_container<S>& s) const
-  {
-    if (groups() != s.groups()) return 0;
-    for (int g = 0; g < groups(); ++g)
-      if (group[g].size() != s.group[g].size()) return 0;
-    return 1;
-  }
 };
 
 // PScope is a virtual class for allocating PGroups & finding dimensions of a PGroup space
@@ -361,7 +309,6 @@ public:
   vector<double> wait;  // wait times for one-variable PGroups
 
   // constructors
-  PCounts();
   PCounts (const PScores& var_scores);
 
   // virtual destructor

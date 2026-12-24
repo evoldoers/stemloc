@@ -573,6 +573,14 @@ bool Named_profile::name_is_NSE() const
   return nse_regexp.Match (name.c_str());
 }
 
+NSE::NSE()
+  : seqname(), start (0), end (0)
+{ }
+
+NSE::NSE (const sstring& name, int start, int end)
+  : seqname (name), start (start), end (end)
+{ }
+
 NSE Named_profile::parse_name() const
 {
   if (nse_regexp.Match (name.c_str()))

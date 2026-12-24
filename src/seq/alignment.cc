@@ -9,16 +9,6 @@ Alignment_path::Alignment_path (int rows, int cols)
   : path_data (rows, Row (cols, (bool) 0))
 { }
 
-bool Alignment_path::operator== (const Alignment_path& a) const
-{
-  return path_data == a.path_data;
-}
-
-bool Alignment_path::operator!= (const Alignment_path& a) const
-{
-  return !(*this == a);
-}
-
 void Alignment_path::make_flush()
 {
   Row::size_type cmax = 0;
@@ -260,13 +250,6 @@ void Alignment_path::show (ostream& o, const vector<sstring>& row_names) const
     }
 }
 
-Subalignment_path::Subalignment_path (const Alignment_path& path, const Row_index_set& rows, bool collapse_empty_columns) : Alignment_path (0)
-{
-  path_data.reserve (rows.size());
-  for_const_contents (Row_index_set, rows, r) path_data.push_back (path.row(*r));
-  if (collapse_empty_columns) erase_empty_columns();
-}
-
 Pairwise_path::Pairwise_path() : Alignment_path (2)
 { }
 
@@ -281,25 +264,6 @@ Pairwise_path::Pairwise_path (const Alignment_path& path, int row0, int row1, bo
   path_data.push_back (path.row(row0));
   path_data.push_back (path.row(row1));
   if (collapse_empty_columns) erase_empty_columns();
-}
-
-Pairwise_path& Pairwise_path::operator*= (const Pairwise_path& p2)
-{
-  Decomposition decomp;
-  decomp[Row_pair (0, 1)] = *this;
-  decomp[Row_pair (1, 2)] = p2;
-  Alignment_path align;
-  align.compose (decomp, 0);    // NB don't squash columns ...
-  row(0) = align.row(0);
-  row(1) = align.row(2);
-  erase_empty_columns();
-  return *this;
-}
-
-Pairwise_path Pairwise_path::operator*  (const Pairwise_path& p2) const
-{
-  Pairwise_path p (*this);
-  return p *= p2;
 }
 
 void Alignment_path::Output_mask::initialise_global (const Alignment_path& path)
@@ -449,9 +413,6 @@ void Alignment::reset (int rows, int cols)
 Alignment::Alignment (int rows)
   : Named_rows (rows), path (rows), prof (rows, (const Score_profile*) 0) { }
 
-Alignment::Alignment (const Alignment_path& p)
-  : Named_rows (p.rows()), path (p), prof (p.rows(), (const Score_profile*) 0) { }
-
 Alignment::Alignment (const Pairwise_path& path, const Named_profile& xseq, const Named_profile& yseq)
   : Named_rows(2), path(path), prof(2)
 {
@@ -461,70 +422,6 @@ Alignment::Alignment (const Pairwise_path& path, const Named_profile& xseq, cons
   row_name[1] = yseq.name;
 }
 
-Alignment::Alignment (const Alignment& align, const Row_index_set& row_set, bool collapse_empty_columns)
-  : Named_rows (row_set.size()), path (row_set.size()), prof (row_set.size(), (const Score_profile*) 0)
-{
-  path = Subalignment_path (align.path, row_set, collapse_empty_columns);
-  for (int i = 0; i < (int) row_set.size(); i++)
-    {
-      prof[i] = align.prof[row_set[i]];
-      row_name[i] = align.row_name[row_set[i]];
-    }
-}
-
-Alignment::Alignment (const Sequence_database_index& seqdb_index)
-  : Named_rows (seqdb_index.size()),
-    path (seqdb_index.size()),
-    prof (seqdb_index.size())
-{
-  for (int i = 0; i < rows(); i++)
-    {
-      prof[i] = &seqdb_index.profile[i]->prof_sc;
-      row_name[i] = seqdb_index.name[i];
-    }
-}
-
 Named_rows::Named_rows (int rows)
   : row_name (rows, sstring())
 { }
-
-void Aligned_score_profile::init (const Alignment& align, const vector<Named_profile*>& np, const Alphabet& alph)
-{
-  if (CTAGGING(3,ALLOC))
-    CL << "Allocating " << sizeof(Symbol_score_map*)*align.rows()*align.columns() << " bytes for alignment ("
-       << align.rows() << " rows * " << align.columns() << " columns)\n";
-  resize (align.rows(), align.columns(), (Symbol_score_map*) 0);
-  if (rows() != (int) np.size())
-    THROWEXPR ("Aligned_score_profile: supplied vector of Named_profile*'s has wrong size");
-  Alignment_path::Sequence_coords seq_coords = align.path.create_seq_coords();
-  for (int col = 0; col < columns(); ++col) {
-    for (int row = 0; row < rows(); ++row) {
-      if (align.prof[row] != 0 && align.not_gap (row, col))
-	(*this) (row, col) = &alph.char2score (np[row]->seq[seq_coords[row]]);
-    }
-    align.path.inc_seq_coords (seq_coords, col);
-  }
-}
-
-void Aligned_score_profile::show (ostream& out) const
-{
-  Symbol_score_iterator ssi;
-  const int cols = ysize(), rows = xsize();
-  out << "Aligned_score_profile:\n";
-  for (int col = 0; col < cols; col++)
-  {
-	for (int row = 0; row < rows; row++)
-	{
-	  out << "Column " << col << " Row " << row << " ";
-	  const Symbol_score_map* ssm = (*this) (row,col);
-	  if (ssm != 0)
-	  {
-		for (ssi = ssm->begin(); ssi != ssm->end(); ssi++)
-		  out << ssi->first << ":" << ssi->second << " ";
-		out << "\n";
-	  }
-	  else
-		out << "Null\n";
-	}
-  }
-}

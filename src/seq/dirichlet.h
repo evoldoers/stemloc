@@ -12,19 +12,7 @@ struct Multigroup : vector<PGroup>
   Multigroup() : vector<PGroup>() { }
   Multigroup (const vector<PGroup>& v) : vector<PGroup> (v) { }
 
-  Multigroup& operator*= (PGroup g)     { push_back(g); return *this; }
-  Multigroup& operator*= (Multigroup m) { for_const_contents (Multigroup, m, g) push_back(*g); return *this; }
-
-  friend Multigroup operator* (PGroup l,     PGroup r)     { Multigroup m; m *= l; m *= r; return m; }
-  friend Multigroup operator* (PGroup l,     Multigroup r) { r.insert (r.begin(), l); return r; }
-  friend Multigroup operator* (Multigroup l, PGroup r)     { l *= r; return l; }
-  friend Multigroup operator* (Multigroup l, Multigroup r) { l *= r; return l; }
 };
-
-Multigroup operator* (PGroup l,     PGroup r);
-Multigroup operator* (PGroup l,     Multigroup r);
-Multigroup operator* (Multigroup l, PGroup r);
-Multigroup operator* (Multigroup l, Multigroup r); 
 
 // Dirichlet_mixture class represents a mixture prior for a Multigroup
 struct Dirichlet_mixture
@@ -38,12 +26,8 @@ struct Dirichlet_mixture
 
   void assert_consistent() const;   // checks that alpha[][][] is rectangular
 
-  // of the following three constructors, only the first initialises the alphas to anything except zero:
-
-  Dirichlet_mixture (const vector<Prob>& pseudocounts);               // single-component single-group constructor
-  Dirichlet_mixture (int group_size, int components);                 // multi-component single-group constructor
-  Dirichlet_mixture (const vector<int>& group_size, int components);  // multi-component multi-group constructor
-  Dirichlet_mixture (const Multigroup& multigroup, int components);   // multi-component multi-group constructor
+  // multi-component single-group constructor; initialises the alphas to zero
+  Dirichlet_mixture (int group_size, int components);
 
   // methods for doing actual math
   // always call calc_log_evidence BEFORE postcalc_optimise_scores

@@ -31,10 +31,6 @@ class Alignment_path
   // constructor
   Alignment_path (int rows = 0, int cols = 0);
 
-  // equality comparison operator
-  bool operator== (const Alignment_path& a) const;
-  bool operator!= (const Alignment_path& a) const;
-
   // dimensions
   inline int rows() const;        // number of rows
   inline int columns() const;     // number of columns (assumes that all rows are same length)
@@ -47,10 +43,6 @@ class Alignment_path
   inline bool operator() (int row, int col) const;  // shorthand; return value at (row,col)
   inline Row& operator[] (int row);                 // shorthand; return reference to row #row
   inline const Row& operator[] (int row) const;     // shorthand; return const reference to row #row
-
-  // build methods
-  // methods to reset the alignment path
-  inline void clear();         // set number of rows to zero
 
   // methods to make the alignment path flush
   void make_flush();    // pad out rows with 0's until all rows same length
@@ -150,25 +142,12 @@ struct Pairwise_path : Alignment_path
 
   // an overloaded append_column() is provided, along with the original
   inline void append_column (bool row0, bool row1);
-
-  // shorthand composition operators
-  Pairwise_path& operator*= (const Pairwise_path& p2);
-  Pairwise_path  operator*  (const Pairwise_path& p2) const;
-};
-
-// Subalignment_path is another subclass of Alignment_path for creating subalignments
-struct Subalignment_path : Alignment_path
-{
-  // constructors
-  Subalignment_path() : Alignment_path() {}
-  Subalignment_path (const Alignment_path& path, const Row_index_set& rows, bool collapse_empty_columns);
 };
 
 // Named_rows has one member: row_name[], a vector of row names in an alignment.
 struct Named_rows
 {
   // typedefs
-  typedef Alignment_path::Row_index_set    Row_index_set;
   typedef Alignment_path::Column_index_set Column_index_set;
   // data
   vector<sstring> row_name;
@@ -208,22 +187,17 @@ struct Alignment : Named_rows, Stream_saver
 
   // constructors
   Alignment (int rows = 0);
-  Alignment (const Alignment_path& path);
   Alignment (const Pairwise_path& path, const Named_profile& xseq, const Named_profile& yseq);
-  Alignment (const Alignment& align, const Row_index_set& row_set, bool collapse_empty_columns);
-  Alignment (const Sequence_database_index& seqdb_index);  // sets up prof, but all rows have zero columns
 
   // accessors
   // number of columns
   inline int columns() const;
 
   // wrapper methods for asking what Symbol_score_map (or gap) is at a particular row & column
-  inline bool not_gap (int row, int col) const;
   inline bool is_gap (int row, int col) const;
 
   // reset methods
   void reset (int rows = 0, int cols = 0);
-  void clear() { reset(0); }
 
   // write_MUL() needs an Alphabet
   void write_MUL (ostream& out, const Alphabet& alphabet, const sstring* column_labels = 0, bool print_empty_rows = false) const;
@@ -235,29 +209,6 @@ struct Alignment_initializer
   Alignment_initializer();
 };
 extern Alignment_initializer singleton_alignment_initializer;
-
-// Aligned_score_profile is a quick lookup table of pointers to Symbol_score_profile's
-// for each (row,col) position in an alignment.
-// Optimized for large genomic alignments, Aligned_score_profile avoids the need to create new Symbol_score_map's,
-// using pointers to Symbol_score_map's owned by the Alphabet instead.
-// To do this, the Aligned_score_profile constructor must be supplied with a vector of pointers to Named_profile's,
-// so it can access the original Biosequence objects.
-//
-// Suppose that asp is an Aligned_score_profile; then:
-//  asp.xsize() == number of rows in alignment
-//  asp.ysize() == number of columns in alignment
-//     asp(X,Y) == pointer to Symbol_score_map for row X, column Y
-// [NB this is a little confusing since "row number" suggests a Y-coordinate.]
-
-struct Aligned_score_profile : array2d<const Symbol_score_map*> {
-  // accessors; these override (& swap around) the superclass methods. yes this is grim.
-  inline int rows() const { return xsize(); }
-  inline int columns() const { return ysize(); }
-  // initialiser
-  void init (const Alignment& align, const vector<Named_profile*>& np, const Alphabet& alph);
-  // output
-  void show (ostream& out) const;
-};
 
 // inline method defs
 // Alignment_path
@@ -276,9 +227,6 @@ int Alignment_path::rows() const
 
 int Alignment_path::columns() const
 { return rows() ? path_data[0].size() : 0; }
-
-void Alignment_path::clear()
-{ path_data.clear(); }
 
 Alignment_path::Row& Alignment_path::row (int row)
 { return path_data[row]; }
@@ -310,9 +258,6 @@ inline int Named_rows::rows() const
 // Alignment
 inline int Alignment::columns() const
 { return path.columns(); }
-
-bool Alignment::not_gap (int row, int col) const
-{ return path(row,col); }
 
 bool Alignment::is_gap (int row, int col) const
 { return !path(row,col); }

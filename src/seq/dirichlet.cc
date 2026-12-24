@@ -2,33 +2,10 @@
 #include "util/math_fn.h"
 #include "util/vector_output.h"
 
-Dirichlet_mixture::Dirichlet_mixture (const vector<Prob>& pseudocounts)
-  : log_cpt_prior (1, (Loge) 0),
-    alpha (1, vector<vector<Prob> > (1, pseudocounts))
-{ }
-
 Dirichlet_mixture::Dirichlet_mixture (int group_size, int components)
   : log_cpt_prior (components, -Prob2Nats (components)),
     alpha (components, vector<vector<Prob> > (1, vector<Prob> (group_size, (Prob) 0)))
 { }
-
-Dirichlet_mixture::Dirichlet_mixture (const vector<int>& group_size, int components)
-  : log_cpt_prior (components, -Prob2Nats (components)),
-    alpha (components, vector<vector<Prob> > (group_size.size()))
-{
-  for (int cpt = 0; cpt < components; ++cpt)
-    for (int g = 0; g < (int) group_size.size(); ++g)
-      alpha[cpt][g] = vector<Prob> (group_size[g], (Prob) 0);
-}
-
-Dirichlet_mixture::Dirichlet_mixture (const Multigroup& multigroup, int components)
-  : log_cpt_prior (components, -Prob2Nats (components)),
-    alpha (components, vector<vector<Prob> > (multigroup.size()))
-{
-  for (int cpt = 0; cpt < components; ++cpt)
-    for (int g = 0; g < (int) multigroup.size(); ++g)
-      alpha[cpt][g] = vector<Prob> (multigroup[g].group_size, (Prob) 0);
-}
 
 void Dirichlet_mixture::assert_consistent() const
 {

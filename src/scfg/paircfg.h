@@ -48,7 +48,6 @@ struct Pair_CFG_state_type_enum
     int l;
     int r;
     bool null() const { return l < 0 || r < 0; }
-    bool operator== (const Bifurcation& b) const { return l == b.l && r == b.r; }
     Bifurcation () : l(-1), r(-1) { }
     Bifurcation (int l, int r) : l(l), r(r) { if (null()) THROWEXPR ("Tried to make illegal bifurcation"); }
   };
@@ -263,20 +262,15 @@ public:
   // constructors
 
   Pair_CFG();
-  Pair_CFG (int states);
   Pair_CFG (int states, T t);
   Pair_CFG (const Pair_CFG<T>& cfg);
 
   template<class S>
   Pair_CFG (const Pair_CFG<S>& cfg, T t);
 
-  // Single_HMM & Pair_HMM adaptor constructors
+  // Pair_HMM adaptor constructor
   // The resultant Pair SCFG is L-emitting.
-  Pair_CFG (const Single_meta_HMM<T>& hmm);
-  Pair_CFG (const Single_HMM<T>& hmm);
   Pair_CFG (const Pair_HMM<T>& hmm);
-private:
-  void init_from_HMM (const Single_HMM<T>& hmm);
 public:
 
   // assignment operator
@@ -323,9 +317,6 @@ public:
   // templated copy constructor
   template<class S>
   Pair_CFG_scores (const Pair_CFG<S>& cfg);
-
-  // set state type method
-  void init_emit (int state, State_type type, Score sc = -InfinityScore);
 
   // path score calculation
   Score path_transition_score (const Pair_CFG_parse_tree& parse_tree) const;
@@ -386,22 +377,6 @@ Pair_CFG<T>::Pair_CFG() :
   yrmeta_idx()
 { }
 
-template<class T>
-Pair_CFG<T>::Pair_CFG (int states) :
-  Pair_CFG_state_typing (states),
-  Transition_matrix<T> (states),
-  name (CFG_default_name),
-  state_name (states, sstring(CFG_default_state_prefix)),
-  emit (states),
-  xlmeta_idx (states),
-  xrmeta_idx (states),
-  ylmeta_idx (states),
-  yrmeta_idx (states)
-{
-  for (int s = 0; s < states; ++s)
-    state_name[s] << (s + 1);
-}
-  
 template<class T>
 Pair_CFG<T>::Pair_CFG (int states, T t) :
   Pair_CFG_state_typing (states),
@@ -512,56 +487,6 @@ template<class S>
   {
     if (!same_dimensions(s)) THROW Standard_exception ("Pair CFG size mismatch");
   }
-
-template <class T>
-Pair_CFG<T>::Pair_CFG (const Single_HMM<T>& hmm) :
-  Pair_CFG_state_typing (hmm.states()),
-  Transition_matrix<T> (hmm),
-  name (hmm.name),
-  state_name (hmm.state_name),
-  emit (hmm.states()),
-  xlmeta_idx (hmm.states()),
-  xrmeta_idx (hmm.states()),
-  ylmeta_idx (hmm.states()),
-  yrmeta_idx (hmm.states())
-{
-  init_from_HMM (hmm);
-}
-
-template <class T>
-Pair_CFG<T>::Pair_CFG (const Single_meta_HMM<T>& hmm) :
-  Pair_CFG_state_typing (hmm.states()),
-  Transition_matrix<T> (hmm),
-  name (hmm.name),
-  state_name (hmm.state_name),
-  emit (hmm.states()),
-  xlmeta_idx (hmm.metascore_idx),
-  xrmeta_idx (hmm.states()),
-  ylmeta_idx (hmm.states()),
-  yrmeta_idx (hmm.states())
-{
-  init_from_HMM (hmm);
-}
-
-template <class T>
-void Pair_CFG<T>::init_from_HMM (const Single_HMM<T>& hmm)
-{
-  if (&alphabet() != &hmm.alphabet()) THROWEXPR ("Alphabet mismatch");
-  for (int s = 0; s < states(); ++s)
-    switch (hmm.state_type[s])
-      {
-      case Single_state_typing::Null:
-	state_type[s] = Null;
-	break;
-      case Single_state_typing::Emit:
-	state_type[s] = EmitXL;
-	emit[s] = hmm.emit[s];
-	break;
-      default:
-	THROWEXPR ("State type unknown");
-	break;
-      }
-}
 
 template <class T>
 Pair_HMM<T> Pair_CFG<T>::as_HMM() const

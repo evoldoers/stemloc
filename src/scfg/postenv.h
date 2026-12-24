@@ -26,7 +26,6 @@ struct Sampled_pair_envelope : Pair_envelope
   int paths_added;
   unsigned long cells_needed, cells_available;
   // constructor
-  Sampled_pair_envelope();
   Sampled_pair_envelope (const Named_profile& npx, const Named_profile& npy,
 			 const Fold_envelope& xenv, const Fold_envelope& yenv);
   // builders

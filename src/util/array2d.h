@@ -4,7 +4,6 @@
 #include <vector>
 #include <functional>
 #include <algorithm>
-#include "util/dexception.h"
 #include "util/logfile.h"
 
 using namespace std;
@@ -27,37 +26,6 @@ struct array2d_dense_vector : vector<T>
   inline array2d_dense_vector (int xsize, int ysize, const T& default_val) : vector<T> (xsize*ysize, default_val) { }
   inline const T& get_xy_or_default (int x, int y, int xsize, int ysize) const { return (*this) [x + y * xsize]; }
   inline T& get_xy (int x, int y, int xsize, int ysize) { return (*this) [x + y * xsize]; }
-};
-
-template<class T>
-struct array2d_sparse_vector : vector< map<int,T> >
-{
-  // typedefs
-  typedef typename map<int,T>::iterator map_iterator;
-  typedef typename map<int,T>::const_iterator const_map_iterator;
-
-  // data: default value
-  T default_val;
-
-  // methods
-  inline array2d_sparse_vector() : vector< map<int,T> >() { }
-  inline array2d_sparse_vector (const array2d_sparse_vector<T>& a) : vector< map<int,T> > (a) { }
-
-  inline const T& get_xy_or_default (int x, int y, int xsize, int ysize) const {
-    const map<int,T>& col = (*this)[y];
-    const_map_iterator i = col.find (x);
-    if (i == col.end())
-      return default_val;
-    return (*i).second;
-  }
-
-  inline T& get_xy (int x, int y, int xsize, int ysize) {
-    map<int,T>& col = (*this)[y];
-    map_iterator i = col.find (x);
-    if (i == col.end())
-      return col[x] = default_val;
-    return (*i).second;
-  }
 };
 
 // array2d class
@@ -85,11 +53,6 @@ public:
   
   int xsize() const { return _xsize; }
   int ysize() const { return _ysize; }
-  int columns() const { return _xsize; }
-  int rows() const { return _ysize; }
-
-  bool operator== (const array2d_type& a) const
-  { return _xsize == a._xsize && _ysize == a._ysize && _data == a._data; }
 
   // NB row/column addressing is opposite to matrices:
   // matrices use (row,column), we use (x,y)=(column,row)
@@ -104,21 +67,7 @@ public:
     return _data.get_xy_or_default (x, y, _xsize, _ysize);
   }
 
-  reference operator[](const vector<int>& k) { return (*this) (k[0], k[1]); }
-  const_reference operator[](const vector<int>& k) const { return (*this) (k[0], k[1]); }
-
-  reference operator[](const pair<int, int>& k) { return (*this) (k.first, k.second); }
-  const_reference operator[](const pair<int, int>& k) const { return (*this) (k.first, k.second); }
-
   reference entry (int x, int y) { return (*this) (x, y); }
-  const_reference entry (int x, int y) const { return (*this) (x, y); }
-
-  void fill (const value_type& fill_value)
-  {
-    for (int x = 0; x < xsize(); ++x)
-      for (int y = 0; y < ysize(); ++y)
-	(*this)(x,y) = fill_value;
-  }
 
   void resize (int new_xsize, int new_ysize, const value_type& default_value)
     {
@@ -143,12 +92,9 @@ public:
     int x, y;
     array2d_type* a;
     // methods
-    xy_iterator() : x(0), y(0), a(0) { }
     xy_iterator (int x, int y, array2d_type* a) : x(x), y(y), a(a) { }
     T& operator*() { return (*a)(x,y); }
-    const T& operator*() const { return (*a)(x,y); }
     bool operator== (const xy_iterator& i) const { return y==i.y && x==i.x && a==i.a; }
-    bool operator!= (const xy_iterator& i) const { return !(*this==i); }
     xy_iterator& operator++() { if (++x >= a->xsize()) { x = 0; ++y; } return *this; }
   };
 
@@ -172,22 +118,10 @@ public:
     array2d_type* _array;
     int _row;
     int _col_offset;
-    bool _same_row (const Row_iterator& i) const { return _array==i._array && _row==i._row; }
   public:
     Row_iterator (array2d_type& a, int row, int col_offset = 0) : _array(&a), _row(row), _col_offset(col_offset) { }
     reference operator[] (int col) { return (*_array) (_row, col + _col_offset); }
     const_reference operator[] (int col) const { return (*_array) (_row, col + _col_offset); }
-    reference operator*() { return (*this)[0]; }
-    const_reference operator*() const { return (*this)[0]; }
-    bool operator== (const Row_iterator& i) const { return _same_row(i) && _col_offset==i._col_offset; }
-    bool operator!= (const Row_iterator& i) const { return !(*this == i); }
-    friend Row_iterator operator+ (const Row_iterator& l, ptrdiff_t d) { Row_iterator res = l; res += d; return res; }
-    friend Row_iterator operator- (const Row_iterator& l, ptrdiff_t d) { Row_iterator res = l; res -= d; return res; }
-    ptrdiff_t operator- (const Row_iterator& i) const
-    {
-      if (!_same_row(i)) THROW Standard_exception ("Can't subtract array2d<>::Row_iterator's of different types");
-      return _col_offset - i._col_offset;
-    }
   };
 
   class Column_iterator
@@ -201,24 +135,10 @@ public:
     array2d_type* _array;
     int _col;
     int _row_offset;
-    bool _same_col (const Column_iterator& i) const { return _array==i._array && _col==i._col; }
   public:
     Column_iterator (array2d_type& a, int col, int row_offset = 0) : _array(&a), _col(col), _row_offset(row_offset) { }
     reference operator[] (int row) { return (*_array) (row + _row_offset, _col); }
     const_reference operator[] (int row) const { return (*_array) (row + _row_offset, _col); }
-    reference operator*() { return (*this)[0]; }
-    const_reference operator*() const { return (*this)[0]; }
-    bool operator== (const Column_iterator& i) const { return _same_col(i) && _row_offset==i._row_offset; }
-    bool operator!= (const Column_iterator& i) const { return !(*this == i); }
-    friend Column_iterator operator+ (const Column_iterator& l, ptrdiff_t d) { Column_iterator res = l; res += d; return res; }
-    friend Column_iterator operator- (const Column_iterator& l, ptrdiff_t d) { Column_iterator res = l; res -= d; return res; }
-    ptrdiff_t operator- (const Column_iterator& i) const
-    {
-      if (!_same_col(i)) THROW Standard_exception ("Can't subtract array2d::Column_iterator's of different types");
-      return _row_offset - i._row_offset;
-    }
-    Column_iterator begin() const { return *this; }
-    Column_iterator end() const { return Column_iterator (_array, _col, _array->rows()); }
   };
 
   // row & column views
@@ -233,8 +153,6 @@ public:
       : _begin (a, row, begin_col), _end (a, row, end_col)
     { }
 
-    const Row_iterator& begin() const { return _begin; }
-    const Row_iterator& end() const { return _end; }
     // override operator[] to do range checking for debug compilation
     reference operator[] (int col)
     {
@@ -257,8 +175,6 @@ public:
       : _begin (a, col, begin_row), _end (a, col, end_row)
     { }
 
-    const Column_iterator& begin() const { return _begin; }
-    const Column_iterator& end() const { return _end; }
     // override operator[] to do range checking for debug compilation
     reference operator[] (int col)
     {
@@ -292,15 +208,6 @@ ostream& operator<< (ostream& out, const array2d<T,xy_container_type>& a)
     for (int x = 0; x < a.xsize(); x++)
       out << ((array2d<T,xy_container_type>&) a) (x, y) << (x < a.xsize()-1 ? " " : "\n");
   return out;
-}
-
-template <class T, class xy_container_type>
-istream& operator>> (istream& in, array2d<T,xy_container_type>& a)
-{
-  for (int y = 0; y < a.ysize(); y++)
-    for (int x = 0; x < a.xsize(); x++)
-      in >> a (x, y);
-  return in;
 }
 
 #endif

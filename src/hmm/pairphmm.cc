@@ -10,11 +10,6 @@ Pair_PHMM::Pair_PHMM (int states, const Alphabet& alphabet) :
   group_suffix (0)
 { }
 
-Pair_PHMM::Pair_PHMM (int states, const Alphabet& alphabet, const vector<vector<sstring> >& group_suffix) :
-  Pair_HMM<PFunc> (states, PFunc(0.0), &alphabet),
-  group_suffix (&group_suffix)
-{ }
-
 Pair_HMM_scores Pair_PHMM::eval_hmm_scores (const PScores& var_scores) const
 {
   if (CTAGGING(1,HMM_PSCORES))

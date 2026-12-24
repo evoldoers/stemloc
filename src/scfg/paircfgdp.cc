@@ -1002,25 +1002,6 @@ Pair_inside_outside_matrix::Pair_inside_outside_matrix (const Named_profile& npx
   ymetacount (outside.ymetacount)
 { }
 
-void Pair_inside_outside_matrix::show (ostream& o) const
-{
-  Biosequence xseq, yseq;
-  inside.cfg.alphabet().dsq2seq (inside.xdsq, xseq);
-  inside.cfg.alphabet().dsq2seq (inside.ydsq, yseq);
-  o << "Sequence X: " << xseq << "\n";
-  o << "Sequence Y: " << yseq << "\n";
-  o << "Envelope X:\n";
-  inside.xenv.dump(o);
-  o << "Envelope Y:\n";
-  inside.yenv.dump(o);
-  o << "Inside matrix:\n";
-  inside.show(o);
-  o << "Outside matrix:\n";
-  outside.show(o);
-  o << "Counts:\n";
-  count.show(o);
-}
-
 Pair_CYK_matrix::Pair_CYK_matrix (const Named_profile& npx,
 				  const Named_profile& npy,
 				  const Fold_envelope& xenv,

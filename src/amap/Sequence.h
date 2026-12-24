@@ -33,14 +33,6 @@ class Sequence {
                                //   in a Multi-FASTA file
   int inputLabel;              // position of sequence in original input
 
-  /////////////////////////////////////////////////////////////////
-  // Sequence::Sequence()
-  //
-  // Default constructor.  Does nothing.
-  /////////////////////////////////////////////////////////////////
-
-  Sequence () : isValid (false), header (""), data (NULL), length (0), sequenceLabel (0), inputLabel (0) {}
-
  public:
 
   /////////////////////////////////////////////////////////////////
@@ -163,7 +155,6 @@ class Sequence {
     assert (data);
     return length;
   }
-
 };
 
 #endif

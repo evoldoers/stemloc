@@ -247,23 +247,7 @@ public:
     }
     return -InfinityScore - 1; // should never get here
   }
-  static Score score_pr_sum (const Score a, const Score b, const Score c) { return score_pr_sum (score_pr_sum (a, b), c); }
   static inline void score_pr_sum_accum (Score& a, const Score b) { a = score_pr_sum (a, b); }
-
-  static Score score_pr_sum (multiset<Score>& x)     // accurate, efficient method for summing long series; corrupts x
-    {
-      if (x.empty()) return -InfinityScore;
-      while (x.size() > 1)
-	{
-	  multiset<Score>::iterator i = x.begin();
-	  multiset<Score>::iterator j = i;
-	  ++j;
-	  const Score ij_sum = score_pr_sum (*i, *j);
-	  x.erase (i, ++j);
-	  x.insert (ij_sum);
-	}
-      return *(x.begin());
-    }
 
   // the same probability-space arithmetic, but for Loge's
 

@@ -60,10 +60,6 @@ vector<vector<int> > Transition_methods::selected_incoming_states (const TScoreM
   return result;
 }
 
-// functor to compare second elements of two pair<int,int>'s
-struct CompareSecondIntInPair
-{ bool operator() (pair<int,int> a, pair<int,int> b) const { return a.second < b.second; } };
-
 // topological sort
 template <class TScoreMatrix>
 vector<int> Transition_methods::topological_sort (const TScoreMatrix& ts, const vector<int>& null_states, bool suppress_cycle_warning)

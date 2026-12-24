@@ -5,33 +5,10 @@ Pair_PCFG::Pair_PCFG (int states) :
   group_suffix (0)
 { }
 
-Pair_PCFG::Pair_PCFG (int states, const vector<vector<sstring> >& group_suffix) :
-  Pair_CFG<PFunc> (states, PFunc(0.0)),
-  group_suffix (&group_suffix)
-{ }
-
 Pair_PCFG::Pair_PCFG (const Pair_PHMM& hmm)
-  : Pair_CFG<PFunc> (hmm)
-{
-  // doesn't set group_suffix, because that's fucking private in Pair_PHMM. ho hum
-}
-
-Pair_PCFG::Pair_PCFG (const Pair_CFG_scores& cfg)
-  : Pair_CFG<PFunc> (cfg, PFunc())
-{
-  // transition matrix
-  for (int src = Start; src < cfg.states(); ++src)
-    if (src != End)
-      for (int dest = End; dest < cfg.states(); ++dest)
-	if (dest != Start)
-	  if (cfg.transition(src,dest) > -InfinityScore)
-	    transition(src,dest) = PFunc (Score2Prob (cfg.transition(src,dest)));
-  // emissions
-  for (int s = 0; s < cfg.states(); ++s)
-    for (int e = 0; e < (int) cfg.emit[s].size(); ++e)
-      if (cfg.emit[s][e] > -InfinityScore)
-	emit[s][e] = PFunc (Score2Prob (cfg.emit[s][e]));
-}
+  : Pair_CFG<PFunc> (hmm),
+    group_suffix (0)
+{ }
 
 Pair_CFG_scores Pair_PCFG::eval_cfg_scores (const PScores& var_scores) const
 {

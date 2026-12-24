@@ -4,7 +4,6 @@
 #define STOCKHOLM_INCLUDED
 
 #include "seq/alignment.h"
-#include "seq/gff.h"
 #include "util/phonebook.h"
 
 // Stockholm tags

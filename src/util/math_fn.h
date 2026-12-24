@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <complex>
 
-
 using namespace std;
 
 // Much of this code is shamelessly ripped off from HMMER
@@ -27,22 +26,10 @@ struct Math_fn
 // Numerical functions
 //
 
-template<class N> inline N abs (N n) { return n > 0 ? n : -n; }
 template<class N> inline N minmax (N n, N min_bound, N max_bound) { return n < min_bound ? min_bound : (n > max_bound ? max_bound : n); }
-template<class N> inline N acos(N x) { return atan2(sqrt(1.-x*x),x); }
-template<class N> inline N asin(N x) { return atan2(x,sqrt(1.-x*x)); }
 
 #define Pi 3.141592654
 #define PI Pi
-
-// Schwartzian transform sort functor
-// Sorts by increasing cost
-template<class N>
-struct Schwartzian
-{
-  const vector<N>& cost;
-  inline bool operator() (int a, int b) { return cost[a] < cost[b]; }
-};
 
 // Reverse Schwartzian transform sort functor
 // Sorts by decreasing value

@@ -65,17 +65,6 @@ using namespace std;
 // Directory separator
 #define DIR_SEP_CHAR '/'
 
-// Stream tricks -- rarely if ever used
-struct Eat_white_type
-{
-  friend istream& operator>> (istream& is, Eat_white_type)
-    {
-      char c;
-      while (is.get(c)) if (!isspace (c)) { is.putback(c); break; }
-      return is;
-    }
-};
-
 #define EAT_WHITE Eat_white_type()
 
 #define FLUSH Flush_type()

@@ -51,9 +51,6 @@ public:
   // method to return all dependent variables
   set<PVar> vars() const;
 
-  // method to return all dependent groups
-  set<PGroup> groups() const;
-
   // evaluate Prob2Score(F)  where F is this function
   Score eval_sc (const PScores& var_sc) const;
 
@@ -90,62 +87,40 @@ public:
   PFunc& operator/= (PFunc r) { return *this = PFunc (DIV, *this, PFunc(r)); }
   
   // non-mutating operators
-  friend PFunc operator+ (Prob l,  PVar r)  { return PFunc (ADD, PFunc(l), PFunc(r)); }
-  friend PFunc operator+ (Prob l,  PFunc r) { return PFunc (ADD, PFunc(l), PFunc(r)); }
-  friend PFunc operator+ (PVar l,  Prob r)  { return PFunc (ADD, PFunc(l), PFunc(r)); }
   friend PFunc operator+ (PVar l,  PVar r)  { return PFunc (ADD, PFunc(l), PFunc(r)); }
   friend PFunc operator+ (PVar l,  PFunc r) { return PFunc (ADD, PFunc(l), PFunc(r)); }
-  friend PFunc operator+ (PFunc l, Prob r)  { return PFunc (ADD, PFunc(l), PFunc(r)); }
   friend PFunc operator+ (PFunc l, PVar r)  { return PFunc (ADD, PFunc(l), PFunc(r)); }
   friend PFunc operator+ (PFunc l, PFunc r) { return PFunc (ADD, PFunc(l), PFunc(r)); }
 
-  friend PFunc operator* (Prob l,  PVar r)  { return PFunc (MUL, PFunc(l), PFunc(r)); }
   friend PFunc operator* (Prob l,  PFunc r) { return PFunc (MUL, PFunc(l), PFunc(r)); }
   friend PFunc operator* (PVar l,  Prob r)  { return PFunc (MUL, PFunc(l), PFunc(r)); }
   friend PFunc operator* (PVar l,  PVar r)  { return PFunc (MUL, PFunc(l), PFunc(r)); }
-  friend PFunc operator* (PVar l,  PFunc r) { return PFunc (MUL, PFunc(l), PFunc(r)); }
-  friend PFunc operator* (PFunc l, Prob r)  { return PFunc (MUL, PFunc(l), PFunc(r)); }
   friend PFunc operator* (PFunc l, PVar r)  { return PFunc (MUL, PFunc(l), PFunc(r)); }
   friend PFunc operator* (PFunc l, PFunc r) { return PFunc (MUL, PFunc(l), PFunc(r)); }
 
-  friend PFunc operator/ (Prob l,  PVar r)  { return PFunc (DIV, PFunc(l), PFunc(r)); }
-  friend PFunc operator/ (Prob l,  PFunc r) { return PFunc (DIV, PFunc(l), PFunc(r)); }
   friend PFunc operator/ (PVar l,  Prob r)  { return PFunc (DIV, PFunc(l), PFunc(r)); }
   friend PFunc operator/ (PVar l,  PVar r)  { return PFunc (DIV, PFunc(l), PFunc(r)); }
-  friend PFunc operator/ (PVar l,  PFunc r) { return PFunc (DIV, PFunc(l), PFunc(r)); }
   friend PFunc operator/ (PFunc l, Prob r)  { return PFunc (DIV, PFunc(l), PFunc(r)); }
-  friend PFunc operator/ (PFunc l, PVar r)  { return PFunc (DIV, PFunc(l), PFunc(r)); }
   friend PFunc operator/ (PFunc l, PFunc r) { return PFunc (DIV, PFunc(l), PFunc(r)); }
 
   // display methods
   void show (ostream& o, const vector<vector<sstring> >* group_suffix = 0, bool no_group_prefix = false) const;
 };
 
-PFunc operator+ (Prob l,  PVar r);
-PFunc operator+ (Prob l,  PFunc r);
-PFunc operator+ (PVar l,  Prob r);
 PFunc operator+ (PVar l,  PVar r);
 PFunc operator+ (PVar l,  PFunc r);
-PFunc operator+ (PFunc l, Prob r);
 PFunc operator+ (PFunc l, PVar r);
 PFunc operator+ (PFunc l, PFunc r);
 
-PFunc operator* (Prob l,  PVar r);
 PFunc operator* (Prob l,  PFunc r);
 PFunc operator* (PVar l,  Prob r);
 PFunc operator* (PVar l,  PVar r);
-PFunc operator* (PVar l,  PFunc r);
-PFunc operator* (PFunc l, Prob r);
 PFunc operator* (PFunc l, PVar r);
 PFunc operator* (PFunc l, PFunc r);
 
-PFunc operator/ (Prob l,  PVar r);
-PFunc operator/ (Prob l,  PFunc r);
 PFunc operator/ (PVar l,  Prob r);
 PFunc operator/ (PVar l,  PVar r);
-PFunc operator/ (PVar l,  PFunc r);
 PFunc operator/ (PFunc l, Prob r);
-PFunc operator/ (PFunc l, PVar r);
 PFunc operator/ (PFunc l, PFunc r);
 
 #endif

@@ -13,9 +13,7 @@ private:
 
 public:
   Pair_PCFG (int states);
-  Pair_PCFG (int states, const vector<vector<sstring> >& group_suffix);
   Pair_PCFG (const Pair_PHMM& hmm);
-  Pair_PCFG (const Pair_CFG_scores& cfg);
 
   Pair_CFG_scores eval_cfg_scores (const PScores& var_scores) const;
 

@@ -208,12 +208,6 @@ sstring SExpr::get_context (Ptr& ptr, Ptr& begin)
   return context;
 }
 
-void SExpr::swap (SExpr& sexpr)
-{
-  ((char_string::basic_string&)atom).swap (sexpr.atom);
-  child.swap (sexpr.child);
-}
-
 ostream& operator<< (ostream& out, const SExpr& sexpr)
 {
   if (sexpr.is_atom())
@@ -406,18 +400,6 @@ SExpr& SExpr::operator() (const char* child_tag, int offset)
   return (*this) (sstring (child_tag), offset);
 }
 
-bool SExpr::operator== (const SExpr& sexpr) const
-{
-  if (is_atom())
-    return sexpr.is_atom() && atom == sexpr.atom;
-  return sexpr.is_list() && child == sexpr.child;
-}
-
-bool SExpr::operator!= (const SExpr& sexpr) const
-{
-  return !(*this == sexpr);
-}
-
 SExpr_file::SExpr_file (const char* filename, bool allow_quotes)
 {
   if (filename)
@@ -455,4 +437,3 @@ void SExpr_file::parse_text(bool allow_quotes)
 {
   sexpr.init (text.begin(), text.end(), allow_quotes);
 }
-

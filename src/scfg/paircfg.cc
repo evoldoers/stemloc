@@ -348,11 +348,6 @@ bool Pair_CFG_state_typing::is_single_CFG() const
   return TRUE;
 }
 
-void Pair_CFG_scores::init_emit (int state, State_type type, Score sc)
-{
-  Pair_CFG<Score>::init_emit (state, type, sc);
-}
-
 vector<int> Pair_CFG_scores::emit_states() const
 {
   vector<int> result;

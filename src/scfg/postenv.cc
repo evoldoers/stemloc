@@ -149,14 +149,6 @@ Subseq_coords_count Sampled_fold_envelope::initialise_best (const Pair_CYK_KYC_m
   return subseq_count;
 }
 
-// Sampled_pair_envelope
-Sampled_pair_envelope::Sampled_pair_envelope()
-  : Pair_envelope(0,0,0), npx(0), npy(0), xenv(0), yenv(0),
-    paths_added (0),
-    cells_needed (0),
-    cells_available (0)
-{ }
-
 Sampled_pair_envelope::Sampled_pair_envelope (const Named_profile& npx, const Named_profile& npy, const Fold_envelope& xenv, const Fold_envelope& yenv)
   : Pair_envelope(npx.size(),npy.size(),0),
     npx(&npx), npy(&npy), xenv(&xenv), yenv(&yenv),

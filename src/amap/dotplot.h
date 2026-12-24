@@ -1,7 +1,6 @@
 #ifndef DOTPLOT_INCLUDED
 #define DOTPLOT_INCLUDED
 
-
 #include "util/array2d.h"
 #include "seq/biosequence.h"
 #include "util/score.h"
@@ -19,7 +18,6 @@ struct Dotplot : array2d<Prob> {
   /// constructor
   Dotplot() { }
   Dotplot (const Biosequence& x, const Biosequence& y);
-  Dotplot (const Biosequence& x, const Biosequence& y, const sstring xseqname, const sstring yseqname);
 
   /// output methods
   /*

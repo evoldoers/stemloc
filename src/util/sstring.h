@@ -34,7 +34,6 @@ public:
   // constructors
   string_with_streambuf() : basic_string<char>(), sbuf(*this) { }
   string_with_streambuf (long n, const char value) : basic_string<char>(n,value), sbuf(*this) { }
-  string_with_streambuf (const basic_string<char>& x) : basic_string<char>(x), sbuf(*this) { }
   string_with_streambuf (const string_with_streambuf& x) : basic_string<char>(x), sbuf(*this) { }
   string_with_streambuf(const_iterator first, const_iterator last) : basic_string<char>(first, last), sbuf(*this) { }
   string_with_streambuf (const char* x) : basic_string<char>(x), sbuf(*this) { }
@@ -48,8 +47,6 @@ public:
   sstring() : string_with_streambuf(), ostream(&sbuf) {}
   sstring (size_type n, const char value = '\0') : string_with_streambuf(n,value), ostream(&sbuf) {}
   sstring (int n, const char value = '\0') : string_with_streambuf(n,value), ostream(&sbuf) {}
-  sstring (long n, const char value = '\0') : string_with_streambuf(n,value), ostream(&sbuf) {}
-  sstring (const basic_string<char>& x) : string_with_streambuf(x), ostream(&sbuf) {}
   sstring (const sstring& x) : string_with_streambuf(x), ostream(&sbuf) {}
 
   sstring(const_iterator first, const_iterator last) : string_with_streambuf(first, last), ostream(&sbuf) {}

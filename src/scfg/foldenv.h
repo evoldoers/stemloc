@@ -169,12 +169,6 @@ struct Subseq : Subseq_coords, Fold_char_enum, Connection_enum, Stream_saver
   // constructors
   Subseq (int start, int len);
 
-  // comparison
-  friend bool operator== (const Bifurc_in& b1, const Bifurc_in& b2);
-  friend bool operator== (const Bifurc_out_l& b1, const Bifurc_out_l& b2);
-  friend bool operator== (const Bifurc_out_r& b1, const Bifurc_out_r& b2);
-  bool operator== (const Subseq& subseq) const;
-
   // accessors
   inline int in_l() const { return in[CONN_L]; }   /// Return the index for the (inside) subsequence connected to (*this) by a left emission.
   inline int in_r() const { return in[CONN_R]; }
@@ -232,10 +226,6 @@ public:
   // swap method
   void swap (Fold_envelope& env);
 
-  // Equality comparison operators.
-  bool operator== (const Fold_envelope& env) const;
-  bool operator!= (const Fold_envelope& env) const;
-
   // Accessors.
   inline int seqlen() const;
   inline int subseqs() const;
@@ -245,20 +235,15 @@ public:
   // Public build methods.
   // In general, building an envelope involves calling an initialise_*() method,
   // then possibly calling connect_all() and/or make_local() to add extra connections.
-  // Most of the initialise_*() methods call make_global();
-  // Exceptions: initialise_from_envelope_string() sets all flags itself
-  //             initialise_local() calls make_local()
-  //             initialise_local_fold_string_neighbourhood() sets flags itself
-
-  // envelope_string deserialisation
-  void initialise_from_envelope_string (const sstring& str);
+  // The initialise_*() methods call make_global(), except for
+  // initialise_local_fold_string_neighbourhood(), which sets the flags itself.
 
   // initialise_local_fold_string_neighbourhood() is used to extend an existing structure.
   // Part of the sequence is constrained to fit a specified fold string.
   // Nearby Subseqs are also created, allowing structures to extend, given a minimum overlap with the existing fold.
   // This method can be used in progressive multiple alignment, to extend a hit.
   // Set max_subseq_len to -1 to unlimit Subseq length.
-  // If band_3prime is TRUE, then 3' banding sequences from i..L will be created, where
+  // If band_3prime is TRUE, then 3' banding subsequences i..L are created, where L is the sequence length.
   void initialise_local_fold_string_neighbourhood (const Local_fold_string& local_fold_string,
 						   int max_subseq_len, int min_loop_len, int min_overlap_len,
 						   bool band_3prime);
@@ -357,9 +342,6 @@ protected:
 // Fold_envelope_database is indexed by sequence identifier
 struct Fold_envelope_database : map<sstring,Fold_envelope>
 {
-  // shorthand methods
-  void load (const char* filename);
-  void load (istream& ins);
 };
 
 // inline method defs

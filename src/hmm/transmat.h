@@ -113,34 +113,6 @@ typedef Transition_matrix<Score> Transition_scores;
 
 typedef Transition_matrix<PFunc> Transition_funcs;
 
-template <class Transition_probs_base>
-struct Concrete_transition_probs_template : Transition_probs_base
-{
-
-  // show methods
-  const char* element_descriptor() const { return "probability"; }
-  int         element_width() const { return 10; }
-  void        show_element (const Prob& element, ostream& o) const
-  {
-    o.width(10);
-    o << element;
-  }
-};
-
-template <class Transition_scores_base>
-struct Concrete_transition_scores_template : Transition_scores_base
-{
-
-  // show methods
-  const char* element_descriptor() const { return "score"; }
-  int         element_width() const { return 10; }
-  void        show_element (const Score& element, ostream& o) const
-  {
-    o.width(10);
-    o << element;
-  }
-};
-
 // static helper methods for Transition_scores
 struct Transition_methods : Grammar_state_enum
 {

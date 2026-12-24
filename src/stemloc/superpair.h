@@ -40,7 +40,6 @@ public:
 
   // constructors
   Super_pair (PScores* pscore);
-  Super_pair();
 
   // builder method for initialising single-stranded regions
   void init_unpaired (int start, int match, int ins, int del, int end, State_type xemit, State_type yemit);

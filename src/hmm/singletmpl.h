@@ -25,8 +25,6 @@ public:
 
   // constructors
 
-  Single_state_typing() : _alphabet(0), state_type() { }
-  Single_state_typing (int states, const Alphabet& alph) : _alphabet (&alph), state_type (states, (State_type) Emit) { }
   Single_state_typing (const Single_state_typing& base) : _alphabet (base._alphabet), state_type (base.state_type) { }
 
   // assignment operator
@@ -37,10 +35,6 @@ public:
     state_type = base.state_type;
     return *this;
   }
-
-  // accessors
-  const Alphabet& alphabet() const { if (_alphabet==0) THROWEXPR("Alphabet undefined"); return *_alphabet; }
-  inline int states() const { return state_type.size(); }   // excludes start & end states
 };
 
 // A template class for a transition matrix, a single-HMM state typing and a set of emit profiles
@@ -54,38 +48,6 @@ public:
 
   vector<vector<T> > emit;
 
-  // constructors
-
-  Single_HMM() :
-    Single_state_typing(),
-    Transition_matrix<T>(),
-    name (Single_HMM_default_name),
-    state_name(),
-    emit()
-  { }
-
-  Single_HMM (int states, const Alphabet& alphabet) :
-    Single_state_typing (states, alphabet),
-    Transition_matrix<T> (states),
-    name (Single_HMM_default_name),
-    state_name (states, sstring (Single_HMM_default_state_prefix)),
-    emit (states, vector<T> (alphabet.size()))
-  {
-    for (int s = 0; s < states; ++s)
-      state_name[s] << (s + 1);
-  }
-  
-  Single_HMM (int states, const Alphabet& alphabet, T t) :
-    Single_state_typing (states, alphabet),
-    Transition_matrix<T> (states, t),
-    name (Single_HMM_default_name),
-    state_name (states, sstring (Single_HMM_default_state_prefix)),
-    emit (states, vector<T> (alphabet.size(), t))
-  {
-    for (int s = 0; s < states; ++s)
-      state_name[s] << (s + 1);
-  }
-
   // copy constructors
 
   Single_HMM (const Single_HMM<T>& hmm) :
@@ -95,28 +57,6 @@ public:
     state_name (hmm.state_name),
     emit (hmm.emit)
   { }
-
-  template<class S>
-  Single_HMM (const Single_HMM<S>& hmm) :
-    Single_state_typing (hmm.states(), hmm.alphabet()),
-    Transition_matrix<T> (hmm.states()),
-    name (hmm.name),
-    state_name (hmm.state_name),
-    emit (hmm.states(), vector<T> (hmm.alphabet().size()))
-  {
-    state_type = hmm.state_type;
-  }
-
-  template<class S>
-  Single_HMM (const Single_HMM<S>& hmm, T t) :
-    Single_state_typing (hmm.states(), hmm.alphabet()),
-    Transition_matrix<T> (hmm.states(), t),
-    name (hmm.name),
-    state_name (hmm.state_name),
-    emit (hmm.states(), vector<T> (hmm.alphabet().size(), t))
-  {
-    state_type = hmm.state_type;
-  }
 
   // assignment operator
 
@@ -130,29 +70,8 @@ public:
     return *this;
   }
 
-  // reset method
-
-  void reset (const T& t)
-  {
-    Transition_matrix<T>::reset_transitions (t);
-    emit = vector<vector<T> > (states(), vector<T> (alphabet().size(), t));
-  }
-
-  // debugging output method
-  void show (ostream& o) const;
-
 protected:
 
-  // dimensional comparison
-
-  template<class S>
-  bool same_dimensions (const Single_HMM<S>& s) const
-    {
-      if (state_type != s.state_type) return 0;
-      for (int i = 0; i < states(); ++i)
-	if (emit[i].size() != s.emit[i].size()) return 0;
-      return 1;
-    }
 };
 
 template<class T>
@@ -163,11 +82,6 @@ struct Single_meta_HMM : Single_HMM<T>
   // among other things.
   vector<vector<int> > metascore_idx;   // metascore_idx[state] = index of metascore vector used by state <state>
 
-  // constructors
-
-  Single_meta_HMM() :
-    Single_HMM<T>()
-  { }
 };
 
 // Single_HMM_scores contains transition and emission scores
@@ -181,8 +95,6 @@ struct Single_meta_HMM : Single_HMM<T>
 //
 struct Single_HMM_scores : Single_meta_HMM<Score>
 {
-  // constructor
-  Single_HMM_scores();
 
   // assignment
   Single_HMM_scores& operator= (const Single_HMM_scores& s);
@@ -210,7 +122,6 @@ struct Single_HMM_mask : Single_HMM<int>
 
   const char* element_descriptor() const { return "update flags"; }
   int  element_width() const { return 10; }
-  void show_element (const bool& element, ostream& o) const { o << element; }
 };
 
 // Single_HMM_counts structure contains expected transition- and emission-usage counts
@@ -225,48 +136,5 @@ struct Single_HMM_counts : Single_HMM<Prob>
   int  element_width() const { return 10; }
   void show_element (const Prob& element, ostream& o) const { o << element; }
 };
-
-// template method code
-
-template <class T>
-void Single_HMM<T>::show (ostream& o) const
-{
-  int old_prec = o.precision(3);
-  this->save_flags (o);
-  this->right_align (o);
-
-  const int w = this->element_width();
-
-  this->show_transitions (o);
-
-  o << "Emission profile " << this->element_descriptor() << ":\n";
-  if (_alphabet)
-    {
-      o << "         ";
-      for (int s = 0; s < _alphabet->size(); s++)
-	{
-	  sstring text;
-	  text << (char) toupper (_alphabet->int2char(s)) << '=' << s;
-	  o.width(w+1);
-	  o << text;
-	}
-      o << "\n";
-    }
-  for (int i = 0; i < this->tm_states(); i++)
-    {
-      o << "State ";
-      this->left_align (o);
-      o.width(2);
-      o << i << " (";
-      this->right_align (o);
-      for (int x = 0; x < (int) emit[i].size(); x++)
-	{ o.width(w); Single_HMM<T>::show_element(emit[i][x],o); if (x < (int) emit[i].size()-1) o << " "; }
-      o << ")";
-      if (state_type[i] == Null) o << "  [null]";
-      o << "\n";
-    }
-  this->restore_flags (o);
-  o.precision (old_prec);
-}
 
 #endif

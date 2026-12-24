@@ -101,7 +101,6 @@ struct Pair_HMM_mask : Pair_HMM<int>
 {
   const char* element_descriptor() const { return "update flags"; }
   int  element_width() const { return 10; }
-  void show_element (const double& element, ostream& o) const { o << element; }
 };
 
 // Pair_HMM_counts structure contains expected transition-usage counts
@@ -155,21 +154,12 @@ struct Pair_DP_matrix_base : Pair_emit_score_calculator, Stream_saver
   const int             states;     // excludes start & end states
   Score                 final_score;
   
-  inline Pair_DP_matrix_base (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq);
   inline Pair_DP_matrix_base (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq, const array2d<int>& pair_env);
 
   void show (ostream& o) const;
   void show_sparse (ostream& o) const;  // only prints cells for which pair_env==1
 
   inline char score2char (const Symbol_score_map& m) const;
-};
-
-class Pair_Viterbi_DP_matrix : public Pair_DP_matrix_base
-{
-
-private:
-  inline Score calc_score (int dest_st, int xpos, int ypos, Score sc) const;
-  void fill();
 };
 
 class Pair_forward_DP_matrix : public Pair_DP_matrix_base
@@ -411,19 +401,6 @@ void Pair_emit_score_calculator::accum_emit_score (Score posterior_sc, Pair_HMM_
     }
 }
 
-Pair_DP_matrix_base::Pair_DP_matrix_base (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq) :
-  Pair_emit_score_calculator (hmm, xseq, yseq),
-  alphabet (hmm.alphabet),
-  pair_env (xseq.size() + 1, yseq.size() + 1, (int) 1),
-  cell (hmm.states(), array2d<int> (xseq.size() + 1, yseq.size() + 1, -InfinityScore)),
-  xsize (xseq.size() + 1), ysize (yseq.size() + 1), states (hmm.states()),
-  final_score (-InfinityScore)
-{
-  if (CTAGGING(4,ALLOC PAIRENV)) CL << "Allocated Pair HMM DP matrix:  " << xsize << " * " << ysize << "  cells by  " << states << "  states; complete pair envelope\n";
-  if (CTAGGING(-3,PAIRHMMDP_MODEL))
-    { CL << "Pair HMM (in DP matrix constructor):\n"; hmm.show (CL); }
-}
-
 Pair_DP_matrix_base::Pair_DP_matrix_base (const Pair_HMM_scores& hmm, const Score_profile& xseq, const Score_profile& yseq, const array2d<int>& pair_env) :
   Pair_emit_score_calculator (hmm, xseq, yseq),
   alphabet (hmm.alphabet),
@@ -449,15 +426,6 @@ char Pair_DP_matrix_base::score2char (const Symbol_score_map& m) const
   int i = Score_profile::score_map_consensus(m);
   if (i < 10) return i + '0';
   return i-10 + 'a';
-}
-
-Score Pair_Viterbi_DP_matrix::calc_score (int dest_st, int xpos, int ypos, Score sc) const
-{
-  int prevx = xpos - hmm.dx(dest_st);
-  int prevy = ypos - hmm.dy(dest_st);
-  for (int src_st = 0; src_st < states; src_st++)
-    sc = max (sc, ScorePMul (cell[src_st] (prevx, prevy), hmm.transition (src_st, dest_st)));
-  return ScorePMul (sc, calc_emit_score (dest_st, xpos, ypos));
 }
 
 Score Pair_forward_DP_matrix::calc_score (int dest_st, int xpos, int ypos, Score sc) const

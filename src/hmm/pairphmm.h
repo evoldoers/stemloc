@@ -13,7 +13,6 @@ private:
 public:
   Pair_PHMM (Pair_HMM<PFunc>& hmm);
   Pair_PHMM (int states, const Alphabet& alphabet);
-  Pair_PHMM (int states, const Alphabet& alphabet, const vector<vector<sstring> >& group_suffix);
 
   Pair_HMM_scores eval_hmm_scores (const PScores& var_scores) const;
 

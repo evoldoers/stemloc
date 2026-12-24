@@ -22,13 +22,6 @@ set<PVar> PFunc::vars() const
   return set<PVar> (pvar.begin(), pvar.end());
 }
 
-set<PGroup> PFunc::groups() const
-{
-  set<PGroup> g;
-  for_const_contents (vector<PVar>, pvar, p) g.insert ((*p).group_idx);
-  return g;
-}
-
 PFunc::Stack_index::Stack_index (const PFunc& f)
   : f (f),
     l_operand_idx (f.opcode.size()),

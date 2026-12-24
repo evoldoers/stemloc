@@ -26,32 +26,6 @@ Subseq::Subseq (int start, int len) :
     in[i] = out[i] = -1;
 }
 
-bool operator== (const Subseq::Bifurc_in& b1, const Subseq::Bifurc_in& b2)
-{
-  return b1.l == b2.l && b1.r == b2.r;
-}
-
-bool operator== (const Subseq::Bifurc_out_l& b1, const Subseq::Bifurc_out_l& b2)
-{
-  return b1.out == b2.out && b1.l == b2.l;
-}
-
-bool operator== (const Subseq::Bifurc_out_r& b1, const Subseq::Bifurc_out_r& b2)
-{
-  return b1.out == b2.out && b1.r == b2.r;
-}
-
-bool Subseq::operator== (const Subseq& subseq) const
-{
-  return start == subseq.start
-    && len == subseq.len
-    && in_flags == subseq.in_flags
-    && out_flags == subseq.out_flags
-    && start_flag == subseq.start_flag
-    && by_start_index == subseq.by_start_index
-    && by_len_index == subseq.by_len_index;
-}
-
 sstring Subseq::terse_desc (int index, const Biosequence& seq, bool show_out) const
 {
   sstring td;
@@ -870,39 +844,7 @@ void Fold_envelope::swap (Fold_envelope& env)
   first_after_end.swap (env.first_after_end);
 }
 
-bool Fold_envelope::operator== (const Fold_envelope& env) const
-{
-  return subseq == env.subseq;
-}
-
-bool Fold_envelope::operator!= (const Fold_envelope& env) const
-{
-  return !(*this == env);
-}
-
 Regexp foldenv_re ("([0123456789]+)([@ABCDEFGHIJKLMNO])([0123456789]+)");
-void Fold_envelope::initialise_from_envelope_string (const sstring& str)
-{
-  const vector<sstring> f = str.split();
-  const int seqlen_plus1 = f[0].to_int();
-  clear();
-  if (seqlen_plus1 > 0)
-    {
-      resize (seqlen_plus1 - 1);
-      subseq.reserve (f.size() - 1);
-      for (int i = 1; i < (int) f.size(); ++i)
-	{
-	  if (!foldenv_re.Match (f[i].c_str()))
-	    THROWEXPR ("Bad field in envelope string: " << f[i]);
-	  const int start = foldenv_re[1].to_int();
-	  const int munged_flags = foldenv_re[2][0] - CONN_BASE_CHAR;
-	  const int len = foldenv_re[3].to_int();
-	  const int n = new_subseq (start, len);
-	  connect_subseq (n, (Connection_flag) (munged_flags & CFLAG_L_R_LR));
-	  subseq[n].start_flag = munged_flags & CFLAG_TOTAL;
-	}
-    }
-}
 
 void Fold_envelope::render_dotplot_from_counts (ostream& out, const Subseq_coords_count& count, const Biosequence& seq, int max_level, bool use_ansi_color, const Subseq_coords_annot* annot)
 {
@@ -1026,24 +968,4 @@ void Fold_envelope::render_annotated_dotplot (ostream& out, const Biosequence& s
       if (i == 0) out << "none";
     }
   out << "\n";
-}
-
-void Fold_envelope_database::load (const char* filename)
-{
-  ifstream in_file (filename);
-  if (!in_file) THROWEXPR ("Fold envelope file not found: " << filename);
-  load (in_file);
-}
-
-void Fold_envelope_database::load (istream& ins)
-{
-  sstring s;
-  while (ins && !ins.eof())
-    {
-      s.getline (ins);
-      const vector<sstring> f = s.split (" ", TRUE, 2);
-      if (f.size() != 2) continue;
-      (*this) [f[0]] = Fold_envelope();
-      (*this) [f[0]] . initialise_from_envelope_string (f[1]);
-    }
 }

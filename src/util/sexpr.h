@@ -43,9 +43,6 @@ struct SExpr
   // initialiser
   void init (Ptr begin, Ptr end, bool allow_quotes = true);
 
-  // swap method
-  void swap (SExpr& sexpr);
-
   // accessors
   inline bool is_list() const;
   inline bool is_empty_list() const;
@@ -89,10 +86,6 @@ struct SExpr
   // it's equivalent to find_or_die(child_tag,offset).value()
   SExpr& operator() (const sstring& child_tag, int offset = 0);
   SExpr& operator() (const char* child_tag, int offset = 0);
-
-  // operator==() is a recursive test for string equality
-  bool operator== (const SExpr& sexpr) const;
-  bool operator!= (const SExpr& sexpr) const;
 
   // build helpers
   static void pop_or_stop (stack<SExprIter>& sexpr_stack, stack<Ptr>& ptr_stack, Ptr& ptr, Ptr& begin);

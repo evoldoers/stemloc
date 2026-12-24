@@ -1,8 +1,5 @@
 #include "stemloc/superpair.h"
 
-Super_pair::Super_pair() : Odds_PCFG(), pscore (0)
-{ }
-
 Super_pair::Super_pair (PScores* pscore)
   : Odds_PCFG (TotalStates, *pscore),
     pscore (pscore),
